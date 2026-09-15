@@ -1,0 +1,706 @@
+(kicad_sch
+	(version 20250114)
+	(generator "eeschema")
+	(generator_version "9.0")
+	(uuid "4c7144ec-0761-44f9-a371-8194f8073971")
+	(paper "A4")
+	(lib_symbols
+		(symbol "Device:R"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "R"
+				(at 2.032 0 90)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "R"
+				(at 0 0 90)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at -1.778 0 90)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Datasheet" "~"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Description" "Resistor"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "ki_keywords" "R res resistor"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "ki_fp_filters" "R_*"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(symbol "R_0_1"
+				(rectangle
+					(start -1.016 -2.54)
+					(end 1.016 2.54)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "R_1_1"
+				(pin passive line
+					(at 0 3.81 270)
+					(length 1.27)
+					(name "~"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -3.81 90)
+					(length 1.27)
+					(name "~"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "custom_symbols:Relay_Module_5V_SPDT"
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "U"
+				(at 0 4.572 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Description" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(symbol "Relay_Module_5V_SPDT_1_1"
+				(rectangle
+					(start -3.81 2.54)
+					(end 10.16 -5.08)
+					(stroke
+						(width 0)
+						(type solid)
+					)
+					(fill
+						(type background)
+					)
+				)
+				(pin power_in line
+					(at -6.35 1.27 0)
+					(length 2.54)
+					(name "VCC"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at -6.35 -1.27 0)
+					(length 2.54)
+					(name "GND"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -6.35 -3.81 0)
+					(length 2.54)
+					(name "IN"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 12.7 1.27 180)
+					(length 2.54)
+					(name "COM"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 12.7 -2.54 180)
+					(length 2.54)
+					(name "NO"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+	)
+	(text "Battery Measurement\nStep down 12v to 3v"
+		(exclude_from_sim no)
+		(at 136.906 91.948 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+		(uuid "2103cefd-3668-44f9-9796-fa98457c3340")
+	)
+	(junction
+		(at 149.86 101.6)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "dfcc7f45-b4ae-4b6f-bcfc-5823a3885bbe")
+	)
+	(wire
+		(pts
+			(xy 149.86 97.79) (xy 149.86 101.6)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "34527f63-72f7-47a2-bf8b-b8a0d1b009b1")
+	)
+	(wire
+		(pts
+			(xy 149.86 101.6) (xy 152.4 101.6)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "59cb800b-b84e-401a-907f-b3cf36e2f4a9")
+	)
+	(wire
+		(pts
+			(xy 149.86 90.17) (xy 149.86 82.55)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "66695d65-f0f5-4c1c-9c29-8e1c7715a6ec")
+	)
+	(wire
+		(pts
+			(xy 149.86 82.55) (xy 148.59 82.55)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "678816be-9aaf-49c9-afab-a49881156b35")
+	)
+	(wire
+		(pts
+			(xy 106.68 83.82) (xy 129.54 83.82)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d07a606d-b599-429c-9934-8ebdd34747ec")
+	)
+	(wire
+		(pts
+			(xy 149.86 101.6) (xy 142.24 101.6)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d60b1785-fb68-41bd-9bfe-1988b16439d2")
+	)
+	(hierarchical_label "vcc"
+		(shape input)
+		(at 129.54 78.74 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "162b950b-466e-49dd-b156-e5199639da3a")
+	)
+	(hierarchical_label "gnd"
+		(shape input)
+		(at 129.54 81.28 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "7dcd65fd-b880-4125-9ad5-ac1087d8059e")
+	)
+	(hierarchical_label "battery_n"
+		(shape input)
+		(at 160.02 101.6 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "842bd2eb-8084-40eb-9062-23bf56a63783")
+	)
+	(hierarchical_label "BAT_MEASURE"
+		(shape input)
+		(at 142.24 101.6 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "a250413f-b731-4f9b-940d-67bde6465cc3")
+	)
+	(hierarchical_label "charger_p"
+		(shape input)
+		(at 148.59 78.74 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "c9a3e213-7c6c-4889-844c-d016e3e13a2e")
+	)
+	(hierarchical_label "battery_p"
+		(shape input)
+		(at 148.59 82.55 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "ebbc2583-f20a-4687-8fe6-d9c2bde6620b")
+	)
+	(hierarchical_label "data"
+		(shape input)
+		(at 106.68 83.82 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "ee29271b-1e6d-4203-ae35-a0677fb6c03f")
+	)
+	(rule_area
+		(polyline
+			(pts
+				(xy 171.45 104.14) (xy 171.45 88.9) (xy 127 88.9) (xy 125.73 90.17) (xy 125.73 102.87) (xy 127 104.14)
+			)
+			(stroke
+				(width 0)
+				(type dash)
+			)
+			(fill
+				(type none)
+			)
+			(uuid 7e947abe-8076-421d-94f4-930273e11367)
+		)
+	)
+	(symbol
+		(lib_id "custom_symbols:Relay_Module_5V_SPDT")
+		(at 135.89 80.01 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "6167a367-629a-4b47-b648-86deee76c086")
+		(property "Reference" "U1"
+			(at 139.065 72.39 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "RELAY 1"
+			(at 139.065 74.93 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 135.89 80.01 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 135.89 80.01 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 135.89 80.01 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin ""
+			(uuid "9452ec01-9ded-45f0-a3c1-46070f59f747")
+		)
+		(pin ""
+			(uuid "f27d15ac-2e05-43e9-a447-f377e2dbd79a")
+		)
+		(pin ""
+			(uuid "283fc5c6-d0df-47c0-8715-8798b0cd4739")
+		)
+		(pin ""
+			(uuid "133a3077-b95b-426f-869a-b62b700d6679")
+		)
+		(pin ""
+			(uuid "bebb86d5-6998-4236-99ad-9203aaded36e")
+		)
+		(instances
+			(project "charging_station"
+				(path "/2c875ca5-6dcc-4c43-960a-59f1c0fcf49d/484f3aed-bb6a-4577-9dd2-0fa6edb3155b"
+					(reference "U4")
+					(unit 1)
+				)
+				(path "/2c875ca5-6dcc-4c43-960a-59f1c0fcf49d/704d9cb5-aa7c-47aa-990d-70b8671de071"
+					(reference "U3")
+					(unit 1)
+				)
+				(path "/2c875ca5-6dcc-4c43-960a-59f1c0fcf49d/7f48d43f-57f0-4760-9610-fedf59b31c32"
+					(reference "U1")
+					(unit 1)
+				)
+				(path "/2c875ca5-6dcc-4c43-960a-59f1c0fcf49d/c6f73afe-2706-4a71-b834-cd92293f7054"
+					(reference "U2")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 156.21 101.6 90)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "b4878217-0560-4059-b88b-7ace51564790")
+		(property "Reference" "R8"
+			(at 154.9399 99.06 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "10k"
+			(at 157.4799 99.06 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 156.21 103.378 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 156.21 101.6 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 156.21 101.6 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "c1ff2428-4db2-4838-a95e-98fb77c7d456")
+		)
+		(pin "2"
+			(uuid "8d41c97a-34bc-4874-9b77-9437fe95a414")
+		)
+		(instances
+			(project "charging_station"
+				(path "/2c875ca5-6dcc-4c43-960a-59f1c0fcf49d/484f3aed-bb6a-4577-9dd2-0fa6edb3155b"
+					(reference "R8")
+					(unit 1)
+				)
+				(path "/2c875ca5-6dcc-4c43-960a-59f1c0fcf49d/704d9cb5-aa7c-47aa-990d-70b8671de071"
+					(reference "R8")
+					(unit 1)
+				)
+				(path "/2c875ca5-6dcc-4c43-960a-59f1c0fcf49d/7f48d43f-57f0-4760-9610-fedf59b31c32"
+					(reference "R8")
+					(unit 1)
+				)
+				(path "/2c875ca5-6dcc-4c43-960a-59f1c0fcf49d/c6f73afe-2706-4a71-b834-cd92293f7054"
+					(reference "R8")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 149.86 93.98 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "ddcd5e99-211e-4fce-b4ef-ede245c6be86")
+		(property "Reference" "R4"
+			(at 152.4 92.7099 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "30k"
+			(at 152.4 95.2499 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 148.082 93.98 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 149.86 93.98 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 149.86 93.98 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "2"
+			(uuid "78fb9c5b-792d-4462-89ff-c88f127e09df")
+		)
+		(pin "1"
+			(uuid "9efd0559-5401-450a-b3e6-9917cb6fc286")
+		)
+		(instances
+			(project "charging_station"
+				(path "/2c875ca5-6dcc-4c43-960a-59f1c0fcf49d/484f3aed-bb6a-4577-9dd2-0fa6edb3155b"
+					(reference "R4")
+					(unit 1)
+				)
+				(path "/2c875ca5-6dcc-4c43-960a-59f1c0fcf49d/704d9cb5-aa7c-47aa-990d-70b8671de071"
+					(reference "R4")
+					(unit 1)
+				)
+				(path "/2c875ca5-6dcc-4c43-960a-59f1c0fcf49d/7f48d43f-57f0-4760-9610-fedf59b31c32"
+					(reference "R4")
+					(unit 1)
+				)
+				(path "/2c875ca5-6dcc-4c43-960a-59f1c0fcf49d/c6f73afe-2706-4a71-b834-cd92293f7054"
+					(reference "R4")
+					(unit 1)
+				)
+			)
+		)
+	)
+)
