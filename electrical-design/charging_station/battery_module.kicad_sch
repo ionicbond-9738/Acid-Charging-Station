@@ -282,9 +282,9 @@
 			(embedded_fonts no)
 		)
 	)
-	(text "Battery Measurement\nStep down 12v to 3v"
+	(text "Battery Measurement\nStep down 12v to 3v\nfor processor"
 		(exclude_from_sim no)
-		(at 136.906 91.948 0)
+		(at 137.16 93.218 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -337,16 +337,6 @@
 			(type default)
 		)
 		(uuid "678816be-9aaf-49c9-afab-a49881156b35")
-	)
-	(wire
-		(pts
-			(xy 106.68 83.82) (xy 129.54 83.82)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "d07a606d-b599-429c-9934-8ebdd34747ec")
 	)
 	(wire
 		(pts
@@ -426,7 +416,7 @@
 	)
 	(hierarchical_label "data"
 		(shape input)
-		(at 106.68 83.82 180)
+		(at 129.54 83.82 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -468,7 +458,7 @@
 				)
 			)
 		)
-		(property "Value" "RELAY 1"
+		(property "Value" "RELAY MODULE 1"
 			(at 139.065 74.93 0)
 			(effects
 				(font
@@ -547,10 +537,9 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "b4878217-0560-4059-b88b-7ace51564790")
 		(property "Reference" "R8"
-			(at 154.9399 99.06 0)
+			(at 157.226 97.79 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -559,7 +548,7 @@
 			)
 		)
 		(property "Value" "10k"
-			(at 157.4799 99.06 0)
+			(at 157.734 99.568 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -629,10 +618,9 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "ddcd5e99-211e-4fce-b4ef-ede245c6be86")
 		(property "Reference" "R4"
-			(at 152.4 92.7099 0)
+			(at 151.13 93.98 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -641,7 +629,7 @@
 			)
 		)
 		(property "Value" "30k"
-			(at 152.4 95.2499 0)
+			(at 151.13 96.012 0)
 			(effects
 				(font
 					(size 1.27 1.27)

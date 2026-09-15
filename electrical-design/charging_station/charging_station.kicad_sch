@@ -958,7 +958,6 @@
 		(effects
 			(font
 				(size 1.27 1.27)
-				(color 0 0 0 1)
 			)
 			(justify left)
 		)
@@ -985,7 +984,7 @@
 		(uuid "f6b3db0d-6146-41eb-bbdd-5fb9e9d50894")
 	)
 	(junction
-		(at 156.21 34.29)
+		(at 156.21 39.37)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "02122ad4-4c3b-421a-a521-b5ca961d065c")
@@ -1003,7 +1002,7 @@
 		(uuid "33f16009-ebb5-470c-baa3-6eadb8ff2e06")
 	)
 	(junction
-		(at 160.02 34.29)
+		(at 160.02 39.37)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "4044f5b9-99e3-499b-bb0c-c1278a31030c")
@@ -1033,7 +1032,7 @@
 		(uuid "c865937b-dccb-4e93-b220-69e02a41a16c")
 	)
 	(junction
-		(at 118.11 31.75)
+		(at 118.11 36.83)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "cad3d335-b307-4c03-909e-9734e91f24e7")
@@ -1080,7 +1079,7 @@
 	)
 	(wire
 		(pts
-			(xy 156.21 31.75) (xy 170.18 31.75)
+			(xy 156.21 36.83) (xy 170.18 36.83)
 		)
 		(stroke
 			(width 0)
@@ -1090,7 +1089,7 @@
 	)
 	(wire
 		(pts
-			(xy 160.02 34.29) (xy 170.18 34.29)
+			(xy 160.02 39.37) (xy 170.18 39.37)
 		)
 		(stroke
 			(width 0)
@@ -1100,7 +1099,7 @@
 	)
 	(wire
 		(pts
-			(xy 101.6 31.75) (xy 118.11 31.75)
+			(xy 101.6 36.83) (xy 118.11 36.83)
 		)
 		(stroke
 			(width 0)
@@ -1140,7 +1139,7 @@
 	)
 	(wire
 		(pts
-			(xy 118.11 31.75) (xy 128.27 31.75)
+			(xy 118.11 36.83) (xy 128.27 36.83)
 		)
 		(stroke
 			(width 0)
@@ -1150,7 +1149,7 @@
 	)
 	(wire
 		(pts
-			(xy 156.21 34.29) (xy 160.02 34.29)
+			(xy 156.21 39.37) (xy 160.02 39.37)
 		)
 		(stroke
 			(width 0)
@@ -1220,7 +1219,7 @@
 	)
 	(wire
 		(pts
-			(xy 101.6 34.29) (xy 156.21 34.29)
+			(xy 101.6 39.37) (xy 156.21 39.37)
 		)
 		(stroke
 			(width 0)
@@ -1240,7 +1239,7 @@
 	)
 	(wire
 		(pts
-			(xy 160.02 34.29) (xy 160.02 68.58)
+			(xy 160.02 39.37) (xy 160.02 68.58)
 		)
 		(stroke
 			(width 0)
@@ -1290,7 +1289,7 @@
 	)
 	(wire
 		(pts
-			(xy 118.11 31.75) (xy 118.11 66.04)
+			(xy 118.11 36.83) (xy 118.11 66.04)
 		)
 		(stroke
 			(width 0)
@@ -1329,7 +1328,7 @@
 		(uuid "fa0bb9f3-8099-4a5d-b20d-a7282f59303a")
 	)
 	(label "Charger Negative"
-		(at 101.6 34.29 0)
+		(at 101.6 39.37 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -1339,7 +1338,7 @@
 		(uuid "b0b0aac4-8141-44db-b1d2-50f4607e1322")
 	)
 	(label "Charger Positive"
-		(at 101.6 31.75 0)
+		(at 101.6 36.83 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -1416,7 +1415,7 @@
 	)
 	(global_label "D2"
 		(shape input)
-		(at 128.27 35.56 180)
+		(at 128.27 40.64 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -1426,7 +1425,7 @@
 		)
 		(uuid "30613e92-3894-4952-bea4-c873b60427b1")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 122.8053 35.56 0)
+			(at 122.8053 40.64 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1460,7 +1459,7 @@
 	)
 	(global_label "RELAY_GND"
 		(shape input)
-		(at 142.24 44.45 270)
+		(at 142.24 49.53 270)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -1470,7 +1469,7 @@
 		)
 		(uuid "44a3a9a0-40fa-4a03-94a6-2a0a47bafb60")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 142.24 49.8289 90)
+			(at 142.24 54.9089 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1878,7 +1877,7 @@
 	)
 	(global_label "A0"
 		(shape input)
-		(at 156.21 36.83 0)
+		(at 156.21 41.91 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -1888,7 +1887,7 @@
 		)
 		(uuid "e4ec79a4-c2f2-4bec-bf3a-bde844f51f56")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 161.4933 36.83 0)
+			(at 161.4933 41.91 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2269,7 +2268,7 @@
 	)
 	(symbol
 		(lib_id "Connector_Generic:Conn_01x02")
-		(at 96.52 34.29 180)
+		(at 96.52 39.37 180)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -2278,7 +2277,7 @@
 		(fields_autoplaced yes)
 		(uuid "4b1d7c87-8e34-4f93-87cc-43d86b040ae7")
 		(property "Reference" "J1"
-			(at 96.52 25.4 0)
+			(at 96.52 30.48 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2286,7 +2285,7 @@
 			)
 		)
 		(property "Value" "Charger 1"
-			(at 96.52 27.94 0)
+			(at 96.52 33.02 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2294,7 +2293,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 96.52 34.29 0)
+			(at 96.52 39.37 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2303,7 +2302,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 96.52 34.29 0)
+			(at 96.52 39.37 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2312,7 +2311,7 @@
 			)
 		)
 		(property "Description" "Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"
-			(at 96.52 34.29 0)
+			(at 96.52 39.37 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2477,7 +2476,7 @@
 	)
 	(symbol
 		(lib_id "Connector_Generic:Conn_01x02")
-		(at 175.26 31.75 0)
+		(at 175.26 36.83 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -2486,7 +2485,7 @@
 		(fields_autoplaced yes)
 		(uuid "a9e31329-726d-472e-af79-1d84a74c047b")
 		(property "Reference" "J2"
-			(at 177.8 31.7499 0)
+			(at 177.8 36.8299 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2495,7 +2494,7 @@
 			)
 		)
 		(property "Value" "SB50 00"
-			(at 177.8 34.2899 0)
+			(at 177.8 39.3699 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2504,7 +2503,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 175.26 31.75 0)
+			(at 175.26 36.83 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2513,7 +2512,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 175.26 31.75 0)
+			(at 175.26 36.83 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2522,7 +2521,7 @@
 			)
 		)
 		(property "Description" "Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"
-			(at 175.26 31.75 0)
+			(at 175.26 36.83 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2840,7 +2839,7 @@
 		)
 	)
 	(sheet
-		(at 128.27 26.67)
+		(at 128.27 31.75)
 		(size 27.94 17.78)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -2856,7 +2855,7 @@
 		)
 		(uuid "7f48d43f-57f0-4760-9610-fedf59b31c32")
 		(property "Sheetname" "battery_module"
-			(at 128.27 25.9584 0)
+			(at 128.27 31.0384 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2865,7 +2864,7 @@
 			)
 		)
 		(property "Sheetfile" "battery_module.kicad_sch"
-			(at 128.27 45.0346 0)
+			(at 128.27 50.1146 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2874,7 +2873,7 @@
 			)
 		)
 		(pin "battery_p" input
-			(at 156.21 31.75 0)
+			(at 156.21 36.83 0)
 			(uuid "6224aecc-33f9-4411-ac69-f237ee45e7a3")
 			(effects
 				(font
@@ -2884,7 +2883,7 @@
 			)
 		)
 		(pin "charger_p" input
-			(at 128.27 31.75 180)
+			(at 128.27 36.83 180)
 			(uuid "1e6f607d-8714-423e-8e54-32681f5e5eb8")
 			(effects
 				(font
@@ -2894,7 +2893,7 @@
 			)
 		)
 		(pin "data" input
-			(at 128.27 35.56 180)
+			(at 128.27 40.64 180)
 			(uuid "9c9ec4b6-9c99-4f04-b0f3-933e804620f5")
 			(effects
 				(font
@@ -2904,7 +2903,7 @@
 			)
 		)
 		(pin "gnd" input
-			(at 142.24 44.45 270)
+			(at 142.24 49.53 270)
 			(uuid "abd7c348-a081-4ead-8ef0-55f7ccabbfe9")
 			(effects
 				(font
@@ -2914,7 +2913,7 @@
 			)
 		)
 		(pin "vcc" input
-			(at 142.24 26.67 90)
+			(at 142.24 31.75 90)
 			(uuid "f3bbbc89-f932-45f5-939a-b509b97d936f")
 			(effects
 				(font
@@ -2924,7 +2923,7 @@
 			)
 		)
 		(pin "battery_n" input
-			(at 156.21 34.29 0)
+			(at 156.21 39.37 0)
 			(uuid "6af2ccde-fe8e-41ce-a0fd-c50407c6bafe")
 			(effects
 				(font
@@ -2934,7 +2933,7 @@
 			)
 		)
 		(pin "BAT_MEASURE" input
-			(at 156.21 36.83 0)
+			(at 156.21 41.91 0)
 			(uuid "52f78e9d-a502-4968-8943-153a71234f6b")
 			(effects
 				(font
