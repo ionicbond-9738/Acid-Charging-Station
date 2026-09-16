@@ -952,12 +952,24 @@
 			(embedded_fonts no)
 		)
 	)
-	(text "GREEN - Charge\nGREEN BLINKING - Charging\nYELLOW - MEASURING\nRED - FAULT"
+	(text "YELLOW - MEASURING\n"
 		(exclude_from_sim no)
-		(at 25.4 113.792 0)
+		(at 36.322 115.062 0)
 		(effects
 			(font
 				(size 1.27 1.27)
+				(color 255 249 0 1)
+			)
+		)
+		(uuid "5c4c691e-7152-48ee-8846-862b8aa8e3c8")
+	)
+	(text "GREEN - Charge\n"
+		(exclude_from_sim no)
+		(at 25.4 110.236 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+				(color 0 255 1 1)
 			)
 			(justify left)
 		)
@@ -972,6 +984,39 @@
 			)
 		)
 		(uuid "8a55304b-a085-4376-b242-9502f4b6b5f3")
+	)
+	(text "RED - FAULT"
+		(exclude_from_sim no)
+		(at 32.004 117.348 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+				(color 255 0 0 1)
+			)
+		)
+		(uuid "b4c99e87-f082-4a24-9a28-6950a7bdfb74")
+	)
+	(text "GREEN BLINKING - Charging\n"
+		(exclude_from_sim no)
+		(at 39.37 112.522 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+				(color 93 255 64 0.87)
+			)
+		)
+		(uuid "b7aa6a09-ac06-48f5-9a81-53674cc81bff")
+	)
+	(text "Charger outputs 12v ⎓ 5A"
+		(exclude_from_sim no)
+		(at 112.014 30.734 0)
+		(effects
+			(font
+				(face "KiCad Font")
+				(size 1.27 1.27)
+			)
+		)
+		(uuid "c2dffe3b-cb65-42e5-8836-315ed18e724b")
 	)
 	(text "PWM Addressable LEDs\nEach reports battery status\n"
 		(exclude_from_sim no)
@@ -1547,7 +1592,7 @@
 	)
 	(global_label "RELAY_VCC"
 		(shape input)
-		(at 142.24 26.67 90)
+		(at 142.24 31.75 90)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -1557,7 +1602,7 @@
 		)
 		(uuid "6e6b288a-bcea-4da8-b421-0eacfac7fbfe")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 142.24 21.3879 90)
+			(at 142.24 26.4679 90)
 			(effects
 				(font
 					(size 1.27 1.27)
