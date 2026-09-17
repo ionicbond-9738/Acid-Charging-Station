@@ -24,6 +24,7 @@ void loop()
 
   if (ElapsedTime >= 120000)
   {
+    charger.DisableCharging();
     charger.Update();
     startTime = millis();
   }

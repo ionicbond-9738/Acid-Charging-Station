@@ -18,6 +18,7 @@ namespace acid::hardware
         void EnableCharging();
         void MeasureAll();
         void Update();
+
     private:
         Battery ChargeClosest();
         Battery ChargeFarthest();

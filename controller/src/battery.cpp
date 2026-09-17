@@ -35,10 +35,12 @@ namespace acid::hardware
         const float chargedVoltage = 12.6;
         return Measure() >= chargedVoltage;
     }
-    void Battery::SetStatus(BatteryStatus status){
+    void Battery::SetStatus(BatteryStatus status)
+    {
         m_status = status;
     }
-    BatteryStatus Battery::GetStatus(){
+    BatteryStatus Battery::GetStatus()
+    {
         return m_status;
     }
 }

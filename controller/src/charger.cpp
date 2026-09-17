@@ -102,9 +102,16 @@ namespace acid::hardware
         Charge(toCharge.GetID());
     }
 
-    void Charger::Update(){
-        if(m_batteries.at(m_activeId).IsCharged()){
+    void Charger::Update()
+    {
+        uint8_t lastId = m_activeId;
+        if (m_batteries.at(m_activeId).IsCharged())
+        {
             UpdateCharged();
+        }
+        if (lastId == m_activeId)
+        {
+            Charge(m_activeId);
         }
     }
 
