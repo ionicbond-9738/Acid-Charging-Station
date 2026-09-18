@@ -12,21 +12,23 @@ jobs:
     name: Format
     runs-on: ubuntu-latest
 
-    defaults:
-      run:
-        working-directory: controller
-
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Set up Python
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Fetch all history and metadata
+        run: |
+          git checkout -b pr
+          git branch -f main origin/main
+      - name: Set up Python 3.12
         uses: actions/setup-python@v5
         with:
-          python-version: "3.10"
-
+          python-version: "3.12"
       - name: Install wpiformat
-        run: pip install wpiformat
-
-      - name: Check formatting
-        run: python -m wpiformat --check
+        run: |
+          python -m venv ${{ runner.temp }}/wpiformat
+          ${{ runner.temp }}/wpiformat/bin/pip3 install wpiformat==2025.36
+      - name: Run
+        run: ${{ runner.temp }}/wpiformat/bin/wpiformat
+      - name: Check output
+        run: git --no-pager diff --exit-code HEAD
