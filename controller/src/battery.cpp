@@ -43,8 +43,17 @@ namespace acid::hardware
         m_status = status;
     }
 
+    void Battery::SetChargingState(ChargingState state)
+    {
+        m_chargingState = state;
+    }
+
     BatteryStatus Battery::GetStatus() const
     {
         return m_status;
+    }
+    ChargingState Battery::GetChargingState() const
+    {
+        return m_chargingState;
     }
 }

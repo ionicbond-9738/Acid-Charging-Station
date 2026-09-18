@@ -1,6 +1,7 @@
 #pragma once
 
 #include <stdint.h>
+
 namespace acid::hardware
 {
     constexpr uint8_t INVALID_BATTERY_ID = UINT8_MAX;
@@ -18,7 +19,22 @@ namespace acid::hardware
     inline constexpr BatteryStatus BatteryStatus::FAIR{0.5};
     inline constexpr BatteryStatus BatteryStatus::BAD{0.25};
 
-    class Battery
+    struct ChargingState
+    {
+        uint32_t color;
+
+        static const ChargingState CHARGED;
+        static const ChargingState CHARGING;
+        static const ChargingState IDLE;
+        static const ChargingState DISCONNECTED;
+    };
+
+    inline constexpr ChargingState ChargingState::CHARGED{0x00FF00};
+    inline constexpr ChargingState ChargingState::CHARGING{0xFFFF00};
+    inline constexpr ChargingState ChargingState::IDLE{0x0000FF};
+    inline constexpr ChargingState ChargingState::DISCONNECTED{0x000000};
+
+        class Battery
     {
     public:
         explicit Battery(uint8_t id, uint8_t measurePin, BatteryStatus status);
@@ -28,15 +44,19 @@ namespace acid::hardware
         bool IsCharged();
 
         void SetStatus(BatteryStatus status);
+        void SetChargingState(ChargingState state);
 
         float GetLastVoltage() const;
         uint8_t GetID() const;
         float GetWeight() const;
         BatteryStatus GetStatus() const;
+        ChargingState GetChargingState() const;
 
     private:
         float m_lastVoltage;
         uint8_t m_id, m_measurePin;
         BatteryStatus m_status;
+        ChargingState m_chargingState;
     };
+
 }

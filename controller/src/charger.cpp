@@ -83,6 +83,8 @@ namespace acid::hardware
             }
         }
 
+        setAllChargingStates();
+
         toCharge = ChargeClosest();
 
         if (toCharge.GetWeight() <= 0 || allCharged)
@@ -92,6 +94,7 @@ namespace acid::hardware
             // don't charge if all are charged all none are connected
         }
 
+        toCharge.SetChargingState(ChargingState::CHARGING);
         Charge(toCharge.GetID());
     }
 
@@ -105,6 +108,13 @@ namespace acid::hardware
         if (lastId == m_activeId)
         {
             Charge(m_activeId);
+        }
+        for (Battery &battery : m_batteries)
+        {
+            for (uint8_t i = battery.GetID() * m_ledsPerBattery; i < m_ledsPerBattery * (battery.GetID() + 1); i++)
+            {
+                m_leds.setPixelColor(i, battery.GetChargingState().color);
+            }
         }
     }
 
@@ -122,6 +132,30 @@ namespace acid::hardware
                 continue;
             }
             battery.Measure();
+        }
+    }
+    void Charger::AddLeds(uint8_t ledPin, uint8_t ledsPerBattry)
+    {
+        m_leds = Adafruit_NeoPixel(ledsPerBattry * m_batteries.size(), ledPin, NEO_RGB + NEO_KHZ800);
+        m_ledsPerBattery = ledsPerBattry;
+    }
+
+    void Charger::setAllChargingStates()
+    {
+        for (Battery &battery : m_batteries)
+        {
+            if (battery.GetWeight() <= 0)
+            {
+                battery.SetChargingState(ChargingState::DISCONNECTED);
+            }
+            else if (battery.IsCharged())
+            {
+                battery.SetChargingState(ChargingState::CHARGED);
+            }
+            else
+            {
+                battery.SetChargingState(ChargingState::IDLE);
+            }
         }
     }
 }

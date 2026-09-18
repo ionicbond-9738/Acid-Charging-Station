@@ -17,7 +17,6 @@ void setup()
   charger.AddBattery(Battery{4, 4, BatteryStatus::FAIR}, 3);
   charger.AddBattery(Battery{5, 5, BatteryStatus::FAIR}, 5);
 #endif
-
   m_updateTimer.Reset();
 }
 
