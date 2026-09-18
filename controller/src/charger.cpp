@@ -23,7 +23,7 @@ namespace acid::hardware
 
     void Charger::DisableCharging()
     {
-        for (auto r : m_relays)
+        for (Relay &r : m_relays)
         {
             r.Set(false);
         }
@@ -36,7 +36,7 @@ namespace acid::hardware
 
     void Charger::MeasureAll()
     {
-        for (auto r : m_batteries)
+        for (Battery &r : m_batteries)
         {
             r.Measure();
         }
@@ -45,7 +45,7 @@ namespace acid::hardware
     Battery Charger::ChargeClosest()
     {
         Battery toCharge = m_batteries.at(0);
-        for (Battery battery : m_batteries)
+        for (Battery &battery : m_batteries)
         {
             if (battery.GetWeight() > toCharge.GetWeight() && !battery.IsCharged())
             {
@@ -58,7 +58,7 @@ namespace acid::hardware
     Battery Charger::ChargeFarthest() // not currently in use
     {
         Battery toCharge = m_batteries.at(0);
-        for (Battery battery : m_batteries)
+        for (const Battery &battery : m_batteries)
         {
             if (battery.GetWeight() < toCharge.GetWeight() && battery.GetWeight() > 0)
             {
@@ -76,7 +76,7 @@ namespace acid::hardware
         Battery toCharge = m_batteries.at(0);
         bool allCharged = true;
 
-        for (auto battery : m_batteries)
+        for (Battery &battery : m_batteries)
         {
             if (battery.GetWeight() >= 0 && !battery.IsCharged())
             {
@@ -116,7 +116,7 @@ namespace acid::hardware
 
     void Charger::MeasureInactive()
     {
-        for (Battery battery : m_batteries)
+        for (Battery& battery : m_batteries)
         {
             if (battery.GetID() == m_activeId)
             {
