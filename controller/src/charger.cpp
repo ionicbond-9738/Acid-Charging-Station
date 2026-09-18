@@ -1,0 +1,118 @@
+#include "battery.h"
+#include "charger.h"
+
+namespace acid::hardware
+{
+    uint8_t Charger::GetActiveId()
+    {
+        return m_activeId;
+    }
+
+    void Charger::Charge(uint8_t id)
+    {
+        DisableCharging();
+        m_activeId = id;
+        m_relays.at(id).Set(true);
+    }
+
+    void Charger::AddBattery(Battery battery, uint8_t relayPin)
+    {
+        m_batteries.push_back(battery);
+        m_relays.push_back(Relay{relayPin});
+    }
+
+    void Charger::DisableCharging()
+    {
+        for (auto r : m_relays)
+        {
+            r.Set(false);
+        }
+    }
+
+    void Charger::EnableCharging()
+    {
+        m_relays.at(m_activeId).Set(true);
+    }
+
+    void Charger::MeasureAll()
+    {
+        for (auto r : m_batteries)
+        {
+            r.Measure();
+        }
+    }
+
+    Battery Charger::ChargeClosest()
+    {
+        Battery toCharge = m_batteries.at(0);
+        for (Battery battery : m_batteries)
+        {
+            if (battery.GetWeight() > toCharge.GetWeight() && !battery.IsCharged())
+            {
+                toCharge = battery;
+            }
+        }
+        return toCharge;
+    }
+
+    Battery Charger::ChargeFarthest()
+    {
+        Battery toCharge = m_batteries.at(0);
+        for (Battery battery : m_batteries)
+        {
+            if (battery.GetWeight() < toCharge.GetWeight() && battery.GetWeight() > 0)
+            {
+                toCharge = battery;
+            }
+        }
+        return toCharge;
+    }
+
+    void Charger::UpdateCharged()
+    {
+        DisableCharging();
+        delay(3000);
+        MeasureAll();
+        Battery toCharge = m_batteries.at(0);
+        bool allCharged = true;
+
+        for (auto battery : m_batteries)
+        {
+            if (battery.GetWeight() >= 0 && !battery.IsCharged())
+            {
+                allCharged = false;
+            }
+        }
+
+        if (allCharged)
+        {
+            toCharge = ChargeFarthest();
+        }
+        else
+        {
+            toCharge = ChargeClosest();
+        }
+
+        if (toCharge.GetWeight() <= 0)
+        {
+            DisableCharging();
+            return;
+        }
+
+        Charge(toCharge.GetID());
+    }
+
+    void Charger::Update()
+    {
+        uint8_t lastId = m_activeId;
+        if (m_batteries.at(m_activeId).IsCharged())
+        {
+            UpdateCharged();
+        }
+        if (lastId == m_activeId)
+        {
+            Charge(m_activeId);
+        }
+    }
+
+}

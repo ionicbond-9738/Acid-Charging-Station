@@ -1,0 +1,34 @@
+namespace acid::hardware
+{
+    class Battery
+    {
+    public:
+        explicit Battery(uint8_t id, uint8_t measurePin, BatteryStatus status);
+
+    public:
+        float Measure();
+        bool IsCharged();
+
+        void SetStatus(BatteryStatus status);
+
+        float GetLastVoltage() const;
+        uint8_t GetID() const;
+        float GetWeight() const;
+        BatteryStatus GetStatus() const;
+
+    private:
+        float m_lastVoltage;
+        uint8_t m_id, m_measurePin;
+        BatteryStatus m_status;
+    };
+
+    struct BatteryStatus
+    {
+    public:
+        float weight;
+    };
+
+    inline constexpr BatteryStatus GOOD{1};
+    inline constexpr BatteryStatus FAIR{0.5};
+    inline constexpr BatteryStatus BAD{0.25};
+}
