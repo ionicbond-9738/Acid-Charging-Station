@@ -120,7 +120,7 @@ namespace acid::hardware
         {
             if (battery.GetID() == m_activeId)
             {
-                break;
+                continue;
             }
             battery.Measure();
         }
