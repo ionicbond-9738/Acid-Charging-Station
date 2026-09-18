@@ -2,7 +2,14 @@ name: PlatformIO
 
 on:
   push:
+    branches:
+      - main
+    paths:
+      - "controller/**"
+
   pull_request:
+    paths:
+      - "controller/**"
 
 permissions:
   contents: read
