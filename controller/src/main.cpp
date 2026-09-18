@@ -1,12 +1,11 @@
 #include <Arduino.h>
-#include "relay.h"
 #include "charger.h"
 #include "elapsed.h"
 
 using namespace acid;
 using namespace acid::hardware;
 
-const unsigned long waitTime = 120000l; // millis
+const unsigned long waitTime = 30000l; // millis
 
 Charger charger{};
 time::ElapsedTime m_updateTimer{};
@@ -24,6 +23,19 @@ void setup()
 
 void loop()
 {
+  uint8_t activeRelayCount = 0;
+  for (const Relay &r : charger.GetRelays())
+  {
+    activeRelayCount += r.getState() ? 1 : 0;
+  }
+  if (activeRelayCount > 1)
+  { // failsafe for if two batteries are charging at the same time, not sure this works or if necessary
+    charger.DisableCharging();
+    return;
+  }
+
+  charger.MeasureInactive();
+
   if (m_updateTimer.ResetIfElapsed(waitTime))
   {
     charger.DisableCharging();
