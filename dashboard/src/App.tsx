@@ -45,14 +45,11 @@ function App() {
         }}
       >
         <Grid container spacing={2}>
-          <BatteryCard
-            battery={{ id: 1, voltage: 12.4, percentage: 100, status: "full" }}
-          />
+          <BatteryCard battery={{ id: 1, voltage: 12.4, status: "full" }} />
           <BatteryCard
             battery={{
               id: 2,
               voltage: 12.1,
-              percentage: 75,
               status: "charging",
             }}
           />
@@ -60,18 +57,14 @@ function App() {
             battery={{
               id: 3,
               voltage: 11.8,
-              percentage: 50,
               status: "connected",
             }}
           />
-          <BatteryCard
-            battery={{ id: 4, voltage: 12.6, percentage: 100, status: "full" }}
-          />
+          <BatteryCard battery={{ id: 4, voltage: 12.6, status: "full" }} />
           <BatteryCard
             battery={{
               id: 5,
               voltage: 11.4,
-              percentage: 25,
               status: "connected",
             }}
           />
@@ -79,7 +72,6 @@ function App() {
             battery={{
               id: 6,
               voltage: 12.4,
-              percentage: 100,
               status: "disconnected",
             }}
           />
@@ -87,7 +79,6 @@ function App() {
             battery={{
               id: 7,
               voltage: 12.1,
-              percentage: 75,
               status: "charging",
             }}
           />
@@ -95,16 +86,11 @@ function App() {
             battery={{
               id: 8,
               voltage: 11.8,
-              percentage: 50,
               status: "connected",
             }}
           />
-          <BatteryCard
-            battery={{ id: 9, voltage: 12.6, percentage: 100, status: "full" }}
-          />
-          <BatteryCard
-            battery={{ id: 10, voltage: 11.4, percentage: 25, status: "error" }}
-          />
+          <BatteryCard battery={{ id: 9, voltage: 12.6, status: "full" }} />
+          <BatteryCard battery={{ id: 10, voltage: 11.4, status: "error" }} />
         </Grid>
       </Box>
     </Box>
