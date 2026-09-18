@@ -109,18 +109,16 @@ namespace acid::hardware
         {
             Charge(m_activeId);
         }
-        for (Battery &battery : m_batteries)
-        {
-            for (uint8_t i = battery.GetID() * m_ledsPerBattery; i < m_ledsPerBattery * (battery.GetID() + 1); i++)
-            {
-                m_leds.setPixelColor(i, battery.GetChargingState().color);
-            }
-        }
     }
 
     const std::vector<Relay> &Charger::GetRelays() const
     {
         return m_relays;
+    }
+
+    const std::vector<Battery> &Charger::GetBatteries() const
+    {
+        return m_batteries;
     }
 
     void Charger::MeasureInactive()
@@ -133,11 +131,6 @@ namespace acid::hardware
             }
             battery.Measure();
         }
-    }
-    void Charger::AddLeds(uint8_t ledPin, uint8_t ledsPerBattry)
-    {
-        m_leds = Adafruit_NeoPixel(ledsPerBattry * m_batteries.size(), ledPin, NEO_RGB + NEO_KHZ800);
-        m_ledsPerBattery = ledsPerBattry;
     }
 
     void Charger::setAllChargingStates()

@@ -1,14 +1,20 @@
 #include <Arduino.h>
 #include "charger.h"
 #include "elapsed.h"
+#include "led.h"
 
 using namespace acid;
 using namespace acid::hardware;
+
+#define PIXELSPERBATTERY 5
+#define BATTERYCOUNT 10
+#define LEDPIN 13
 
 const unsigned long waitTime = 30000l; // millis
 
 Charger charger{};
 time::ElapsedTime m_updateTimer{};
+Led led{charger, LEDPIN , PIXELSPERBATTERY , BATTERYCOUNT};
 
 void setup()
 {
@@ -39,5 +45,6 @@ void loop()
   {
     charger.DisableCharging();
     charger.Update();
+    led.SetAllLeds();
   }
 }
