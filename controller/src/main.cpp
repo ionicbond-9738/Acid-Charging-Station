@@ -1,18 +1,20 @@
 #include <Arduino.h>
 #include "relay.h"
 #include "charger.h"
+
 using namespace acid::hardware;
 
-#define waitTime 120
+const long waitTime = 120000;
+
 Charger charger{};
 unsigned long startTime;
+
 void setup()
 {
-
 #if 1
-  charger.AddBattery(Battery{3, 3}, 2);
-  charger.AddBattery(Battery{4, 4}, 3);
-  charger.AddBattery(Battery{5, 5}, 5);
+  charger.AddBattery(Battery{3, 3, FAIR}, 2);
+  charger.AddBattery(Battery{4, 4, FAIR}, 3);
+  charger.AddBattery(Battery{5, 5, FAIR}, 5);
 #endif
   startTime = millis();
 }
@@ -22,7 +24,7 @@ void loop()
   unsigned long CurrentTime = millis();
   unsigned long ElapsedTime = CurrentTime - startTime;
 
-  if (ElapsedTime >= 120000)
+  if (ElapsedTime >= waitTime)
   {
     charger.DisableCharging();
     charger.Update();

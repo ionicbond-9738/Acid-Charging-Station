@@ -26,20 +26,23 @@ namespace acid::hardware
         return m_id;
     }
 
-    float Battery::GetWeight()
+    float Battery::GetWeight() const
     {
         return m_status.weight * m_lastVoltage;
     }
+
     bool Battery::IsCharged()
     {
         const float chargedVoltage = 12.6;
         return Measure() >= chargedVoltage;
     }
+
     void Battery::SetStatus(BatteryStatus status)
     {
         m_status = status;
     }
-    BatteryStatus Battery::GetStatus()
+
+    BatteryStatus Battery::GetStatus() const
     {
         return m_status;
     }
