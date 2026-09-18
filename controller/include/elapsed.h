@@ -1,3 +1,5 @@
+#pragma once
+
 namespace acid::time
 {
     class ElapsedTime

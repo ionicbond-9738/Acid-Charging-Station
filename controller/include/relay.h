@@ -1,3 +1,6 @@
+#pragma once
+
+#include <stdint.h>
 namespace acid::hardware
 {
     class Relay

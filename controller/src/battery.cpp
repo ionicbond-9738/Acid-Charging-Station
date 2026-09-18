@@ -19,6 +19,7 @@ namespace acid::hardware
     float Battery::Measure()
     {
         m_lastVoltage = analogRead(m_measurePin) * (R1 + R2) / R1;
+        return m_lastVoltage;
     }
 
     uint8_t Battery::GetID() const
