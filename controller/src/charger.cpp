@@ -11,8 +11,11 @@ namespace acid::hardware
     void Charger::Charge(uint8_t id)
     {
         DisableCharging();
-        m_activeId = id;
-        m_relays.at(id).Set(true);
+        if (id != INVALID_BATTERY_ID)
+        {
+            m_activeId = id;
+            m_relays.at(id).Set(true);
+        }
     }
 
     void Charger::AddBattery(Battery battery, uint8_t relayPin)
@@ -27,11 +30,7 @@ namespace acid::hardware
         {
             r.Set(false);
         }
-    }
-
-    void Charger::EnableCharging()
-    {
-        m_relays.at(m_activeId).Set(true);
+        m_activeId = INVALID_BATTERY_ID;
     }
 
     void Charger::MeasureAll()
@@ -109,14 +108,14 @@ namespace acid::hardware
         }
     }
 
-    std::vector<Relay> Charger::GetRelays() const
+    const std::vector<Relay> &Charger::GetRelays() const
     {
         return m_relays;
     }
 
     void Charger::MeasureInactive()
     {
-        for (Battery& battery : m_batteries)
+        for (Battery &battery : m_batteries)
         {
             if (battery.GetID() == m_activeId)
             {

@@ -1,5 +1,6 @@
 namespace acid::hardware
 {
+    constexpr uint8_t INVALID_BATTERY_ID = UINT8_MAX;
     class Battery
     {
     public:
