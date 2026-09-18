@@ -2,7 +2,14 @@ name: WPIFormat
 
 on:
   push:
+    branches:
+      - main
+    paths:
+      - "controller/**"
+
   pull_request:
+    paths:
+      - "controller/**"
 
 permissions:
   contents: read
@@ -29,6 +36,6 @@ jobs:
           python -m venv ${{ runner.temp }}/wpiformat
           ${{ runner.temp }}/wpiformat/bin/pip3 install wpiformat==2025.36
       - name: Run
-        run: ${{ runner.temp }}/wpiformat/bin/wpiformat
+        run: ${{ runner.temp }}/wpiformat/bin/wpiformat -f controller
       - name: Check output
         run: git --no-pager diff --exit-code HEAD
