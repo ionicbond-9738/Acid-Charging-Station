@@ -1,0 +1,17 @@
+namespace acid::time
+{
+    class ElapsedTime
+    {
+    public:
+        ElapsedTime();
+
+    public:
+        void Reset();
+
+        unsigned long GetElapsedTime() const;
+        bool ResetIfElapsed(long milliseconds);
+
+    private:
+        unsigned long m_startTime{0};
+    };
+}

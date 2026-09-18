@@ -26,9 +26,13 @@ namespace acid::hardware
     {
     public:
         float weight;
+
+        static const BatteryStatus GOOD;
+        static const BatteryStatus FAIR;
+        static const BatteryStatus BAD;
     };
 
-    inline constexpr BatteryStatus GOOD{1};
-    inline constexpr BatteryStatus FAIR{0.5};
-    inline constexpr BatteryStatus BAD{0.25};
+    inline constexpr BatteryStatus BatteryStatus::GOOD{1};
+    inline constexpr BatteryStatus BatteryStatus::FAIR{0.5};
+    inline constexpr BatteryStatus BatteryStatus::BAD{0.25};
 }
