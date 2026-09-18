@@ -6,7 +6,7 @@
 using namespace acid;
 using namespace acid::hardware;
 
-const unsigned long waitTime = 120000l; // millis
+const unsigned long waitTime = 30000l; // millis
 
 Charger charger{};
 time::ElapsedTime m_updateTimer{};
@@ -24,6 +24,20 @@ void setup()
 
 void loop()
 {
+  uint8_t activeRelayCount = 0;
+  for (auto r : charger.GetRelays())
+  {
+    activeRelayCount += r.getState() ? 1 : 0;
+  }
+  if (activeRelayCount > 1)
+  {
+    charger.DisableCharging();
+    return;
+  }
+  // failsafe for if two batteries are charging at the same time, not sure this works or if necessary
+
+  charger.MeasureInactive();
+
   if (m_updateTimer.ResetIfElapsed(waitTime))
   {
     charger.DisableCharging();

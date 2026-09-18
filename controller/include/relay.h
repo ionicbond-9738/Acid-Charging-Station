@@ -7,8 +7,10 @@ namespace acid::hardware
 
     public:
         void Set(bool active);
+        bool getState() const;
 
     private:
         uint8_t m_dataPin;
+        bool m_active;
     };
 }

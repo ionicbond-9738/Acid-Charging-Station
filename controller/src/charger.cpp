@@ -55,7 +55,7 @@ namespace acid::hardware
         return toCharge;
     }
 
-    Battery Charger::ChargeFarthest()
+    Battery Charger::ChargeFarthest() // not currently in use
     {
         Battery toCharge = m_batteries.at(0);
         for (Battery battery : m_batteries)
@@ -84,19 +84,13 @@ namespace acid::hardware
             }
         }
 
-        if (allCharged)
-        {
-            toCharge = ChargeFarthest();
-        }
-        else
-        {
-            toCharge = ChargeClosest();
-        }
+        toCharge = ChargeClosest();
 
-        if (toCharge.GetWeight() <= 0)
+        if (toCharge.GetWeight() <= 0 || allCharged)
         {
             DisableCharging();
             return;
+            // don't charge if all are charged all none are connected
         }
 
         Charge(toCharge.GetID());
@@ -115,4 +109,20 @@ namespace acid::hardware
         }
     }
 
+    std::vector<Relay> Charger::GetRelays() const
+    {
+        return m_relays;
+    }
+
+    void Charger::MeasureInactive()
+    {
+        for (Battery battery : m_batteries)
+        {
+            if (battery.GetID() == m_activeId)
+            {
+                break;
+            }
+            battery.Measure();
+        }
+    }
 }

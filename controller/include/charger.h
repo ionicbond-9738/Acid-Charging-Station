@@ -18,6 +18,8 @@ namespace acid::hardware
         void EnableCharging();
         void MeasureAll();
         void Update();
+        std::vector<Relay> GetRelays() const;
+        void MeasureInactive();
 
     private:
         Battery ChargeClosest();
