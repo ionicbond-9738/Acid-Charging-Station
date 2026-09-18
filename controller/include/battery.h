@@ -1,6 +1,23 @@
+#pragma once
+
+#include <stdint.h>
 namespace acid::hardware
 {
     constexpr uint8_t INVALID_BATTERY_ID = UINT8_MAX;
+    struct BatteryStatus
+    {
+    public:
+        float weight;
+
+        static const BatteryStatus GOOD;
+        static const BatteryStatus FAIR;
+        static const BatteryStatus BAD;
+    };
+
+    inline constexpr BatteryStatus BatteryStatus::GOOD{1};
+    inline constexpr BatteryStatus BatteryStatus::FAIR{0.5};
+    inline constexpr BatteryStatus BatteryStatus::BAD{0.25};
+
     class Battery
     {
     public:
@@ -22,18 +39,4 @@ namespace acid::hardware
         uint8_t m_id, m_measurePin;
         BatteryStatus m_status;
     };
-
-    struct BatteryStatus
-    {
-    public:
-        float weight;
-
-        static const BatteryStatus GOOD;
-        static const BatteryStatus FAIR;
-        static const BatteryStatus BAD;
-    };
-
-    inline constexpr BatteryStatus BatteryStatus::GOOD{1};
-    inline constexpr BatteryStatus BatteryStatus::FAIR{0.5};
-    inline constexpr BatteryStatus BatteryStatus::BAD{0.25};
 }

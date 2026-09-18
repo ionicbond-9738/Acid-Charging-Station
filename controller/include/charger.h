@@ -1,3 +1,5 @@
+#pragma once
+
 #include <ArduinoSTL.h>
 #include <vector>
 #include "relay.h"
