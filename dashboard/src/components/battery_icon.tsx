@@ -1,6 +1,7 @@
 import { useEffect, useId, useState } from "react";
 import { stateData, type BatteryState } from "../battery";
 import { Box } from "@mui/material";
+import ElectricBoltIcon from '@mui/icons-material/ElectricBolt';
 
 export interface BatteryIconProps {
   percentage: number;
@@ -321,16 +322,15 @@ export function BatteryIcon({ percentage, voltage, state }: BatteryIconProps) {
 
               {/* ================= MOVING REFLECTION ================= */}
 
+              {/* ================= MOVING REFLECTION (CONFINED TO LIQUID HEIGHT) ================= */}
               <rect
                 x={inner.x - inner.width}
-                y={fillY - 10}
+                y={fillY}                  // <-- CHANGED: Starts directly at the liquid top line
                 width={inner.width}
-                height={inner.height + 20}
+                height={fillHeight}        // <-- CHANGED: Matches exact liquid fill height
                 fill={`url(#${clipId}-shine)`}
                 opacity={isHovered ? 1 : 0.8}
-                style={{
-                  transition: "opacity 250ms ease",
-                }}
+                style={{ transition: "opacity 250ms ease" }}
               >
                 <animateTransform
                   attributeName="transform"
@@ -419,32 +419,25 @@ export function BatteryIcon({ percentage, voltage, state }: BatteryIconProps) {
         {/* ================= CHARGING ================= */}
 
         {isCharging && (
-          <g>
-            <text
-              x="100"
-              y="115"
-              textAnchor="middle"
-              dominantBaseline="middle"
-              className="select-none"
-              fontSize="28"
-              fontWeight="bold"
-              fill="currentColor"
-              style={{
-                transformBox: "fill-box",
-                transformOrigin: "center",
-                transform: isHovered ? "scale(1.15)" : "scale(1)",
-                transition: "transform 200ms ease",
+          <foreignObject x="86" y="102" width="28" height="28">
+            <Box
+              sx={{
+                width: "100%",
+                height: "100%",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                color: "inherit",
+                animation: "pulse 1.8s infinite ease-in-out",
+                "@keyframes pulse": {
+                  "0%, 100%": { opacity: 0.5, transform: "scale(0.95)" },
+                  "50%": { opacity: 1, transform: "scale(1.1)" },
+                },
               }}
             >
-              ⚡{/* Gentle pulse */}
-              <animate
-                attributeName="opacity"
-                values="0.65;1;0.75;1;0.65"
-                dur="1.8s"
-                repeatCount="indefinite"
-              />
-            </text>
-          </g>
+              <ElectricBoltIcon sx={{ fontSize: "24px", color: "inherit" }} />
+            </Box>
+          </foreignObject>
         )}
       </svg>
     </Box>
