@@ -1,7 +1,7 @@
 (kicad_sch
-	(version 20250114)
+	(version 20260306)
 	(generator "eeschema")
-	(generator_version "9.0")
+	(generator_version "10.0")
 	(uuid "2c875ca5-6dcc-4c43-960a-59f1c0fcf49d")
 	(paper "A4")
 	(title_block
@@ -20,8 +20,12 @@
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
 			(property "Reference" "J"
 				(at 0 2.54 0)
+				(show_name no)
+				(do_not_autoplace no)
 				(effects
 					(font
 						(size 1.27 1.27)
@@ -30,6 +34,8 @@
 			)
 			(property "Value" "Conn_01x02"
 				(at 0 -5.08 0)
+				(show_name no)
+				(do_not_autoplace no)
 				(effects
 					(font
 						(size 1.27 1.27)
@@ -38,47 +44,57 @@
 			)
 			(property "Footprint" ""
 				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
 				(effects
 					(font
 						(size 1.27 1.27)
 					)
-					(hide yes)
 				)
 			)
-			(property "Datasheet" "~"
+			(property "Datasheet" ""
 				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
 				(effects
 					(font
 						(size 1.27 1.27)
 					)
-					(hide yes)
 				)
 			)
 			(property "Description" "Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"
 				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
 				(effects
 					(font
 						(size 1.27 1.27)
 					)
-					(hide yes)
 				)
 			)
 			(property "ki_keywords" "connector"
 				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
 				(effects
 					(font
 						(size 1.27 1.27)
 					)
-					(hide yes)
 				)
 			)
 			(property "ki_fp_filters" "Connector*:*_1x??_*"
 				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
 				(effects
 					(font
 						(size 1.27 1.27)
 					)
-					(hide yes)
 				)
 			)
 			(symbol "Conn_01x02_1_1"
@@ -162,8 +178,12 @@
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
 			(property "Reference" "J"
 				(at 0 5.08 0)
+				(show_name no)
+				(do_not_autoplace no)
 				(effects
 					(font
 						(size 1.27 1.27)
@@ -172,6 +192,8 @@
 			)
 			(property "Value" "Conn_01x03"
 				(at 0 -5.08 0)
+				(show_name no)
+				(do_not_autoplace no)
 				(effects
 					(font
 						(size 1.27 1.27)
@@ -180,47 +202,57 @@
 			)
 			(property "Footprint" ""
 				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
 				(effects
 					(font
 						(size 1.27 1.27)
 					)
-					(hide yes)
 				)
 			)
-			(property "Datasheet" "~"
+			(property "Datasheet" ""
 				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
 				(effects
 					(font
 						(size 1.27 1.27)
 					)
-					(hide yes)
 				)
 			)
 			(property "Description" "Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)"
 				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
 				(effects
 					(font
 						(size 1.27 1.27)
 					)
-					(hide yes)
 				)
 			)
 			(property "ki_keywords" "connector"
 				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
 				(effects
 					(font
 						(size 1.27 1.27)
 					)
-					(hide yes)
 				)
 			)
 			(property "ki_fp_filters" "Connector*:*_1x??_*"
 				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
 				(effects
 					(font
 						(size 1.27 1.27)
 					)
-					(hide yes)
 				)
 			)
 			(symbol "Conn_01x03_1_1"
@@ -329,8 +361,12 @@
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
 			(property "Reference" "A"
 				(at -10.16 23.495 0)
+				(show_name no)
+				(do_not_autoplace no)
 				(effects
 					(font
 						(size 1.27 1.27)
@@ -340,6 +376,8 @@
 			)
 			(property "Value" "Arduino_Nano_Every"
 				(at 5.08 -24.13 0)
+				(show_name no)
+				(do_not_autoplace no)
 				(effects
 					(font
 						(size 1.27 1.27)
@@ -349,48 +387,58 @@
 			)
 			(property "Footprint" "Module:Arduino_Nano"
 				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
 				(effects
 					(font
 						(size 1.27 1.27)
 						(italic yes)
 					)
-					(hide yes)
 				)
 			)
 			(property "Datasheet" "https://content.arduino.cc/assets/NANOEveryV3.0_sch.pdf"
 				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
 				(effects
 					(font
 						(size 1.27 1.27)
 					)
-					(hide yes)
 				)
 			)
 			(property "Description" "Arduino Nano Every"
 				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
 				(effects
 					(font
 						(size 1.27 1.27)
 					)
-					(hide yes)
 				)
 			)
 			(property "ki_keywords" "Arduino nano microcontroller module USB UPDI AATMega4809 AVR"
 				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
 				(effects
 					(font
 						(size 1.27 1.27)
 					)
-					(hide yes)
 				)
 			)
 			(property "ki_fp_filters" "Arduino*Nano*"
 				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
 				(effects
 					(font
 						(size 1.27 1.27)
 					)
-					(hide yes)
 				)
 			)
 			(symbol "Arduino_Nano_Every_0_1"
@@ -436,6 +484,42 @@
 						)
 					)
 					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at 12.7 15.24 180)
+					(length 2.54)
+					(name "~{RESET}"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at 0 -25.4 90)
+					(length 2.54)
+					(name "GND"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "4"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -659,61 +743,6 @@
 						)
 					)
 				)
-				(pin power_in line
-					(at -2.54 25.4 270)
-					(length 2.54)
-					(name "VIN"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "30"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 0 -25.4 90)
-					(length 2.54)
-					(hide yes)
-					(name "GND"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "29"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin power_in line
-					(at 0 -25.4 90)
-					(length 2.54)
-					(name "GND"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "4"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
 				(pin power_out line
 					(at 2.54 25.4 270)
 					(length 2.54)
@@ -725,60 +754,6 @@
 						)
 					)
 					(number "17"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin power_out line
-					(at 5.08 25.4 270)
-					(length 2.54)
-					(name "+5V"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "27"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin input line
-					(at 12.7 15.24 180)
-					(length 2.54)
-					(name "~{RESET}"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "3"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin input line
-					(at 12.7 12.7 180)
-					(length 2.54)
-					(name "~{RESET}"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "28"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -948,13 +923,86 @@
 						)
 					)
 				)
+				(pin power_out line
+					(at 5.08 25.4 270)
+					(length 2.54)
+					(name "+5V"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "27"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at 12.7 12.7 180)
+					(length 2.54)
+					(name "~{RESET}"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "28"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -25.4 90)
+					(length 2.54)
+					(hide yes)
+					(name "GND"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "29"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at -2.54 25.4 270)
+					(length 2.54)
+					(name "VIN"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "30"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
 			)
 			(embedded_fonts no)
 		)
 	)
-	(text "YELLOW - MEASURING\n"
+	(text "YELLOW - Charging\n\n"
 		(exclude_from_sim no)
-		(at 36.322 115.062 0)
+		(at 34.544 115.824 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -963,9 +1011,9 @@
 		)
 		(uuid "5c4c691e-7152-48ee-8846-862b8aa8e3c8")
 	)
-	(text "GREEN - Charge\n"
+	(text "GREEN - Charged\n\n"
 		(exclude_from_sim no)
-		(at 25.4 110.236 0)
+		(at 24.892 111.506 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -974,6 +1022,17 @@
 			(justify left)
 		)
 		(uuid "65f2f8c1-629e-4a02-9732-d30c76227ea0")
+	)
+	(text "BLUE - IDLE"
+		(exclude_from_sim no)
+		(at 30.988 117.094 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+				(color 60 0 255 1)
+			)
+		)
+		(uuid "8681ac40-d00e-4e4f-9928-8b60715072d2")
 	)
 	(text "Arduino (5v logic)\nResponsible for battery switching and data report"
 		(exclude_from_sim no)
@@ -987,7 +1046,7 @@
 	)
 	(text "RED - FAULT"
 		(exclude_from_sim no)
-		(at 32.004 117.348 0)
+		(at 31.242 119.634 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -996,7 +1055,7 @@
 		)
 		(uuid "b4c99e87-f082-4a24-9a28-6950a7bdfb74")
 	)
-	(text "GREEN BLINKING - Charging\n"
+	(text "GREEN BLINKING - Measuring"
 		(exclude_from_sim no)
 		(at 39.37 112.522 0)
 		(effects
@@ -1415,12 +1474,14 @@
 		(uuid "06bd7cd1-7911-4991-8d1f-40fc7a716ff1")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 30.0953 54.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 				(justify right)
-				(hide yes)
 			)
 		)
 	)
@@ -1437,12 +1498,14 @@
 		(uuid "08ef9e5c-1695-4c2f-a951-2f3835d45d91")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 127.8853 124.46 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 				(justify right)
-				(hide yes)
 			)
 		)
 	)
@@ -1459,12 +1522,14 @@
 		(uuid "0ec487d7-fe7c-4516-806d-ae09a08d1e9e")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 69.85 107.0619 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 				(justify left)
-				(hide yes)
 			)
 		)
 	)
@@ -1481,12 +1546,14 @@
 		(uuid "30613e92-3894-4952-bea4-c873b60427b1")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 127.8853 36.83 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 				(justify right)
-				(hide yes)
 			)
 		)
 	)
@@ -1503,12 +1570,14 @@
 		(uuid "422e4bfc-c2c9-4a01-afb3-1fe8ae9af168")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 147.32 51.8679 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 				(justify left)
-				(hide yes)
 			)
 		)
 	)
@@ -1525,12 +1594,14 @@
 		(uuid "44a3a9a0-40fa-4a03-94a6-2a0a47bafb60")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 147.32 51.0989 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 				(justify right)
-				(hide yes)
 			)
 		)
 	)
@@ -1547,12 +1618,14 @@
 		(uuid "49650864-2336-40ff-815c-68ce3f4e4736")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 147.32 138.7289 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 				(justify right)
-				(hide yes)
 			)
 		)
 	)
@@ -1569,12 +1642,14 @@
 		(uuid "5b011bd3-2cbc-4276-8888-e9e5c3f9eaad")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 147.32 110.2879 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 				(justify left)
-				(hide yes)
 			)
 		)
 	)
@@ -1591,12 +1666,14 @@
 		(uuid "6aa0dfc6-1911-4ba0-b1e6-f8e882bd0b1b")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 147.32 81.0779 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 				(justify left)
-				(hide yes)
 			)
 		)
 	)
@@ -1613,12 +1690,14 @@
 		(uuid "6e6b288a-bcea-4da8-b421-0eacfac7fbfe")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 147.32 22.6579 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 				(justify left)
-				(hide yes)
 			)
 		)
 	)
@@ -1635,12 +1714,14 @@
 		(uuid "7bbd450a-d01c-4676-af2b-b71557dd6dbf")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 127.8853 66.04 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 				(justify right)
-				(hide yes)
 			)
 		)
 	)
@@ -1657,12 +1738,14 @@
 		(uuid "839e9f00-419b-4c22-b91d-ae6888af44fc")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 30.0953 52.07 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 				(justify right)
-				(hide yes)
 			)
 		)
 	)
@@ -1679,12 +1762,14 @@
 		(uuid "841bfb77-08df-4d51-bd16-91160bcce9ad")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 53.34 31.5479 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 				(justify left)
-				(hide yes)
 			)
 		)
 	)
@@ -1701,12 +1786,14 @@
 		(uuid "a592757d-8585-4a2b-8961-68ef61283c77")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 66.2433 67.31 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 				(justify left)
-				(hide yes)
 			)
 		)
 	)
@@ -1723,12 +1810,14 @@
 		(uuid "a8f40484-6341-4d9d-8a73-0b01984192af")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 72.39 107.5012 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 				(justify left)
-				(hide yes)
 			)
 		)
 	)
@@ -1745,12 +1834,14 @@
 		(uuid "aeecaeb3-0818-4a6d-9eb2-983e6707bed8")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 30.0953 49.53 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 				(justify right)
-				(hide yes)
 			)
 		)
 	)
@@ -1767,12 +1858,14 @@
 		(uuid "b0031241-ffbb-4887-9ad8-4c488b358583")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 127.8853 95.25 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 				(justify right)
-				(hide yes)
 			)
 		)
 	)
@@ -1789,12 +1882,14 @@
 		(uuid "ba066c1a-72f3-4c4f-8d2e-4b237bbd591e")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 67.31 107.6464 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 				(justify left)
-				(hide yes)
 			)
 		)
 	)
@@ -1811,12 +1906,14 @@
 		(uuid "c0376ba4-57c0-4efd-a695-1c385bfb0325")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 147.32 109.5189 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 				(justify right)
-				(hide yes)
 			)
 		)
 	)
@@ -1833,12 +1930,14 @@
 		(uuid "c1ed55e0-1929-4d0b-bebf-91ffecd2eec6")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 66.2433 64.77 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 				(justify left)
-				(hide yes)
 			)
 		)
 	)
@@ -1855,12 +1954,14 @@
 		(uuid "c8c6b3f3-9a77-42a0-b3df-cfef5510afaa")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 30.0953 57.15 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 				(justify right)
-				(hide yes)
 			)
 		)
 	)
@@ -1877,12 +1978,14 @@
 		(uuid "d49ea613-9e8b-4caf-b6e1-2f720fe45d8f")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 48.26 93.0089 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 				(justify right)
-				(hide yes)
 			)
 		)
 	)
@@ -1899,12 +2002,14 @@
 		(uuid "dba98a33-92b5-4dc9-bfd0-0d0c15b549c7")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 66.2433 69.85 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 				(justify left)
-				(hide yes)
 			)
 		)
 	)
@@ -1921,12 +2026,14 @@
 		(uuid "dd13461f-400b-43ae-b3a8-e649528d050b")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 166.5733 96.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 				(justify left)
-				(hide yes)
 			)
 		)
 	)
@@ -1943,12 +2050,14 @@
 		(uuid "e4ec79a4-c2f2-4bec-bf3a-bde844f51f56")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 166.5733 38.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 				(justify left)
-				(hide yes)
 			)
 		)
 	)
@@ -1965,12 +2074,14 @@
 		(uuid "e7441fe0-bc92-44b5-aab2-c110981a9bf4")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 166.5733 67.31 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 				(justify left)
-				(hide yes)
 			)
 		)
 	)
@@ -1987,12 +2098,14 @@
 		(uuid "e95b9ccd-4b32-4dc6-93b0-56bf6024b968")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 66.2433 62.23 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 				(justify left)
-				(hide yes)
 			)
 		)
 	)
@@ -2009,12 +2122,14 @@
 		(uuid "f046a58b-dc5b-4453-8a65-a59feecf80ce")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 166.5733 125.73 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 				(justify left)
-				(hide yes)
 			)
 		)
 	)
@@ -2031,12 +2146,14 @@
 		(uuid "f87eddef-952c-4068-9d97-8c3fb3d0bf30")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 29.5919 69.85 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 				(justify right)
-				(hide yes)
 			)
 		)
 	)
@@ -2053,16 +2170,22 @@
 		(uuid "f886e625-db1d-4d89-a489-aa218b8bf518")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 147.32 80.3089 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 				(justify right)
-				(hide yes)
 			)
 		)
 	)
 	(rule_area
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
 		(polyline
 			(pts
 				(xy 22.86 26.67) (xy 25.4 24.13) (xy 73.66 24.13) (xy 76.2 26.67) (xy 76.2 95.25) (xy 73.66 97.79)
@@ -2075,10 +2198,14 @@
 			(fill
 				(type none)
 			)
-			(uuid 24df420b-8d37-4051-a56b-c11aa7fe18af)
+			(uuid "24df420b-8d37-4051-a56b-c11aa7fe18af")
 		)
 	)
 	(rule_area
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
 		(polyline
 			(pts
 				(xy 71.12 101.6) (xy 77.47 105.41) (xy 77.47 128.27) (xy 76.2 129.54) (xy 25.4 129.54) (xy 21.59 125.73)
@@ -2091,20 +2218,24 @@
 			(fill
 				(type none)
 			)
-			(uuid 754c035b-af7d-45ca-959c-e28bbe2b2172)
+			(uuid "754c035b-af7d-45ca-959c-e28bbe2b2172")
 		)
 	)
 	(symbol
 		(lib_id "Connector_Generic:Conn_01x03")
 		(at 69.85 120.65 270)
 		(unit 1)
+		(body_style 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
+		(in_pos_files yes)
 		(dnp no)
 		(uuid "396a89c7-6812-43c0-bb80-1349ec3d9e90")
 		(property "Reference" "J6"
 			(at 68.326 123.698 90)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2114,6 +2245,8 @@
 		)
 		(property "Value" "JST XH 3 Pin"
 			(at 64.008 126.492 90)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2123,29 +2256,35 @@
 		)
 		(property "Footprint" ""
 			(at 69.85 120.65 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(hide yes)
 			)
 		)
-		(property "Datasheet" "~"
+		(property "Datasheet" ""
 			(at 69.85 120.65 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(hide yes)
 			)
 		)
 		(property "Description" "Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)"
 			(at 69.85 120.65 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(hide yes)
 			)
 		)
 		(pin "3"
@@ -2170,14 +2309,18 @@
 		(lib_id "MCU_Module:Arduino_Nano_Every")
 		(at 48.26 62.23 0)
 		(unit 1)
+		(body_style 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
+		(in_pos_files yes)
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "458c5a1b-7f42-4663-8637-f8420563559b")
 		(property "Reference" "A1"
 			(at 50.4033 87.63 0)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2187,6 +2330,8 @@
 		)
 		(property "Value" "Arduino_Nano_Every"
 			(at 50.4033 90.17 0)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2196,30 +2341,36 @@
 		)
 		(property "Footprint" "Module:Arduino_Nano"
 			(at 48.26 62.23 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 					(italic yes)
 				)
-				(hide yes)
 			)
 		)
 		(property "Datasheet" "https://content.arduino.cc/assets/NANOEveryV3.0_sch.pdf"
 			(at 48.26 62.23 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(hide yes)
 			)
 		)
 		(property "Description" "Arduino Nano Every"
 			(at 48.26 62.23 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(hide yes)
 			)
 		)
 		(pin "21"
@@ -2325,14 +2476,18 @@
 		(lib_id "Connector_Generic:Conn_01x02")
 		(at 101.6 35.56 180)
 		(unit 1)
+		(body_style 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
+		(in_pos_files yes)
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "4b1d7c87-8e34-4f93-87cc-43d86b040ae7")
 		(property "Reference" "J1"
 			(at 101.6 26.67 0)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2341,6 +2496,8 @@
 		)
 		(property "Value" "Charger 1"
 			(at 101.6 29.21 0)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2349,29 +2506,35 @@
 		)
 		(property "Footprint" ""
 			(at 101.6 35.56 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(hide yes)
 			)
 		)
-		(property "Datasheet" "~"
+		(property "Datasheet" ""
 			(at 101.6 35.56 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(hide yes)
 			)
 		)
 		(property "Description" "Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"
 			(at 101.6 35.56 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(hide yes)
 			)
 		)
 		(pin "1"
@@ -2393,14 +2556,18 @@
 		(lib_id "Connector_Generic:Conn_01x02")
 		(at 180.34 120.65 0)
 		(unit 1)
+		(body_style 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
+		(in_pos_files yes)
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "810057cc-3d8c-4940-b05e-b290c1e751ea")
 		(property "Reference" "J5"
 			(at 182.88 120.6499 0)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2410,6 +2577,8 @@
 		)
 		(property "Value" "SB50 03"
 			(at 182.88 123.1899 0)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2419,29 +2588,35 @@
 		)
 		(property "Footprint" ""
 			(at 180.34 120.65 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(hide yes)
 			)
 		)
-		(property "Datasheet" "~"
+		(property "Datasheet" ""
 			(at 180.34 120.65 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(hide yes)
 			)
 		)
 		(property "Description" "Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"
 			(at 180.34 120.65 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(hide yes)
 			)
 		)
 		(pin "1"
@@ -2463,14 +2638,18 @@
 		(lib_id "Connector_Generic:Conn_01x02")
 		(at 180.34 62.23 0)
 		(unit 1)
+		(body_style 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
+		(in_pos_files yes)
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "9421eca9-6ad9-49ba-896c-6889202c8fe0")
 		(property "Reference" "J3"
 			(at 182.88 62.2299 0)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2480,6 +2659,8 @@
 		)
 		(property "Value" "SB50 01"
 			(at 182.88 64.7699 0)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2489,29 +2670,35 @@
 		)
 		(property "Footprint" ""
 			(at 180.34 62.23 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(hide yes)
 			)
 		)
-		(property "Datasheet" "~"
+		(property "Datasheet" ""
 			(at 180.34 62.23 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(hide yes)
 			)
 		)
 		(property "Description" "Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"
 			(at 180.34 62.23 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(hide yes)
 			)
 		)
 		(pin "1"
@@ -2533,14 +2720,18 @@
 		(lib_id "Connector_Generic:Conn_01x02")
 		(at 180.34 33.02 0)
 		(unit 1)
+		(body_style 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
+		(in_pos_files yes)
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "a9e31329-726d-472e-af79-1d84a74c047b")
 		(property "Reference" "J2"
 			(at 182.88 33.0199 0)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2550,6 +2741,8 @@
 		)
 		(property "Value" "SB50 00"
 			(at 182.88 35.5599 0)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2559,29 +2752,35 @@
 		)
 		(property "Footprint" ""
 			(at 180.34 33.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(hide yes)
 			)
 		)
-		(property "Datasheet" "~"
+		(property "Datasheet" ""
 			(at 180.34 33.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(hide yes)
 			)
 		)
 		(property "Description" "Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"
 			(at 180.34 33.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(hide yes)
 			)
 		)
 		(pin "1"
@@ -2603,14 +2802,18 @@
 		(lib_id "Connector_Generic:Conn_01x02")
 		(at 180.34 91.44 0)
 		(unit 1)
+		(body_style 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
+		(in_pos_files yes)
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "e95f439d-cb19-4e8a-aa20-d7f68286df24")
 		(property "Reference" "J4"
 			(at 182.88 91.4399 0)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2620,6 +2823,8 @@
 		)
 		(property "Value" "SB50 02"
 			(at 182.88 93.9799 0)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2629,29 +2834,35 @@
 		)
 		(property "Footprint" ""
 			(at 180.34 91.44 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(hide yes)
 			)
 		)
-		(property "Datasheet" "~"
+		(property "Datasheet" ""
 			(at 180.34 91.44 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(hide yes)
 			)
 		)
 		(property "Description" "Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"
 			(at 180.34 91.44 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(hide yes)
 			)
 		)
 		(pin "1"
@@ -2682,11 +2893,13 @@
 			(type solid)
 		)
 		(fill
-			(color 0 0 0 0.0000)
+			(color 0 0 0 0)
 		)
 		(uuid "484f3aed-bb6a-4577-9dd2-0fa6edb3155b")
 		(property "Sheetname" "battery_module3"
 			(at 133.35 114.8584 0)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2696,6 +2909,8 @@
 		)
 		(property "Sheetfile" "battery_module.kicad_sch"
 			(at 133.35 133.9346 0)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2794,11 +3009,13 @@
 			(type solid)
 		)
 		(fill
-			(color 0 0 0 0.0000)
+			(color 0 0 0 0)
 		)
 		(uuid "704d9cb5-aa7c-47aa-990d-70b8671de071")
 		(property "Sheetname" "battery_module2"
 			(at 133.35 85.6484 0)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2808,6 +3025,8 @@
 		)
 		(property "Sheetfile" "battery_module.kicad_sch"
 			(at 133.35 104.7246 0)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2906,11 +3125,13 @@
 			(type solid)
 		)
 		(fill
-			(color 0 0 0 0.0000)
+			(color 0 0 0 0)
 		)
 		(uuid "7f48d43f-57f0-4760-9610-fedf59b31c32")
 		(property "Sheetname" "battery_module"
 			(at 133.35 27.2284 0)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2920,6 +3141,8 @@
 		)
 		(property "Sheetfile" "battery_module.kicad_sch"
 			(at 133.35 46.3046 0)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3018,11 +3241,13 @@
 			(type solid)
 		)
 		(fill
-			(color 0 0 0 0.0000)
+			(color 0 0 0 0)
 		)
 		(uuid "c6f73afe-2706-4a71-b834-cd92293f7054")
 		(property "Sheetname" "battery_module1"
 			(at 133.35 56.4384 0)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3032,6 +3257,8 @@
 		)
 		(property "Sheetfile" "battery_module.kicad_sch"
 			(at 133.35 75.5146 0)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
