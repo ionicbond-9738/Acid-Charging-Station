@@ -1,0 +1,10 @@
+syntax = "proto3";
+
+package messages;
+
+enum BatteryStatus{
+    DISCONNECTED = 0;
+    IDLE = 1;
+    CHARGING = 2;
+    CHARGED = 3;
+}
