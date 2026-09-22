@@ -14,7 +14,8 @@ using namespace acid::hardware;
 #define BATTERYCOUNT 10
 #define LEDPIN 13
 
-const unsigned long waitTime = 30000l; // millis
+const unsigned long waitTime = 30000L; // millis
+
 
 time::ElapsedTime m_updateTimer{};
 LedStrip led{LEDPIN, PIXELSPERBATTERY, BATTERYCOUNT};
