@@ -117,11 +117,6 @@ void Charger::UpdateCharged() {
             battery.Measure();
         }
     }
-    void Charger::AddLeds(uint8_t ledPin, uint8_t ledsPerBattry)
-    {
-        m_leds = Adafruit_NeoPixel(ledsPerBattry * m_batteries.size(), ledPin, NEO_RGB + NEO_KHZ800);
-        m_ledsPerBattery = ledsPerBattry;
-    }
 
 void Charger::setAllChargingStates() {
   for (Battery &battery : m_batteries) {
