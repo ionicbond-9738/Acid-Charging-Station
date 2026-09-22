@@ -1,6 +1,5 @@
 #pragma once
 #include <Adafruit_NeoPixel.h>
-#include <charger.h>
 
 namespace acid::hardware{
 
