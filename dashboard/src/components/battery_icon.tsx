@@ -413,7 +413,7 @@ export function BatteryIcon({ percentage, voltage, state }: BatteryIconProps) {
             transition: "transform 200ms ease",
           }}
         >
-          {animatedVoltage.toFixed(2)}V
+          {voltage == 0 ? "--" : animatedVoltage.toFixed(2) + "V"}
         </text>
 
         {/* ================= CHARGING ================= */}

@@ -11,6 +11,12 @@ const BatteryContext = createContext<BatteryContextType | null>(null);
 export function BatteryProvider({ children }: { children: ReactNode }) {
   const [batteries, setBatteries] = useState<BatteryData[]>([
     {
+      id: 1,
+      voltage: 12.1,
+      state: "charging",
+      status: "GOOD",
+    },
+    {
       id: 2,
       voltage: 12.1,
       state: "charging",
@@ -36,7 +42,7 @@ export function BatteryProvider({ children }: { children: ReactNode }) {
     },
     {
       id: 6,
-      voltage: 12.4,
+      voltage: 0,
       state: "disconnected",
       status: "GOOD",
     },
