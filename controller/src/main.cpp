@@ -16,9 +16,9 @@ using namespace acid::hardware;
 
 const unsigned long waitTime = 30000l; // millis
 
-Charger charger{};
 time::ElapsedTime m_updateTimer{};
-Led led{charger, LEDPIN , PIXELSPERBATTERY , BATTERYCOUNT};
+LedStrip led{LEDPIN, PIXELSPERBATTERY, BATTERYCOUNT};
+Charger charger{led};
 
 void setup() {
 #if 1
@@ -46,6 +46,5 @@ void loop() {
   if (m_updateTimer.ResetIfElapsed(waitTime)) {
     charger.DisableCharging();
     charger.Update();
-    led.SetAllLeds();
   }
 }

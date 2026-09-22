@@ -7,6 +7,8 @@
 #include <vector>
 
 namespace acid::hardware {
+explicit Charger::Charger(LedStrip ledStrip) : m_ledStrip(ledStrip) {}
+
 uint8_t Charger::GetActiveId() { return m_activeId; }
 
 void Charger::Charge(uint8_t id) {
@@ -83,40 +85,31 @@ void Charger::UpdateCharged() {
   Charge(toCharge.GetID());
 }
 
-    void Charger::Update()
-    {
-        uint8_t lastId = m_activeId;
-        if (m_batteries.at(m_activeId).IsCharged())
-        {
-            UpdateCharged();
-        }
-        if (lastId == m_activeId)
-        {
-            Charge(m_activeId);
-        }
-    }
+void Charger::Update() {
+  uint8_t lastId = m_activeId;
+  if (m_batteries.at(m_activeId).IsCharged()) {
+    UpdateCharged();
+  }
+  if (lastId == m_activeId) {
+    Charge(m_activeId);
+  }
+  SetLeds();
+}
 
-    const std::vector<Relay> &Charger::GetRelays() const
-    {
-        return m_relays;
-    }
+const std::vector<Relay> &Charger::GetRelays() const { return m_relays; }
 
-    const std::vector<Battery> &Charger::GetBatteries() const
-    {
-        return m_batteries;
-    }
+const std::vector<Battery> &Charger::GetBatteries() const {
+  return m_batteries;
+}
 
-    void Charger::MeasureInactive()
-    {
-        for (Battery &battery : m_batteries)
-        {
-            if (battery.GetID() == m_activeId)
-            {
-                continue;
-            }
-            battery.Measure();
-        }
+void Charger::MeasureInactive() {
+  for (Battery &battery : m_batteries) {
+    if (battery.GetID() == m_activeId) {
+      continue;
     }
+    battery.Measure();
+  }
+}
 
 void Charger::setAllChargingStates() {
   for (Battery &battery : m_batteries) {
@@ -127,6 +120,12 @@ void Charger::setAllChargingStates() {
     } else {
       battery.SetChargingState(ChargingState::IDLE);
     }
+  }
+}
+
+void Charger::SetLeds() {
+  for (Battery &battery : m_batteries) {
+    m_ledStrip.SetLedStatus(battery.GetID(), battery.GetChargingState().color);
   }
 }
 } // namespace acid::hardware
