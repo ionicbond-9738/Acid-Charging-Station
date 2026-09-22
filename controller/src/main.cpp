@@ -9,7 +9,7 @@
 using namespace acid;
 using namespace acid::hardware;
 
-const unsigned long waitTime = 30000l; // millis
+const unsigned long waitTime = 30000L; // millis
 
 Charger charger{};
 time::ElapsedTime m_updateTimer{};
