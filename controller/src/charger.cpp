@@ -7,7 +7,7 @@
 #include <vector>
 
 namespace acid::hardware {
-explicit Charger::Charger(LedStrip ledStrip) : m_ledStrip(ledStrip) {}
+Charger::Charger(LedStrip ledStrip) : m_ledStrip(ledStrip) {}
 
 uint8_t Charger::GetActiveId() { return m_activeId; }
 
