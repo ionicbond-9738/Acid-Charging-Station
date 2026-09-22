@@ -7,6 +7,8 @@
 #include <vector>
 
 namespace acid::hardware {
+Charger::Charger(LedStrip ledStrip) : m_ledStrip(ledStrip) {}
+
 uint8_t Charger::GetActiveId() { return m_activeId; }
 
 void Charger::Charge(uint8_t id) {
@@ -69,6 +71,8 @@ void Charger::UpdateCharged() {
     }
   }
 
+  setAllChargingStates();
+
   toCharge = ChargeClosest();
 
   if (toCharge.GetWeight() <= 0 || allCharged) {
@@ -77,6 +81,7 @@ void Charger::UpdateCharged() {
     // don't charge if all are charged all none are connected
   }
 
+  toCharge.SetChargingState(ChargingState::CHARGING);
   Charge(toCharge.GetID());
 }
 
@@ -88,9 +93,14 @@ void Charger::Update() {
   if (lastId == m_activeId) {
     Charge(m_activeId);
   }
+  SetLeds();
 }
 
 const std::vector<Relay> &Charger::GetRelays() const { return m_relays; }
+
+const std::vector<Battery> &Charger::GetBatteries() const {
+  return m_batteries;
+}
 
 void Charger::MeasureInactive() {
   for (Battery &battery : m_batteries) {
@@ -98,6 +108,24 @@ void Charger::MeasureInactive() {
       continue;
     }
     battery.Measure();
+  }
+}
+
+void Charger::setAllChargingStates() {
+  for (Battery &battery : m_batteries) {
+    if (battery.GetWeight() <= 0) {
+      battery.SetChargingState(ChargingState::DISCONNECTED);
+    } else if (battery.IsCharged()) {
+      battery.SetChargingState(ChargingState::CHARGED);
+    } else {
+      battery.SetChargingState(ChargingState::IDLE);
+    }
+  }
+}
+
+void Charger::SetLeds() {
+  for (Battery &battery : m_batteries) {
+    m_ledStrip.SetLedStatus(battery.GetID(), battery.GetChargingState().color);
   }
 }
 } // namespace acid::hardware
