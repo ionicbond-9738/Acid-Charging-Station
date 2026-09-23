@@ -11,7 +11,7 @@ namespace acid::time
         void Reset();
 
         unsigned long GetElapsedTime() const;
-        bool ResetIfElapsed(long milliseconds);
+        bool ResetIfElapsed(unsigned long milliseconds);
 
     private:
         unsigned long m_startTime{0};

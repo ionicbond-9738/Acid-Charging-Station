@@ -1,0 +1,22 @@
+syntax = "proto3";
+
+package acid.cereal.generated;
+
+import "messages/v1/chooseBattery.proto";
+import "messages/v1/setStatus.proto";
+import "messages/v1/sendData.proto";
+
+message DataProto {
+  ProtoMessageTypeProto type = 1;
+  oneof payload {
+    ChooseBatteryProto choose_battery = 2;
+    SetStatusProto set_status = 3;
+    SendBatteryDataProto battery_data = 4;
+  }
+}
+
+enum ProtoMessageTypeProto {
+  CHOOSE_BATTERY_MESSAGE = 0;
+  SET_BATTERY_STATUS = 1;
+  OUTPUT_DATA = 2;
+}

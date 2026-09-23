@@ -1,0 +1,10 @@
+# For details on buf.yaml configuration, visit https://buf.build/docs/configuration/v2/buf-yaml
+version: v1
+name: buf.build/ionicbond-9738/Acid-Charging-Station
+
+lint:
+  use:
+    - DEFAULT
+breaking:
+  use:
+    - FILE

@@ -5,47 +5,28 @@
 #include "charger.h"
 #include "elapsed.h"
 #include "led.h"
+#include "cereal.h"
+#include "acid.h"
 #include <Arduino.h>
 
-using namespace acid;
 using namespace acid::hardware;
 
-#define PIXELSPERBATTERY 5
-#define BATTERYCOUNT 10
-#define LEDPIN 13
+acid::AcidRuntime runtime{};
 
-const unsigned long waitTime = 30000L; // millis
+void setup()
+{
+  acid::cereal::Begin();
+  runtime.Setup();
 
-
-time::ElapsedTime m_updateTimer{};
-LedStrip led{LEDPIN, PIXELSPERBATTERY, BATTERYCOUNT};
-Charger charger{led};
-
-void setup() {
 #if 1
-  charger.AddBattery(Battery{3, 3, BatteryStatus::FAIR}, 2);
-  charger.AddBattery(Battery{4, 4, BatteryStatus::FAIR}, 3);
-  charger.AddBattery(Battery{5, 5, BatteryStatus::FAIR}, 5);
+  runtime.AddBattery(Battery{3, 3, BatteryStatus::FAIR}, 2);
+  runtime.AddBattery(Battery{4, 4, BatteryStatus::FAIR}, 3);
+  runtime.AddBattery(Battery{5, 5, BatteryStatus::FAIR}, 5);
 #endif
-  m_updateTimer.Reset();
 }
 
-void loop() {
-  uint8_t activeRelayCount = 0;
-  for (const Relay &r : charger.GetRelays()) {
-    activeRelayCount += r.getState() ? 1 : 0;
-  }
-  if (activeRelayCount >
-      1) { // failsafe for if two batteries are charging at the same time, not
-           // sure this works or if necessary
-    charger.DisableCharging();
-    return;
-  }
-
-  charger.MeasureInactive();
-
-  if (m_updateTimer.ResetIfElapsed(waitTime)) {
-    charger.DisableCharging();
-    charger.Update();
-  }
+void loop()
+{
+  runtime.HandleMessage(acid::cereal::Read());
+  runtime.Loop();
 }

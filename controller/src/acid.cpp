@@ -1,0 +1,52 @@
+#include "acid.h"
+
+acid::AcidRuntime::AcidRuntime() : m_charger{m_leds}
+{
+}
+
+void acid::AcidRuntime::Setup()
+{
+    m_updateTimer.Reset();
+}
+
+void acid::AcidRuntime::HandleMessage(cereal::generated::DataProto data)
+{
+    if (data.type == cereal::generated::MessageTypeProto::acid_cereal_generated_ProtoMessageTypeProto_CHOOSE_BATTERY_MESSAGE)
+    {
+        m_charger.Charge(data.payload.choose_battery.battery_id);
+    }
+    else if (data.type == cereal::generated::MessageTypeProto::acid_cereal_generated_ProtoMessageTypeProto_SET_BATTERY_STATUS)
+    {
+        m_charger.SetBatteryStatus(data.payload.set_status.battery_id, {0}); // TODO: conversion between proto status to code status
+    }
+}
+
+void acid::AcidRuntime::AddBattery(hardware::Battery battery, uint8_t relayPin)
+{
+    m_charger.AddBattery(battery, relayPin);
+}
+
+void acid::AcidRuntime::Loop()
+{
+    uint8_t activeRelayCount = 0;
+    for (const hardware::Relay &r : m_charger.GetRelays())
+    {
+        activeRelayCount += r.getState() ? 1 : 0;
+    }
+
+    if (activeRelayCount > 1)
+    { // failsafe for if two batteries are charging at the same time, not
+      // sure this works or if necessary
+        m_charger.DisableCharging();
+        return;
+    }
+
+    m_charger.MeasureInactive();
+
+    const unsigned long waitTime = 30000L; // millis
+    if (m_updateTimer.ResetIfElapsed(waitTime))
+    {
+        m_charger.DisableCharging();
+        m_charger.Update();
+    }
+}

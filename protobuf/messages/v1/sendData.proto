@@ -1,0 +1,11 @@
+syntax = "proto3";
+
+package acid.cereal.generated;
+import "messages/v1/status.proto";
+
+message SendBatteryDataProto {
+  int32 battery_id = 1;
+  int32 charger_id = 2;
+  float voltage = 3;
+  BatteryStatusProto status = 4;
+}
