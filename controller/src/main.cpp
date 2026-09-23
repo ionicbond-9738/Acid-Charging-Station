@@ -2,19 +2,13 @@
 // Open Source Software; you can modify and/or share it under the terms of
 // the GNU General Public License v3.0 or later.
 
-#include "charger.h"
-#include "elapsed.h"
-#include "led.h"
-#include "cereal.h"
 #include "acid.h"
-#include <Arduino.h>
 
 using namespace acid::hardware;
 
 acid::AcidRuntime runtime{};
 
-void setup()
-{
+void setup() {
   acid::cereal::Begin();
   runtime.Setup();
 
@@ -25,8 +19,7 @@ void setup()
 #endif
 }
 
-void loop()
-{
+void loop() {
   runtime.HandleMessage(acid::cereal::Read());
   runtime.Loop();
 }
