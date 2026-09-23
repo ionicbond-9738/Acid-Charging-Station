@@ -1,8 +1,0 @@
-syntax = "proto3";
-
-package acid.cereal.generated;
-
-message ChooseBatteryProto {
-  int32 battery_id = 1;
-  int32 charger_id = 2;
-}

@@ -17,7 +17,7 @@ namespace acid
 
     public:
         void Setup();
-        void HandleMessage(cereal::generated::DataProto data);
+        void HandleMessage(void *data);
         void AddBattery(hardware::Battery battery, uint8_t relayPin);
         void Loop();
 
