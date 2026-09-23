@@ -13,10 +13,10 @@ namespace acid::hardware
     {
     public:
         explicit Charger(LedStrip ledStrip);
-        BatteryID_t GetActiveId();
-        void Charge(BatteryID_t id);
+        BatteryID GetActiveId();
+        void Charge(BatteryID id);
         void AddBattery(Battery battery, uint8_t relayPin);
-        void SetBatteryStatus(BatteryID_t batteryId, BatteryStatus);
+        void SetBatteryStatus(BatteryID batteryId, BatteryStatus);
         void UpdateCharged();
         void DisableCharging();
         void MeasureAll();
@@ -35,7 +35,7 @@ namespace acid::hardware
     private:
         std::vector<Relay> m_relays{};
         std::vector<Battery> m_batteries{};
-        BatteryID_t m_activeId{INVALID_BATTERY_ID};
+        BatteryID m_activeId{INVALID_BATTERY_ID};
         LedStrip m_ledStrip;
     };
 

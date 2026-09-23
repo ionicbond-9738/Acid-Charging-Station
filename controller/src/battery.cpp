@@ -9,7 +9,7 @@
 #define R2 33
 
 namespace acid::hardware {
-Battery::Battery(BatteryID_t id, uint8_t pin, BatteryStatus status)
+Battery::Battery(BatteryID id, uint8_t pin, BatteryStatus status)
     : m_id(id), m_measurePin(pin), m_status(status) {
   pinMode(m_measurePin, INPUT);
 }

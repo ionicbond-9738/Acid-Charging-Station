@@ -5,7 +5,7 @@
 namespace acid::hardware
 {
   constexpr uint8_t INVALID_BATTERY_ID = UINT8_MAX;
-  using BatteryID_t = uint8_t;
+  using BatteryID = uint8_t;
   struct BatteryStatus
   {
   public:
@@ -38,7 +38,7 @@ namespace acid::hardware
   class Battery
   {
   public:
-    explicit Battery(BatteryID_t id, uint8_t measurePin, BatteryStatus status);
+    explicit Battery(BatteryID id, uint8_t measurePin, BatteryStatus status);
 
   public:
     float Measure();
@@ -48,14 +48,14 @@ namespace acid::hardware
     void SetChargingState(ChargingState state);
 
     float GetLastVoltage() const;
-    BatteryID_t GetID() const;
+    BatteryID GetID() const;
     float GetWeight() const;
     BatteryStatus GetStatus() const;
     ChargingState GetChargingState() const;
 
   private:
     float m_lastVoltage;
-    BatteryID_t m_id;
+    BatteryID m_id;
     uint8_t m_measurePin;
     BatteryStatus m_status;
     ChargingState m_chargingState;

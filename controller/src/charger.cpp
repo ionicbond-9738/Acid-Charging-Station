@@ -8,9 +8,9 @@
 namespace acid::hardware {
 Charger::Charger(LedStrip ledStrip) : m_ledStrip(ledStrip) {}
 
-BatteryID_t Charger::GetActiveId() { return m_activeId; }
+BatteryID Charger::GetActiveId() { return m_activeId; }
 
-void Charger::Charge(BatteryID_t id) {
+void Charger::Charge(BatteryID id) {
   DisableCharging();
   if (id != INVALID_BATTERY_ID) {
     m_activeId = id;
@@ -85,7 +85,7 @@ void Charger::UpdateCharged() {
 }
 
 void Charger::Update() {
-  BatteryID_t lastId = m_activeId;
+  BatteryID lastId = m_activeId;
   if (m_batteries.at(m_activeId).IsCharged()) {
     UpdateCharged();
   }
