@@ -25,5 +25,7 @@ namespace acid
         hardware::Charger m_charger;
         hardware::LedStrip m_leds{LEDPIN, PIXELSPERBATTERY, BATTERYCOUNT};
         time::ElapsedTime m_updateTimer{};
+
+        bool m_updateChargingFlag = false; // Allows forcing of updating charging battery
     };
 }

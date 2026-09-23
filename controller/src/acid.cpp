@@ -1,5 +1,7 @@
 #include "acid.h"
 
+const unsigned long waitTime = 30000L; // millis
+
 acid::AcidRuntime::AcidRuntime() : m_charger{m_leds}
 {
 }
@@ -18,6 +20,7 @@ void acid::AcidRuntime::HandleMessage(cereal::generated::DataProto data)
     else if (data.type == cereal::generated::MessageTypeProto::acid_cereal_generated_ProtoMessageTypeProto_SET_BATTERY_STATUS)
     {
         m_charger.SetBatteryStatus(data.payload.set_status.battery_id, {0}); // TODO: conversion between proto status to code status
+        m_updateChargingFlag = true;                                         // Should re-evaluate charging battery after its status changed
     }
 }
 
@@ -41,12 +44,19 @@ void acid::AcidRuntime::Loop()
         return;
     }
 
+    if (m_updateTimer.GetElapsedTime() >= waitTime)
+    {
+        m_updateChargingFlag = true;
+    }
+
     m_charger.MeasureInactive();
 
-    const unsigned long waitTime = 30000L; // millis
-    if (m_updateTimer.ResetIfElapsed(waitTime))
+    if (m_updateChargingFlag)
     {
         m_charger.DisableCharging();
         m_charger.Update();
+
+        m_updateChargingFlag = false;
+        m_updateTimer.Reset();
     }
 }
