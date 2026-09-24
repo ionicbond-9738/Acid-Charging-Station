@@ -3,38 +3,32 @@
 // the GNU General Public License v3.0 or later.
 
 #include "cereal.h"
-#include <vector>
 #include <Arduino.h>
+#include <vector>
 
 constexpr unsigned long baud = 9600;
 
-namespace acid
-{
+namespace acid {
 
-  void cereal::Begin()
-  {
-    Serial.begin(baud);
-    while (!Serial)
-      ; // Optional: Wait for native USB serial ports to connect
-  }
-
-  void cereal::Send(byte data[])
-  {
-    // type, chargerId, BatteryId, voltage(2), status, state
-    Serial.write(data, 7);
-  }
-
-  std::vector<byte> cereal::Read()
-  {
-    std::vector<byte> incomingData;
-    while (Serial.available() && Serial.read() != -1)
-    {
-      incomingData.push_back(Serial.read());
-      if (incomingData.size() == 7)
-      {
-        return incomingData;
-      }
-    }
-    return {1,0,0,0,0,0,0};
-  }
+void cereal::Begin() {
+  Serial.begin(baud);
+  while (!Serial)
+    ; // Optional: Wait for native USB serial ports to connect
 }
+
+void cereal::Send(byte data[]) {
+  // type, chargerId, BatteryId, voltage(2), status, state
+  Serial.write(data, 7);
+}
+
+std::vector<byte> cereal::Read() {
+  std::vector<byte> incomingData;
+  while (Serial.available() && Serial.read() != -1) {
+    incomingData.push_back(Serial.read());
+    if (incomingData.size() == 7) {
+      return incomingData;
+    }
+  }
+  return {1, 0, 0, 0, 0, 0, 0};
+}
+} // namespace acid

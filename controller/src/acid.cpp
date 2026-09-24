@@ -6,38 +6,33 @@
 
 const unsigned long waitTime = 30000L; // millis
 
-acid::AcidRuntime::AcidRuntime(uint8_t chargerId) : m_charger{m_leds, chargerId} {}
+acid::AcidRuntime::AcidRuntime(uint8_t chargerId)
+    : m_charger{m_leds, chargerId} {}
 
 void acid::AcidRuntime::Setup() {
-   m_updateTimer.Reset();
-   cereal::Begin(); 
-  }
-
+  m_updateTimer.Reset();
+  cereal::Begin();
+}
 
 void acid::AcidRuntime::AddBattery(hardware::Battery battery,
-                                   uint8_t relayPin)
-{
+                                   uint8_t relayPin) {
   m_charger.AddBattery(battery, relayPin);
 }
 
-void acid::AcidRuntime::Loop()
-{
+void acid::AcidRuntime::Loop() {
   uint8_t activeRelayCount = 0;
-  for (const hardware::Relay &r : m_charger.GetRelays())
-  {
+  for (const hardware::Relay &r : m_charger.GetRelays()) {
     activeRelayCount += r.getState() ? 1 : 0;
   }
 
   if (activeRelayCount >
-      1)
-  { // failsafe for if two batteries are charging at the same time, not
+      1) { // failsafe for if two batteries are charging at the same time, not
     // sure this works or if necessary
     m_charger.DisableCharging();
     return;
   }
 
-  if (m_updateTimer.GetElapsedTime() >= waitTime)
-  {
+  if (m_updateTimer.GetElapsedTime() >= waitTime) {
     m_updateChargingFlag = true;
   }
 
@@ -45,8 +40,7 @@ void acid::AcidRuntime::Loop()
 
   m_charger.InterpretMessage(cereal::Read());
 
-  if (m_updateChargingFlag)
-  {
+  if (m_updateChargingFlag) {
     m_charger.DisableCharging();
     m_charger.Update();
 

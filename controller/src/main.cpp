@@ -19,6 +19,4 @@ void setup() {
 #endif
 }
 
-void loop() {
-  runtime.Loop();
-}
+void loop() { runtime.Loop(); }
