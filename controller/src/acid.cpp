@@ -6,13 +6,13 @@
 
 const unsigned long waitTime = 30000L; // millis
 
-acid::AcidRuntime::AcidRuntime() : m_charger{m_leds} {}
+acid::AcidRuntime::AcidRuntime(uint8_t chargerId) : m_charger{m_leds, chargerId} {}
 
-void acid::AcidRuntime::Setup() { m_updateTimer.Reset(); }
+void acid::AcidRuntime::Setup() {
+   m_updateTimer.Reset();
+   cereal::Begin(); 
+  }
 
-void acid::AcidRuntime::HandleMessage(void *data)
-{
-}
 
 void acid::AcidRuntime::AddBattery(hardware::Battery battery,
                                    uint8_t relayPin)
@@ -42,6 +42,8 @@ void acid::AcidRuntime::Loop()
   }
 
   m_charger.MeasureInactive();
+
+  m_charger.InterpretMessage(cereal::Read());
 
   if (m_updateChargingFlag)
   {

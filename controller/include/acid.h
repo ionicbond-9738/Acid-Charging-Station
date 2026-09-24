@@ -13,7 +13,7 @@ namespace acid
     class AcidRuntime
     {
     public:
-        AcidRuntime();
+        AcidRuntime(uint8_t chargerId);
 
     public:
         void Setup();

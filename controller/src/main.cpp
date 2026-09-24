@@ -20,6 +20,5 @@ void setup() {
 }
 
 void loop() {
-  runtime.HandleMessage(acid::cereal::Read());
   runtime.Loop();
 }

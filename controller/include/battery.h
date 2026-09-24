@@ -28,12 +28,14 @@ namespace acid::hardware
     static const ChargingState CHARGING;
     static const ChargingState IDLE;
     static const ChargingState DISCONNECTED;
+    static const ChargingState FAULT;
   };
 
   inline constexpr ChargingState ChargingState::CHARGED{0x00FF00};
   inline constexpr ChargingState ChargingState::CHARGING{0xFFFF00};
   inline constexpr ChargingState ChargingState::IDLE{0x0000FF};
   inline constexpr ChargingState ChargingState::DISCONNECTED{0x000000};
+  inline constexpr ChargingState ChargingState::FAULT{0xFF0000};
 
   class Battery
   {
