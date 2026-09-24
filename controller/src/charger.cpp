@@ -25,8 +25,8 @@ void Charger::AddBattery(Battery battery, uint8_t relayPin) {
   m_relays.push_back(Relay{relayPin});
 }
 
-void Charger::SetBatteryStatus(BatteryID BatteryId, BatteryStatus status) {
-  m_batteries.at(m_activeId).SetStatus(status);
+void Charger::SetBatteryStatus(BatteryID batteryId, BatteryStatus status) {
+  m_batteries.at(batteryId).SetStatus(status);
 }
 
 void Charger::DisableCharging() {
@@ -109,8 +109,10 @@ void Charger::InterpretMessage(std::vector<byte> data) {
       return;
     case 2: // setCharging
       Charge(data.at(3));
+      break;
     case 3: // setStatus
       SetBatteryStatus(data.at(3), ConvertBatteryStatusFromByte(data.at(5)));
+      break;
     }
   }
 }
@@ -152,8 +154,8 @@ void Charger::SendData() {
     byte data[] = {1,
                    m_chargerId,
                    battery.GetID(),
-                   (int)battery.GetLastVoltage(),
-                   (int)(battery.GetLastVoltage() * 100) % 100,
+                   static_cast<byte>(battery.GetLastVoltage()),
+                   static_cast<byte>(battery.GetLastVoltage() * 100) % 100,
                    ConvertBatteryStatusFromStatus(battery.GetStatus()),
                    ConvertChargingStateFromState(battery.GetChargingState())};
     cereal::Send(data);

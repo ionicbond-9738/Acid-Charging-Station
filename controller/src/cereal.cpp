@@ -26,8 +26,6 @@ std::vector<byte> cereal::Read() {
 
     while (Serial.available()) {
         byte b = Serial.read();
-        if (b == -1) break;
-
         incomingData.push_back(b);
 
         if (incomingData.size() == 7) {
