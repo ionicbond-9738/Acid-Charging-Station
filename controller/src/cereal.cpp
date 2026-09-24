@@ -22,13 +22,20 @@ void cereal::Send(byte data[]) {
 }
 
 std::vector<byte> cereal::Read() {
-  std::vector<byte> incomingData;
-  while (Serial.available() && Serial.read() != -1) {
-    incomingData.push_back(Serial.read());
-    if (incomingData.size() == 7) {
-      return incomingData;
+    std::vector<byte> incomingData;
+
+    while (Serial.available()) {
+        byte b = Serial.read();
+        if (b == -1) break;
+
+        incomingData.push_back(b);
+
+        if (incomingData.size() == 7) {
+            return incomingData;
+        }
     }
-  }
-  return {1, 0, 0, 0, 0, 0, 0};
+
+    return {1, 0, 0, 0, 0, 0, 0};
 }
+
 } // namespace acid
