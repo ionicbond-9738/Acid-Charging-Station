@@ -99,7 +99,8 @@ void Charger::Update() {
     Charge(m_activeId);
   }
   SetLeds();
-  SendData();
+  SendData(m_batteries.at(lastId));
+  SendData(m_batteries.at(m_activeId)); //send data for the currently charging battery as well as for the previous battery incase of switch.
 }
 
 void Charger::InterpretMessage(std::vector<byte> data) {
@@ -111,55 +112,21 @@ void Charger::InterpretMessage(std::vector<byte> data) {
       Charge(data.at(3));
       break;
     case 3: // setStatus
-      SetBatteryStatus(data.at(3), ConvertBatteryStatusFromByte(data.at(5)));
+      SetBatteryStatus(data.at(3), BatteryStatus::ConvertBatteryStatusFromByte(data.at(5)));
       break;
     }
   }
 }
 
-BatteryStatus Charger::ConvertBatteryStatusFromByte(byte status) {
-  if (status == 0) {
-    return BatteryStatus::GOOD;
-  } else if (status == 1) {
-    return BatteryStatus::FAIR;
-  } else {
-    return BatteryStatus::BAD;
-  }
-}
-
-byte Charger::ConvertBatteryStatusFromStatus(BatteryStatus status) {
-  if (status.weight == BatteryStatus::GOOD.weight) {
-    return 0;
-  } else if (status.weight == BatteryStatus::FAIR.weight) {
-    return 1;
-  } else {
-    return 2;
-  }
-}
-
-byte Charger::ConvertChargingStateFromState(ChargingState state) {
-  if (state.color == ChargingState::CHARGED.color) {
-    return 0;
-  } else if (state.color == ChargingState::CHARGING.color) {
-    return 1;
-  } else if (state.color == ChargingState::IDLE.color) {
-    return 2;
-  } else {
-    return 3;
-  }
-}
-
-void Charger::SendData() {
-  for (Battery &battery : m_batteries) {
+void Charger::SendData(Battery battery) {
     byte data[] = {1,
                    m_chargerId,
                    battery.GetID(),
                    static_cast<byte>(battery.GetLastVoltage()),
                    static_cast<byte>(battery.GetLastVoltage() * 100) % 100,
-                   ConvertBatteryStatusFromStatus(battery.GetStatus()),
-                   ConvertChargingStateFromState(battery.GetChargingState())};
+                   BatteryStatus::ConvertBatteryStatusFromStatus(battery.GetStatus()),
+                   ChargingState::ConvertChargingStateFromState(battery.GetChargingState())};
     cereal::Send(data);
-  }
 }
 
 bool Charger::DoesBatteryExist(BatteryID id) {

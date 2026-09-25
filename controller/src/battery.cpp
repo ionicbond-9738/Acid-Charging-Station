@@ -36,4 +36,36 @@ void Battery::SetChargingState(ChargingState state) { m_chargingState = state; }
 
 BatteryStatus Battery::GetStatus() const { return m_status; }
 ChargingState Battery::GetChargingState() const { return m_chargingState; }
+
+BatteryStatus BatteryStatus::ConvertBatteryStatusFromByte(byte status) {
+  if (status == 0) {
+    return BatteryStatus::GOOD;
+  } else if (status == 1) {
+    return BatteryStatus::FAIR;
+  } else {
+    return BatteryStatus::BAD;
+  }
+}
+
+byte BatteryStatus::ConvertBatteryStatusFromStatus(BatteryStatus status) {
+  if (status.weight == BatteryStatus::GOOD.weight) {
+    return 0;
+  } else if (status.weight == BatteryStatus::FAIR.weight) {
+    return 1;
+  } else {
+    return 2;
+  }
+}
+
+byte ChargingState::ConvertChargingStateFromState(ChargingState state) {
+  if (state.color == ChargingState::CHARGED.color) {
+    return 0;
+  } else if (state.color == ChargingState::CHARGING.color) {
+    return 1;
+  } else if (state.color == ChargingState::IDLE.color) {
+    return 2;
+  } else {
+    return 3;
+  }
+}
 } // namespace acid::hardware

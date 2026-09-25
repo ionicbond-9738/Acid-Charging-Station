@@ -6,6 +6,7 @@ namespace acid::hardware
 {
   constexpr uint8_t INVALID_BATTERY_ID = UINT8_MAX;
   using BatteryID = uint8_t;
+  using byte = uint8_t;
   struct BatteryStatus
   {
   public:
@@ -14,6 +15,9 @@ namespace acid::hardware
     static const BatteryStatus GOOD;
     static const BatteryStatus FAIR;
     static const BatteryStatus BAD;
+
+    static BatteryStatus ConvertBatteryStatusFromByte(byte status);
+    static byte ConvertBatteryStatusFromStatus(BatteryStatus status);
   };
 
   inline constexpr BatteryStatus BatteryStatus::GOOD{1};
@@ -29,6 +33,8 @@ namespace acid::hardware
     static const ChargingState IDLE;
     static const ChargingState DISCONNECTED;
     static const ChargingState FAULT;
+
+    static byte ConvertChargingStateFromState(ChargingState state);
   };
 
   inline constexpr ChargingState ChargingState::CHARGED{0x00FF00};

@@ -24,10 +24,7 @@ namespace acid::hardware
         void MeasureInactive();
         void SetAllChargingStates();
         void InterpretMessage(std::vector<byte> message);
-        BatteryStatus ConvertBatteryStatusFromByte(byte status);
-        byte ConvertBatteryStatusFromStatus(BatteryStatus status);
-        byte ConvertChargingStateFromState(ChargingState state);
-        void SendData();
+        void SendData(Battery battery);
         bool DoesBatteryExist(BatteryID id);
 
         const uint8_t GetChargerId() const;
