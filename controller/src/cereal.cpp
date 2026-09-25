@@ -6,7 +6,7 @@
 #include <Arduino.h>
 #include <vector>
 
-constexpr unsigned long baud = 9600;
+constexpr unsigned long baud = 115200;
 
 namespace acid {
 
@@ -22,18 +22,18 @@ void cereal::Send(byte data[]) {
 }
 
 std::vector<byte> cereal::Read() {
-    std::vector<byte> incomingData;
+  std::vector<byte> incomingData;
 
-    while (Serial.available()) {
-        byte b = Serial.read();
-        incomingData.push_back(b);
+  while (Serial.available()) {
+    byte b = Serial.read();
+    incomingData.push_back(b);
 
-        if (incomingData.size() == 7) {
-            return incomingData;
-        }
+    if (incomingData.size() == 7) {
+      return incomingData;
     }
+  }
 
-    return {1, 0, 0, 0, 0, 0, 0};
+  return {1, 0, 0, 0, 0, 0, 0};
 }
 
 } // namespace acid

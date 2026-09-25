@@ -1,0 +1,9 @@
+[project]
+name = "acid-bridge"
+version = "0.1.0"
+description = "Cross-platform Arduino to WebSocket bridge"
+requires-python = ">=3.11"
+dependencies = ["pyserial>=3.5", "websockets>=15.0"]
+
+[project.scripts]
+acid-bridge = "acid_bridge.__main__:main"
