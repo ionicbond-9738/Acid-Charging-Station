@@ -3,7 +3,7 @@ from dataclasses import dataclass
 
 @dataclass
 class BridgeConfig:
-    messageSize: int = 6
+    messageSize: int = 7
     baudRate: int = 115200
 
     websocketHost: str = "0.0.0.0"
