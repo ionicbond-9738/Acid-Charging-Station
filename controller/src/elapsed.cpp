@@ -13,7 +13,7 @@ unsigned long acid::time::ElapsedTime::GetElapsedTime() const {
   return millis() - m_startTime;
 }
 
-bool acid::time::ElapsedTime::ResetIfElapsed(long milliseconds) {
+bool acid::time::ElapsedTime::ResetIfElapsed(unsigned long milliseconds) {
   bool hasElapsed = GetElapsedTime() >= milliseconds;
 
   if (hasElapsed) {

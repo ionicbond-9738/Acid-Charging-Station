@@ -2,56 +2,73 @@
 
 #include <stdint.h>
 
-namespace acid::hardware {
-constexpr uint8_t INVALID_BATTERY_ID = UINT8_MAX;
-struct BatteryStatus {
-public:
-  float weight;
+namespace acid::hardware
+{
+  constexpr uint8_t INVALID_BATTERY_ID = UINT8_MAX;
+  using BatteryID = uint8_t;
+  using byte = uint8_t;
 
-  static const BatteryStatus GOOD;
-  static const BatteryStatus FAIR;
-  static const BatteryStatus BAD;
-};
+  struct BatteryStatus
+  {
+  public:
+    float weight;
 
-inline constexpr BatteryStatus BatteryStatus::GOOD{1};
-inline constexpr BatteryStatus BatteryStatus::FAIR{0.5};
-inline constexpr BatteryStatus BatteryStatus::BAD{0.25};
+    static const BatteryStatus GOOD;
+    static const BatteryStatus FAIR;
+    static const BatteryStatus BAD;
 
-struct ChargingState {
-  uint32_t color;
+    static BatteryStatus FromByte(byte status);
+    static byte ToByte(BatteryStatus status);
+  };
 
-  static const ChargingState CHARGED;
-  static const ChargingState CHARGING;
-  static const ChargingState IDLE;
-  static const ChargingState DISCONNECTED;
-};
+  inline constexpr BatteryStatus BatteryStatus::GOOD{1};
+  inline constexpr BatteryStatus BatteryStatus::FAIR{0.5};
+  inline constexpr BatteryStatus BatteryStatus::BAD{0.25};
 
-inline constexpr ChargingState ChargingState::CHARGED{0x00FF00};
-inline constexpr ChargingState ChargingState::CHARGING{0xFFFF00};
-inline constexpr ChargingState ChargingState::IDLE{0x0000FF};
-inline constexpr ChargingState ChargingState::DISCONNECTED{0x000000};
+  struct ChargingState
+  {
+    uint32_t color;
+    uint8_t id;
 
-class Battery {
-public:
-  explicit Battery(uint8_t id, uint8_t measurePin, BatteryStatus status);
+    static const ChargingState CHARGED;
+    static const ChargingState CHARGING;
+    static const ChargingState IDLE;
+    static const ChargingState DISCONNECTED;
+    static const ChargingState FAULT;
 
-public:
-  float Measure();
-  bool IsCharged();
+    static byte ToByte(ChargingState state);
+    static ChargingState FromByte(byte data);
+  };
 
-  void SetStatus(BatteryStatus status);
-  void SetChargingState(ChargingState state);
+  inline constexpr ChargingState ChargingState::CHARGED{0x00FF00, 0};
+  inline constexpr ChargingState ChargingState::CHARGING{0xFFFF00, 1};
+  inline constexpr ChargingState ChargingState::IDLE{0x0000FF, 2};
+  inline constexpr ChargingState ChargingState::DISCONNECTED{0x000000, 3};
+  inline constexpr ChargingState ChargingState::FAULT{0xFF0000, 4};
 
-  float GetLastVoltage() const;
-  uint8_t GetID() const;
-  float GetWeight() const;
-  BatteryStatus GetStatus() const;
-  ChargingState GetChargingState() const;
+  class Battery
+  {
+  public:
+    explicit Battery(BatteryID id, uint8_t measurePin, BatteryStatus status);
 
-private:
-  float m_lastVoltage;
-  uint8_t m_id, m_measurePin;
-  BatteryStatus m_status;
-  ChargingState m_chargingState;
-};
+  public:
+    float Measure();
+    bool IsCharged();
+
+    void SetStatus(BatteryStatus status);
+    void SetChargingState(ChargingState state);
+
+    float GetLastVoltage() const;
+    BatteryID GetID() const;
+    float GetWeight() const;
+    BatteryStatus GetStatus() const;
+    ChargingState GetChargingState() const;
+
+  private:
+    float m_lastVoltage;
+    BatteryID m_id;
+    uint8_t m_measurePin;
+    BatteryStatus m_status;
+    ChargingState m_chargingState;
+  };
 } // namespace acid::hardware

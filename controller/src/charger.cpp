@@ -3,15 +3,15 @@
 // the GNU General Public License v3.0 or later.
 
 #include "charger.h"
-#include "battery.h"
-#include <vector>
+#include "cereal.h"
 
 namespace acid::hardware {
-Charger::Charger(LedStrip ledStrip) : m_ledStrip(ledStrip) {}
+Charger::Charger(LedStrip ledStrip, uint8_t chargerId)
+    : m_ledStrip(ledStrip), m_chargerId(chargerId) {}
 
-uint8_t Charger::GetActiveId() { return m_activeId; }
+BatteryID Charger::GetActiveId() { return m_activeId; }
 
-void Charger::Charge(uint8_t id) {
+void Charger::Charge(BatteryID id) {
   DisableCharging();
   if (id != INVALID_BATTERY_ID) {
     m_activeId = id;
@@ -22,6 +22,10 @@ void Charger::Charge(uint8_t id) {
 void Charger::AddBattery(Battery battery, uint8_t relayPin) {
   m_batteries.push_back(battery);
   m_relays.push_back(Relay{relayPin});
+}
+
+void Charger::SetBatteryStatus(BatteryID batteryId, BatteryStatus status) {
+  m_batteries.at(batteryId).SetStatus(status);
 }
 
 void Charger::DisableCharging() {
@@ -71,7 +75,7 @@ void Charger::UpdateCharged() {
     }
   }
 
-  setAllChargingStates();
+  SetAllChargingStates();
 
   toCharge = ChargeClosest();
 
@@ -86,7 +90,7 @@ void Charger::UpdateCharged() {
 }
 
 void Charger::Update() {
-  uint8_t lastId = m_activeId;
+  BatteryID lastId = m_activeId;
   if (m_batteries.at(m_activeId).IsCharged()) {
     UpdateCharged();
   }
@@ -94,24 +98,72 @@ void Charger::Update() {
     Charge(m_activeId);
   }
   SetLeds();
+  SendData(m_batteries.at(lastId));
+  SendData(m_batteries.at(
+      m_activeId)); // send data for the currently charging battery as well as
+                    // for the previous battery incase of switch.
 }
 
-const std::vector<Relay> &Charger::GetRelays() const { return m_relays; }
+void Charger::HandleMessage(const cereal::Message &data) {
+  if (data.chargerId != m_chargerId)
+    return;
 
-const std::vector<Battery> &Charger::GetBatteries() const {
+  if (DoesBatteryExist(data.batteryId)) {
+    switch (data.type) {
+    case cereal::MessageType::SET_VOLTAGE:
+      return;
+    case cereal::MessageType::SET_STATE:
+      if (m_activeId != data.batteryId &&
+          data.state.id == ChargingState::CHARGING.id) {
+        Charge(data.batteryId);
+      }
+      break;
+    case cereal::MessageType::SET_STATUS:
+      SetBatteryStatus(data.batteryId, data.status);
+      break;
+    }
+  }
+}
+
+void Charger::SendData(Battery battery) {
+  cereal::Message msg{.type = cereal::MessageType::SET_STATE,
+                      .chargerId = m_chargerId,
+                      .batteryId = battery.GetID(),
+                      .voltage = battery.GetLastVoltage(),
+                      .status = battery.GetStatus(),
+                      .state = battery.GetChargingState()};
+
+  cereal::Send(msg);
+}
+
+bool Charger::DoesBatteryExist(BatteryID id) {
+  for (Battery &battery : m_batteries) {
+    if (battery.GetID() == id) {
+      return true;
+    }
+  };
+  return false;
+}
+
+const uint8_t Charger::GetChargerId() const { return m_chargerId; }
+
+const etl::vector<Relay, MAX_VECTOR_SIZE> &Charger::GetRelays() const {
+  return m_relays;
+}
+
+const etl::vector<Battery, MAX_VECTOR_SIZE> &Charger::GetBatteries() const {
   return m_batteries;
 }
 
 void Charger::MeasureInactive() {
   for (Battery &battery : m_batteries) {
-    if (battery.GetID() == m_activeId) {
-      continue;
+    if (battery.GetID() != m_activeId) {
+      battery.Measure();
     }
-    battery.Measure();
   }
 }
 
-void Charger::setAllChargingStates() {
+void Charger::SetAllChargingStates() {
   for (Battery &battery : m_batteries) {
     if (battery.GetWeight() <= 0) {
       battery.SetChargingState(ChargingState::DISCONNECTED);
