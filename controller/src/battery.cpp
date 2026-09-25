@@ -8,64 +8,97 @@
 #define R1 10
 #define R2 33
 
-namespace acid::hardware {
-Battery::Battery(BatteryID id, uint8_t pin, BatteryStatus status)
-    : m_id(id), m_measurePin(pin), m_status(status) {
-  pinMode(m_measurePin, INPUT);
-}
-
-float Battery::GetLastVoltage() const { return m_lastVoltage; }
-
-float Battery::Measure() {
-  m_lastVoltage = analogRead(m_measurePin) * (R1 + R2) / R1;
-  return m_lastVoltage;
-}
-
-uint8_t Battery::GetID() const { return m_id; }
-
-float Battery::GetWeight() const { return m_status.weight * m_lastVoltage; }
-
-bool Battery::IsCharged() {
-  const float chargedVoltage = 12.6;
-  return Measure() >= chargedVoltage;
-}
-
-void Battery::SetStatus(BatteryStatus status) { m_status = status; }
-
-void Battery::SetChargingState(ChargingState state) { m_chargingState = state; }
-
-BatteryStatus Battery::GetStatus() const { return m_status; }
-ChargingState Battery::GetChargingState() const { return m_chargingState; }
-
-BatteryStatus BatteryStatus::ConvertBatteryStatusFromByte(byte status) {
-  if (status == 0) {
-    return BatteryStatus::GOOD;
-  } else if (status == 1) {
-    return BatteryStatus::FAIR;
-  } else {
-    return BatteryStatus::BAD;
+namespace acid::hardware
+{
+  Battery::Battery(BatteryID id, uint8_t pin, BatteryStatus status)
+      : m_id(id), m_measurePin(pin), m_status(status)
+  {
+    pinMode(m_measurePin, INPUT);
   }
-}
 
-byte BatteryStatus::ConvertBatteryStatusFromStatus(BatteryStatus status) {
-  if (status.weight == BatteryStatus::GOOD.weight) {
-    return 0;
-  } else if (status.weight == BatteryStatus::FAIR.weight) {
-    return 1;
-  } else {
-    return 2;
-  }
-}
+  float Battery::GetLastVoltage() const { return m_lastVoltage; }
 
-byte ChargingState::ConvertChargingStateFromState(ChargingState state) {
-  if (state.color == ChargingState::CHARGED.color) {
-    return 0;
-  } else if (state.color == ChargingState::CHARGING.color) {
-    return 1;
-  } else if (state.color == ChargingState::IDLE.color) {
-    return 2;
-  } else {
-    return 3;
+  float Battery::Measure()
+  {
+    m_lastVoltage = analogRead(m_measurePin) * (R1 + R2) / R1;
+    return m_lastVoltage;
   }
+
+  uint8_t Battery::GetID() const { return m_id; }
+
+  float Battery::GetWeight() const { return m_status.weight * m_lastVoltage; }
+
+  bool Battery::IsCharged()
+  {
+    const float chargedVoltage = 12.6;
+    return Measure() >= chargedVoltage;
+  }
+
+  void Battery::SetStatus(BatteryStatus status) { m_status = status; }
+
+  void Battery::SetChargingState(ChargingState state) { m_chargingState = state; }
+
+  BatteryStatus Battery::GetStatus() const { return m_status; }
+  ChargingState Battery::GetChargingState() const { return m_chargingState; }
+
+  BatteryStatus BatteryStatus::FromByte(byte status)
+  {
+    if (status == 0)
+    {
+      return BatteryStatus::GOOD;
+    }
+    else if (status == 1)
+    {
+      return BatteryStatus::FAIR;
+    }
+    else
+    {
+      return BatteryStatus::BAD;
+    }
+  }
+
+  byte BatteryStatus::ToByte(BatteryStatus status)
+  {
+    if (status.weight == BatteryStatus::GOOD.weight)
+    {
+      return 0;
+    }
+    else if (status.weight == BatteryStatus::FAIR.weight)
+    {
+      return 1;
+    }
+    else
+    {
+      return 2;
+    }
+  }
+
+  byte ChargingState::ToByte(ChargingState state)
+  {
+    return state.id;
+  }
+
+  ChargingState ChargingState::FromByte(byte data)
+  {
+    if (data == 0)
+    {
+      return CHARGED;
+    }
+    else if (data == 1)
+    {
+      return CHARGING;
+    }
+    else if (data == 2)
+    {
+      return IDLE;
+    }
+    else if (data == 3)
+    {
+      return DISCONNECTED;
+    }
+    else
+    {
+      return FAULT;
+    }
+  } // namespace acid::hardware
 }
-} // namespace acid::hardware

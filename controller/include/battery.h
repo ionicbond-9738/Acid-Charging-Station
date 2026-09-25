@@ -7,6 +7,7 @@ namespace acid::hardware
   constexpr uint8_t INVALID_BATTERY_ID = UINT8_MAX;
   using BatteryID = uint8_t;
   using byte = uint8_t;
+
   struct BatteryStatus
   {
   public:
@@ -16,8 +17,8 @@ namespace acid::hardware
     static const BatteryStatus FAIR;
     static const BatteryStatus BAD;
 
-    static BatteryStatus ConvertBatteryStatusFromByte(byte status);
-    static byte ConvertBatteryStatusFromStatus(BatteryStatus status);
+    static BatteryStatus FromByte(byte status);
+    static byte ToByte(BatteryStatus status);
   };
 
   inline constexpr BatteryStatus BatteryStatus::GOOD{1};
@@ -27,6 +28,7 @@ namespace acid::hardware
   struct ChargingState
   {
     uint32_t color;
+    uint8_t id;
 
     static const ChargingState CHARGED;
     static const ChargingState CHARGING;
@@ -34,14 +36,15 @@ namespace acid::hardware
     static const ChargingState DISCONNECTED;
     static const ChargingState FAULT;
 
-    static byte ConvertChargingStateFromState(ChargingState state);
+    static byte ToByte(ChargingState state);
+    static ChargingState FromByte(byte data);
   };
 
-  inline constexpr ChargingState ChargingState::CHARGED{0x00FF00};
-  inline constexpr ChargingState ChargingState::CHARGING{0xFFFF00};
-  inline constexpr ChargingState ChargingState::IDLE{0x0000FF};
-  inline constexpr ChargingState ChargingState::DISCONNECTED{0x000000};
-  inline constexpr ChargingState ChargingState::FAULT{0xFF0000};
+  inline constexpr ChargingState ChargingState::CHARGED{0x00FF00, 0};
+  inline constexpr ChargingState ChargingState::CHARGING{0xFFFF00, 1};
+  inline constexpr ChargingState ChargingState::IDLE{0x0000FF, 2};
+  inline constexpr ChargingState ChargingState::DISCONNECTED{0x000000, 3};
+  inline constexpr ChargingState ChargingState::FAULT{0xFF0000, 4};
 
   class Battery
   {

@@ -1,10 +1,11 @@
 #pragma once
 
-#include <ArduinoSTL.h>
-#include <vector>
+#include <etl/vector.h>
 #include "relay.h"
 #include "battery.h"
 #include "led.h"
+#include "cereal.h"
+#include "util.h"
 
 namespace acid::hardware
 
@@ -23,13 +24,13 @@ namespace acid::hardware
         void Update();
         void MeasureInactive();
         void SetAllChargingStates();
-        void InterpretMessage(std::vector<byte> message);
+        void HandleMessage(const cereal::Message &message);
         void SendData(Battery battery);
         bool DoesBatteryExist(BatteryID id);
 
         const uint8_t GetChargerId() const;
-        const std::vector<Relay> &GetRelays() const;
-        const std::vector<Battery> &GetBatteries() const;
+        const etl::vector<Relay, MAX_VECTOR_SIZE> &GetRelays() const;
+        const etl::vector<Battery, MAX_VECTOR_SIZE> &GetBatteries() const;
 
     private:
         Battery ChargeClosest();
@@ -37,8 +38,8 @@ namespace acid::hardware
         void SetLeds();
 
     private:
-        std::vector<Relay> m_relays{};
-        std::vector<Battery> m_batteries{};
+        etl::vector<Relay, MAX_VECTOR_SIZE> m_relays{};
+        etl::vector<Battery, MAX_VECTOR_SIZE> m_batteries{};
         BatteryID m_activeId{INVALID_BATTERY_ID};
         LedStrip m_ledStrip;
         uint8_t m_chargerId;

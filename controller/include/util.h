@@ -1,0 +1,1 @@
+#define MAX_VECTOR_SIZE 32
