@@ -6,7 +6,7 @@
 
 using namespace acid::hardware;
 
-acid::AcidRuntime runtime{};
+acid::AcidRuntime runtime{1};
 
 void setup() {
   acid::cereal::Begin();
