@@ -7,7 +7,6 @@ import serial.tools.list_ports
 from .config import BridgeConfig
 from .serialDevice import SerialDevice
 
-
 logger = logging.getLogger(__name__)
 
 

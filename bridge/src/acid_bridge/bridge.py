@@ -6,7 +6,6 @@ from .serialDevice import SerialDevice
 from .serialManager import SerialManager
 from .websocketServer import WebSocketServer
 
-
 logger = logging.getLogger(__name__)
 
 
@@ -61,7 +60,7 @@ class ArduinoBridge:
                 try:
                     task.result()
 
-                except Exception as error:
+                except Exception as error:  # noqa: BLE001
                     logger.debug(
                         "Reader %s stopped: %s",
                         port,

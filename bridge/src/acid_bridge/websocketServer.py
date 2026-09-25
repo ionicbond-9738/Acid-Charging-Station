@@ -8,7 +8,6 @@ from websockets.asyncio.server import (
 )
 from websockets.exceptions import ConnectionClosed
 
-
 logger = logging.getLogger(__name__)
 
 
