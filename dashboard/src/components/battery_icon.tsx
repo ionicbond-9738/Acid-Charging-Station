@@ -1,12 +1,13 @@
 import { useEffect, useId, useState } from "react";
-import { stateData, type BatteryState } from "../battery";
+import { stateData } from "../battery";
 import { Box } from "@mui/material";
-import ElectricBoltIcon from '@mui/icons-material/ElectricBolt';
+import ElectricBoltIcon from "@mui/icons-material/ElectricBolt";
+import { ChargingState } from "../services/cereal";
 
 export interface BatteryIconProps {
   percentage: number;
   voltage: number;
-  state: BatteryState;
+  state: ChargingState;
 }
 
 function useAnimatedNumber(target: number, duration = 500): number {
@@ -65,7 +66,8 @@ export function BatteryIcon({ percentage, voltage, state }: BatteryIconProps) {
     height: battery.height - battery.borderWidth,
   };
 
-  const color = (stateData[state] ?? stateData.disconnected).color;
+  const color = (stateData[state] ?? stateData[ChargingState.DISCONNECTED])
+    .color;
 
   const animatedVoltage = useAnimatedNumber(voltage, 700);
 
@@ -119,7 +121,7 @@ export function BatteryIcon({ percentage, voltage, state }: BatteryIconProps) {
   const fillHeight = inner.height * (fill / 100);
   const fillY = inner.y + inner.height - fillHeight;
 
-  const isCharging = state === "charging";
+  const isCharging = state === ChargingState.CHARGING;
 
   return (
     <Box
@@ -325,9 +327,9 @@ export function BatteryIcon({ percentage, voltage, state }: BatteryIconProps) {
               {/* ================= MOVING REFLECTION (CONFINED TO LIQUID HEIGHT) ================= */}
               <rect
                 x={inner.x - inner.width}
-                y={fillY}                  // <-- CHANGED: Starts directly at the liquid top line
+                y={fillY} // <-- CHANGED: Starts directly at the liquid top line
                 width={inner.width}
-                height={fillHeight}        // <-- CHANGED: Matches exact liquid fill height
+                height={fillHeight} // <-- CHANGED: Matches exact liquid fill height
                 fill={`url(#${clipId}-shine)`}
                 opacity={isHovered ? 1 : 0.8}
                 style={{ transition: "opacity 250ms ease" }}

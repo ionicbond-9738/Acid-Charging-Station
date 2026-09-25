@@ -1,18 +1,13 @@
 import { Info } from "@mui/icons-material";
 import { Box, Card, CardContent, IconButton, Typography } from "@mui/material";
 import { useState } from "react";
-import {
-  getPrecentage,
-  stateData,
-  type BatteryData,
-  type BatteryState,
-  type BatteryStateProps,
-} from "../battery";
+import { getPrecentage, stateData, type BatteryData } from "../battery";
 import { BatteryDialog } from "./battery_dialog";
 import { BatteryIcon } from "./battery_icon";
+import { ChargingState } from "../services/cereal";
 
-function BatteryState({ state }: BatteryStateProps) {
-  const data = stateData[state] ?? stateData["disconnected"];
+function BatteryState({ state }: { state: ChargingState }) {
+  const data = stateData[state] ?? stateData[ChargingState.DISCONNECTED];
 
   return (
     <Typography
@@ -44,7 +39,7 @@ export function BatteryCard({ battery }: { battery: BatteryData }) {
     <>
       <Card
         sx={{
-          width: "23%",
+          width: "24.5%",
           borderRadius: 3,
         }}
       >
