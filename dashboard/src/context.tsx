@@ -22,16 +22,16 @@ export function BatteryProvider({ children }: { children: ReactNode }) {
   const [bridge] = useState<Bridge>(new Bridge());
   const [batteries, setBatteries] = useState<Map<number, BatteryData>>(
     new Map([
-      [
-        1,
-        {
-          id: 1,
-          charger: 1,
-          status: BatteryStatus.FAIR,
-          state: ChargingState.IDLE,
-          voltage: 12.0,
-        },
-      ],
+      // [
+      //   1,
+      //   {
+      //     id: 1,
+      //     charger: 1,
+      //     status: BatteryStatus.FAIR,
+      //     state: ChargingState.IDLE,
+      //     voltage: 12.0,
+      //   },
+      // ],
     ]),
   );
 
