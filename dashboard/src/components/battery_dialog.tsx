@@ -56,6 +56,12 @@ export function BatteryDialog({
 }) {
   const percentage = getPrecentage(battery.voltage);
 
+  const statusColors: Record<BatteryStatus, string> = {
+    [BatteryStatus.GOOD]: "#22c55e",
+    [BatteryStatus.FAIR]: "#facc15",
+    [BatteryStatus.BAD]: "#ef4444",
+  };
+
   return (
     <Dialog
       open={open}
@@ -81,7 +87,6 @@ export function BatteryDialog({
         sx={{
           px: 5,
           py: 3.5,
-          borderBottom: "1px solid rgba(255,255,255,0.08)",
         }}
       >
         <Box
@@ -101,17 +106,6 @@ export function BatteryDialog({
               }}
             >
               Battery #{battery.id}
-            </Typography>
-
-            <Typography
-              variant="h6"
-              sx={{
-                mt: 0.75,
-                color: "text.secondary",
-                fontWeight: 400,
-              }}
-            >
-              Battery monitoring and controls
             </Typography>
           </Box>
 
@@ -253,17 +247,18 @@ export function BatteryDialog({
             >
               <Typography
                 variant="h6"
+
                 sx={{
                   color: "text.secondary",
                   mb: 1.5,
-                  fontWeight: 500,
+                  fontWeight: 700,
                 }}
               >
-                Battery quality
+                Battery Quality
               </Typography>
 
-              <FormControl fullWidth size="medium">
-                <InputLabel sx={{ fontSize: "1.1rem" }}>Status</InputLabel>
+              <FormControl fullWidth size="small">
+                <InputLabel sx={{ fontSize: "1.2rem" }}>Status</InputLabel>
 
                 <Select
                   value={battery.status}
@@ -273,27 +268,56 @@ export function BatteryDialog({
                   }
                   sx={{
                     minHeight: 64,
-                    fontSize: "1.2rem",
+                    fontSize: "2rem",
                     borderRadius: 2,
+                    color: statusColors[battery.status],
+
+                    "& .MuiOutlinedInput-notchedOutline": {
+                      borderColor: statusColors[battery.status],
+                    },
+
+                    "&:hover .MuiOutlinedInput-notchedOutline": {
+                      borderColor: statusColors[battery.status],
+                    },
+
+                    "&.Mui-focused .MuiOutlinedInput-notchedOutline": {
+                      borderColor: statusColors[battery.status],
+                    },
+
+                    "& .MuiSvgIcon-root": {
+                      color: statusColors[battery.status],
+                    },
                   }}
                 >
                   <MenuItem
                     value={BatteryStatus.GOOD}
-                    sx={{ fontSize: "1.15rem", py: 1.5 }}
+                    sx={{
+                      fontSize: "1.5rem",
+                      py: 1.5,
+                      color: statusColors[BatteryStatus.GOOD],
+                    }}
                   >
                     Good
                   </MenuItem>
 
                   <MenuItem
                     value={BatteryStatus.FAIR}
-                    sx={{ fontSize: "1.15rem", py: 1.5 }}
+                    sx={{
+                      fontSize: "1.5rem",
+                      py: 1.5,
+                      color: statusColors[BatteryStatus.FAIR],
+                    }}
                   >
                     Fair
                   </MenuItem>
 
                   <MenuItem
                     value={BatteryStatus.BAD}
-                    sx={{ fontSize: "1.15rem", py: 1.5 }}
+                    sx={{
+                      fontSize: "1.5rem",
+                      py: 1.5,
+                      color: statusColors[BatteryStatus.BAD],
+                    }}
                   >
                     Bad
                   </MenuItem>
@@ -310,17 +334,6 @@ export function BatteryDialog({
                 border: "1px solid rgba(255,255,255,0.06)",
               }}
             >
-              <Typography
-                variant="h6"
-                sx={{
-                  color: "text.secondary",
-                  mb: 1.5,
-                  fontWeight: 500,
-                }}
-              >
-                Charger control
-              </Typography>
-
               <Button
                 fullWidth
                 variant="contained"
@@ -334,20 +347,10 @@ export function BatteryDialog({
                   fontWeight: 700,
                   textTransform: "none",
                 }}
+                disabled={battery.state == ChargingState.DISCONNECTED}
               >
                 Force Charge
               </Button>
-
-              <Typography
-                variant="body1"
-                sx={{
-                  display: "block",
-                  mt: 1.5,
-                  color: "text.secondary",
-                }}
-              >
-                Manually assign this battery to a charger.
-              </Typography>
             </Box>
           </Stack>
         </Box>

@@ -4,7 +4,9 @@ import { useState } from "react";
 import { getPrecentage, stateData, type BatteryData } from "../battery";
 import { BatteryDialog } from "./battery_dialog";
 import { BatteryIcon } from "./battery_icon";
-import { ChargingState } from "../services/cereal";
+import { CerealMessage, ChargingState, MessageType } from "../services/cereal";
+import { Bridge } from "../services/bridge";
+import { useBatteries } from "../context";
 
 function BatteryStateText({ state }: { state: ChargingState }) {
   const data = stateData[state] ?? stateData[ChargingState.DISCONNECTED];
@@ -24,6 +26,7 @@ function BatteryStateText({ state }: { state: ChargingState }) {
 }
 
 export function BatteryCard({ battery }: { battery: BatteryData }) {
+  const context = useBatteries();
   const [open, setOpen] = useState(false);
   const percentage = getPrecentage(battery.voltage);
 
@@ -119,8 +122,38 @@ export function BatteryCard({ battery }: { battery: BatteryData }) {
           battery={battery}
           open={open}
           onClose={handleClose}
-          onStatusChange={() => {}}
-          onForceCharge={() => {}}
+          onStatusChange={(newStatus) => {
+            const msg: CerealMessage = new CerealMessage({
+              msgType: MessageType.SET_STATUS,
+              batteryId: battery.id,
+              chargerId: battery.charger,
+              status: newStatus,
+              voltage: battery.voltage,
+              state: battery.state,
+            });
+
+            context.updateBattery(battery.id, {
+              status: newStatus,
+            });
+
+            Bridge.getInstance().send(msg.Serialize());
+          }}
+          onForceCharge={() => {
+            const msg: CerealMessage = new CerealMessage({
+              msgType: MessageType.SET_STATE,
+              batteryId: battery.id,
+              chargerId: battery.charger,
+              status: battery.status,
+              voltage: battery.voltage,
+              state: ChargingState.CHARGING,
+            });
+
+            context.updateBattery(battery.id, {
+              state: ChargingState.CHARGING,
+            });
+
+            Bridge.getInstance().send(msg.Serialize());
+          }}
         />
       </Card>
     </>

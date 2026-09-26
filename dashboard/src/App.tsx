@@ -17,7 +17,7 @@ function EmptyState() {
       <div className="text-center">
         <BatteryAlertIcon size={360} />
 
-        <Typography variant="h2">No batteries connected</Typography>
+        <Typography variant="h2">No chargers connected</Typography>
 
         <Typography variant="h3" color="text.secondary">
           Connect to a charger to start charging.

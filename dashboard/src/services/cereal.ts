@@ -33,6 +33,29 @@ export class CerealMessage {
   public status: BatteryStatus = BatteryStatus.BAD;
   public state: ChargingState = ChargingState.DISCONNECTED;
 
+  public constructor({
+    msgType = MessageType.UNKNOWN,
+    chargerId = -1,
+    batteryId = -1,
+    voltage = 0.0,
+    status = BatteryStatus.BAD,
+    state = ChargingState.DISCONNECTED,
+  }: {
+    msgType?: MessageType;
+    chargerId?: number;
+    batteryId?: number;
+    voltage?: number;
+    status?: BatteryStatus;
+    state?: ChargingState;
+  }) {
+    this.msgType = msgType;
+    this.chargerId = chargerId;
+    this.batteryId = batteryId;
+    this.voltage = voltage;
+    this.status = status;
+    this.state = state;
+  }
+
   public Serialize(): Uint8Array {
     return new Uint8Array([
       this.msgType,
@@ -52,14 +75,14 @@ export class CerealMessage {
       );
     }
 
-    const message = new CerealMessage();
-
-    message.msgType = data[0] as MessageType;
-    message.chargerId = data[1];
-    message.batteryId = data[2];
-    message.voltage = data[3] + data[4] / 100;
-    message.status = data[5] as BatteryStatus;
-    message.state = data[6] as ChargingState;
+    const message: CerealMessage = new CerealMessage({
+      msgType: data[0] as MessageType,
+      chargerId: data[1],
+      batteryId: data[2],
+      voltage: data[3] + data[4] / 100,
+      status: data[5] as BatteryStatus,
+      state: data[6] as ChargingState,
+    });
 
     return message;
   }
