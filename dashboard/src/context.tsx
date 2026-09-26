@@ -42,7 +42,7 @@ export function BatteryProvider({ children }: { children: ReactNode }) {
   /*
    *  Active sessions are intentionally kept separate from completed history.
    * A battery can only have one active charging * session at a time. */
-  const [activeSessions, setActiveSessions] = useState<
+  const [, /*activeSessions */ setActiveSessions] = useState<
     Map<number, ChargeSession>
   >(new Map());
 
@@ -146,22 +146,27 @@ export function BatteryProvider({ children }: { children: ReactNode }) {
     const previousBattery = batteries.get(deserialized.batteryId);
     const previousState = previousBattery?.state;
     const newState = deserialized.state;
-    /* * A new charging cycle started. */ if (
+
+    if (
       newState === ChargingState.CHARGING &&
       previousState !== ChargingState.CHARGING
     ) {
+      // A new charging cycle started.
       startChargeSession(deserialized.batteryId, deserialized.voltage);
-    } /* * A voltage measurement during an * already-active charging session. */ else if (
+    } else if (
       newState === ChargingState.CHARGING &&
       previousState === ChargingState.CHARGING
     ) {
+      // A voltage measurement during an * already-active charging session.
       recordChargeMeasurement(deserialized.batteryId, deserialized.voltage);
-    } /* * Charging finished. * * The final measurement is recorded * before the session is closed. */ else if (
+    } else if (
       newState === ChargingState.CHARGED &&
       previousState === ChargingState.CHARGING
     ) {
+      //  Charging finished.  The final measurement is recorded * before the session is closed.
       finishChargeSession(deserialized.batteryId, deserialized.voltage);
     }
+
     updateBattery(deserialized.batteryId, {
       id: deserialized.batteryId,
       charger: deserialized.chargerId,
@@ -170,7 +175,9 @@ export function BatteryProvider({ children }: { children: ReactNode }) {
       voltage: deserialized.voltage,
     });
   };
+
   bridge.onMessage(handleMessage);
+
   return (
     <BatteryContext.Provider
       value={{ batteries, histories, setBatteries, updateBattery }}
