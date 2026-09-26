@@ -8,11 +8,7 @@ export interface BatteryData {
 export type BatteryStatus = "GOOD" | "FAIR" | "BAD";
 
 export type BatteryState =
-  | "idle"
-  | "charging"
-  | "full"
-  | "disconnected"
-  | "error";
+  "idle" | "charging" | "full" | "disconnected" | "error";
 
 export const stateData: Record<
   BatteryState,

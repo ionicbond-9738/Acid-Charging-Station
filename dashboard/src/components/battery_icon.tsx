@@ -1,7 +1,7 @@
 import { useEffect, useId, useState } from "react";
 import { stateData, type BatteryState } from "../battery";
 import { Box } from "@mui/material";
-import ElectricBoltIcon from '@mui/icons-material/ElectricBolt';
+import ElectricBoltIcon from "@mui/icons-material/ElectricBolt";
 
 export interface BatteryIconProps {
   percentage: number;
@@ -325,9 +325,9 @@ export function BatteryIcon({ percentage, voltage, state }: BatteryIconProps) {
               {/* ================= MOVING REFLECTION (CONFINED TO LIQUID HEIGHT) ================= */}
               <rect
                 x={inner.x - inner.width}
-                y={fillY}                  // <-- CHANGED: Starts directly at the liquid top line
+                y={fillY} // <-- CHANGED: Starts directly at the liquid top line
                 width={inner.width}
-                height={fillHeight}        // <-- CHANGED: Matches exact liquid fill height
+                height={fillHeight} // <-- CHANGED: Matches exact liquid fill height
                 fill={`url(#${clipId}-shine)`}
                 opacity={isHovered ? 1 : 0.8}
                 style={{ transition: "opacity 250ms ease" }}
