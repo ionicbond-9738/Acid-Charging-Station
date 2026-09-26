@@ -1,39 +1,37 @@
+import { ChargingState, BatteryStatus } from "./services/cereal.ts";
+
 export interface BatteryData {
+  charger: number;
   id: number;
   voltage: number;
-  state: BatteryState;
+  state: ChargingState;
   status: BatteryStatus;
 }
 
-export type BatteryStatus = "GOOD" | "FAIR" | "BAD";
-
-export type BatteryState =
-  "idle" | "charging" | "full" | "disconnected" | "error";
-
 export const stateData: Record<
-  BatteryState,
+  ChargingState,
   {
     text: string;
     color: string;
   }
 > = {
-  idle: {
-    text: "IDLE",
-    color: "#60a5fa",
-  },
-  charging: {
-    text: "CHARGING",
-    color: "#facc15",
-  },
-  full: {
+  0: {
     text: "FULL",
     color: "#22c55e",
   },
-  disconnected: {
+  1: {
+    text: "CHARGING",
+    color: "#facc15",
+  },
+  2: {
+    text: "IDLE",
+    color: "#60a5fa",
+  },
+  3: {
     text: "DISCONNECTED",
     color: "#94a3b8",
   },
-  error: {
+  4: {
     text: "ERROR",
     color: "#ef4444",
   },
@@ -43,6 +41,6 @@ export function getPrecentage(voltage: number) {
   return Math.min((voltage / 13) * 100, 100);
 }
 
-export interface BatteryStateProps {
-  state: BatteryState;
+export interface ChargingStateProps {
+  state: ChargingState;
 }

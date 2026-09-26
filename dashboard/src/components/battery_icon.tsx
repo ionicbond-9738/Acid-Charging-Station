@@ -1,12 +1,13 @@
 import { useEffect, useId, useState } from "react";
-import { stateData, type BatteryState } from "../battery";
+import { stateData } from "../battery";
 import { Box } from "@mui/material";
 import ElectricBoltIcon from "@mui/icons-material/ElectricBolt";
+import { ChargingState } from "../services/cereal";
 
 export interface BatteryIconProps {
   percentage: number;
   voltage: number;
-  state: BatteryState;
+  state: ChargingState;
 }
 
 function useAnimatedNumber(target: number, duration = 500): number {
@@ -40,7 +41,7 @@ function useAnimatedNumber(target: number, duration = 500): number {
     frame = requestAnimationFrame(animate);
 
     return () => cancelAnimationFrame(frame);
-  }, [target]);
+  }, [target, duration]);
 
   return value;
 }
@@ -65,7 +66,8 @@ export function BatteryIcon({ percentage, voltage, state }: BatteryIconProps) {
     height: battery.height - battery.borderWidth,
   };
 
-  const color = (stateData[state] ?? stateData.disconnected).color;
+  const color = (stateData[state] ?? stateData[ChargingState.DISCONNECTED])
+    .color;
 
   const animatedVoltage = useAnimatedNumber(voltage, 700);
 
@@ -119,15 +121,22 @@ export function BatteryIcon({ percentage, voltage, state }: BatteryIconProps) {
   const fillHeight = inner.height * (fill / 100);
   const fillY = inner.y + inner.height - fillHeight;
 
-  const isCharging = state === "charging";
+  const isCharging = state === ChargingState.CHARGING;
 
   return (
     <Box
       sx={{
         width: "100%",
         cursor: "pointer",
+
+        /*
+         * Put the state color here so that changing states
+         * smoothly transitions the entire SVG.
+         */
+        color,
+
         transform: isHovered ? "scale(1.03)" : "scale(1)",
-        transition: "transform 180ms ease",
+        transition: "color 400ms ease, transform 180ms ease",
       }}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
@@ -137,7 +146,6 @@ export function BatteryIcon({ percentage, voltage, state }: BatteryIconProps) {
         width="100%"
         style={{
           display: "block",
-          color,
           overflow: "visible",
         }}
       >
@@ -171,16 +179,14 @@ export function BatteryIcon({ percentage, voltage, state }: BatteryIconProps) {
 
             <stop offset="100%" stopColor="white" stopOpacity="0" />
 
-            {isCharging && (
-              <animateTransform
-                attributeName="gradientTransform"
-                type="translate"
-                from="-1 0"
-                to="1 0"
-                dur="4s"
-                repeatCount="indefinite"
-              />
-            )}
+            <animateTransform
+              attributeName="gradientTransform"
+              type="translate"
+              from="-1 0"
+              to="1 0"
+              dur="4s"
+              repeatCount="indefinite"
+            />
           </linearGradient>
 
           {/* ================= HOVER GLOW ================= */}
@@ -208,6 +214,7 @@ export function BatteryIcon({ percentage, voltage, state }: BatteryIconProps) {
 
         <g clipPath={`url(#${clipId})`}>
           {/* Main liquid body */}
+
           <rect
             x={inner.x}
             y={fillY}
@@ -220,129 +227,129 @@ export function BatteryIcon({ percentage, voltage, state }: BatteryIconProps) {
             }}
           />
 
-          {isCharging && (
-            <>
-              {/* ================= MAIN LIQUID SURFACE ================= */}
+          {/* ================= CHARGING ANIMATION ================= */}
 
-              <path
-                fill="currentColor"
-                opacity={isHovered ? 0.32 : 0.2}
-                style={{
-                  transition: "opacity 250ms ease",
-                }}
-                d={`
-                  M ${inner.x - 10} ${fillY}
+          <g
+            style={{
+              opacity: isCharging ? 1 : 0,
+              transition: "opacity 500ms ease",
+              pointerEvents: "none",
+            }}
+          >
+            {/* ================= MAIN LIQUID SURFACE ================= */}
 
-                  C
-                    ${inner.x + 15} ${fillY - 3}
-                    ${inner.x + 30} ${fillY + 3}
-                    ${inner.x + 55} ${fillY}
+            <path
+              fill="currentColor"
+              opacity={isHovered ? 0.32 : 0.2}
+              d={`
+                M ${inner.x - 10} ${fillY}
 
-                  S
-                    ${inner.x + 95} ${fillY - 3}
-                    ${inner.x + 120} ${fillY}
+                C
+                  ${inner.x + 15} ${fillY - 3}
+                  ${inner.x + 30} ${fillY + 3}
+                  ${inner.x + 55} ${fillY}
 
-                  S
-                    ${inner.x + 155} ${fillY + 3}
-                    ${inner.x + inner.width + 10} ${fillY}
+                S
+                  ${inner.x + 95} ${fillY - 3}
+                  ${inner.x + 120} ${fillY}
 
-                  L ${inner.x + inner.width + 10}
-                    ${inner.y + inner.height}
+                S
+                  ${inner.x + 155} ${fillY + 3}
+                  ${inner.x + inner.width + 10} ${fillY}
 
-                  L ${inner.x - 10}
-                    ${inner.y + inner.height}
+                L ${inner.x + inner.width + 10}
+                  ${inner.y + inner.height}
 
-                  Z
-                `}
-              >
-                {/* Slow sideways movement */}
-                <animateTransform
-                  attributeName="transform"
-                  type="translate"
-                  values="
-                    -8 0;
-                    4 1;
-                    -5 -1;
-                    8 0;
-                    -8 0
-                  "
-                  dur="6s"
-                  repeatCount="indefinite"
-                  calcMode="spline"
-                  keySplines="
-                    .4 0 .6 1;
-                    .4 0 .6 1;
-                    .4 0 .6 1;
-                    .4 0 .6 1
-                  "
-                />
-              </path>
+                L ${inner.x - 10}
+                  ${inner.y + inner.height}
 
-              {/* ================= SECONDARY WAVE ================= */}
+                Z
+              `}
+            >
+              <animateTransform
+                attributeName="transform"
+                type="translate"
+                values="
+                  -8 0;
+                  4 1;
+                  -5 -1;
+                  8 0;
+                  -8 0
+                "
+                dur="6s"
+                repeatCount="indefinite"
+                calcMode="spline"
+                keySplines="
+                  .4 0 .6 1;
+                  .4 0 .6 1;
+                  .4 0 .6 1;
+                  .4 0 .6 1
+                "
+              />
+            </path>
 
-              <path
-                fill="currentColor"
-                opacity={isHovered ? 0.11 : 0.07}
-                style={{
-                  transition: "opacity 250ms ease",
-                }}
-                d={`
-                  M ${inner.x - 20} ${fillY + 3}
+            {/* ================= SECONDARY WAVE ================= */}
 
-                  C
-                    ${inner.x + 20} ${fillY - 1}
-                    ${inner.x + 45} ${fillY + 6}
-                    ${inner.x + 75} ${fillY + 2}
+            <path
+              fill="currentColor"
+              opacity={isHovered ? 0.11 : 0.07}
+              d={`
+                M ${inner.x - 20} ${fillY + 3}
 
-                  S
-                    ${inner.x + 125} ${fillY - 2}
-                    ${inner.x + inner.width + 20} ${fillY + 3}
+                C
+                  ${inner.x + 20} ${fillY - 1}
+                  ${inner.x + 45} ${fillY + 6}
+                  ${inner.x + 75} ${fillY + 2}
 
-                  L ${inner.x + inner.width + 20}
-                    ${inner.y + inner.height}
+                S
+                  ${inner.x + 125} ${fillY - 2}
+                  ${inner.x + inner.width + 20} ${fillY + 3}
 
-                  L ${inner.x - 20}
-                    ${inner.y + inner.height}
+                L ${inner.x + inner.width + 20}
+                  ${inner.y + inner.height}
 
-                  Z
-                `}
-              >
-                <animateTransform
-                  attributeName="transform"
-                  type="translate"
-                  values="
-                    10 0;
-                    -5 1;
-                    10 0
-                  "
-                  dur="8s"
-                  repeatCount="indefinite"
-                />
-              </path>
+                L ${inner.x - 20}
+                  ${inner.y + inner.height}
 
-              {/* ================= MOVING REFLECTION ================= */}
+                Z
+              `}
+            >
+              <animateTransform
+                attributeName="transform"
+                type="translate"
+                values="
+                  10 0;
+                  -5 1;
+                  10 0
+                "
+                dur="8s"
+                repeatCount="indefinite"
+              />
+            </path>
 
-              {/* ================= MOVING REFLECTION (CONFINED TO LIQUID HEIGHT) ================= */}
-              <rect
-                x={inner.x - inner.width}
-                y={fillY} // <-- CHANGED: Starts directly at the liquid top line
-                width={inner.width}
-                height={fillHeight} // <-- CHANGED: Matches exact liquid fill height
-                fill={`url(#${clipId}-shine)`}
-                opacity={isHovered ? 1 : 0.8}
-                style={{ transition: "opacity 250ms ease" }}
-              >
-                <animateTransform
-                  attributeName="transform"
-                  type="translate"
-                  from="0 0"
-                  to={`${inner.width * 2} 0`}
-                  dur="5s"
-                  repeatCount="indefinite"
-                />
-              </rect>
-            </>
-          )}
+            {/* ================= MOVING REFLECTION ================= */}
+
+            <rect
+              x={inner.x - inner.width}
+              y={fillY}
+              width={inner.width}
+              height={fillHeight}
+              fill={`url(#${clipId}-shine)`}
+              opacity={isHovered ? 1 : 0.8}
+              style={{
+                transition: "opacity 250ms ease",
+              }}
+            >
+              <animateTransform
+                attributeName="transform"
+                type="translate"
+                from="0 0"
+                to={`${inner.width * 2} 0`}
+                dur="5s"
+                repeatCount="indefinite"
+              />
+            </rect>
+          </g>
         </g>
 
         {/* ================= BATTERY BODY ================= */}
@@ -413,32 +420,223 @@ export function BatteryIcon({ percentage, voltage, state }: BatteryIconProps) {
             transition: "transform 200ms ease",
           }}
         >
-          {voltage == 0 ? "--" : animatedVoltage.toFixed(2) + "V"}
+          {voltage === 0 ? "--" : `${animatedVoltage.toFixed(2)}V`}
         </text>
 
-        {/* ================= CHARGING ================= */}
+        {/* ================= CHARGING BOLT ================= */}
 
-        {isCharging && (
-          <foreignObject x="86" y="102" width="28" height="28">
-            <Box
-              sx={{
-                width: "100%",
-                height: "100%",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                color: "inherit",
-                animation: "pulse 1.8s infinite ease-in-out",
-                "@keyframes pulse": {
-                  "0%, 100%": { opacity: 0.5, transform: "scale(0.95)" },
-                  "50%": { opacity: 1, transform: "scale(1.1)" },
+        <foreignObject
+          x="86"
+          y="102"
+          width="28"
+          height="28"
+          style={{
+            opacity: isCharging ? 1 : 0,
+            transform: isCharging ? "scale(1)" : "scale(0.6)",
+            transformOrigin: "100px 116px",
+            transition: "opacity 350ms ease, transform 350ms ease",
+            pointerEvents: "none",
+          }}
+        >
+          <Box
+            sx={{
+              width: "100%",
+              height: "100%",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              color: "inherit",
+
+              animation: isCharging
+                ? "battery-pulse 1.8s infinite ease-in-out"
+                : "none",
+
+              "@keyframes battery-pulse": {
+                "0%, 100%": {
+                  opacity: 0.5,
+                  transform: "scale(0.95)",
                 },
+                "50%": {
+                  opacity: 1,
+                  transform: "scale(1.1)",
+                },
+              },
+            }}
+          >
+            <ElectricBoltIcon
+              sx={{
+                fontSize: "24px",
+                color: "inherit",
               }}
-            >
-              <ElectricBoltIcon sx={{ fontSize: "24px", color: "inherit" }} />
-            </Box>
-          </foreignObject>
-        )}
+            />
+          </Box>
+        </foreignObject>
+      </svg>
+    </Box>
+  );
+}
+
+export interface BatteryAlertIconProps {
+  size?: number;
+}
+
+export function BatteryAlertIcon({ size = 160 }: BatteryAlertIconProps) {
+  const [isHovered, setIsHovered] = useState(false);
+
+  const battery = {
+    x: 20,
+    y: 30,
+    width: 160,
+    height: 110,
+    borderWidth: 6,
+  };
+
+  return (
+    <Box
+      sx={{
+        width: size,
+        height: size * 0.8,
+        mx: "auto",
+        cursor: "pointer",
+        transform: isHovered ? "scale(1.03)" : "scale(1)",
+        transition: "transform 180ms ease",
+      }}
+      onMouseEnter={() => setIsHovered(true)}
+      onMouseLeave={() => setIsHovered(false)}
+    >
+      <svg
+        viewBox="0 0 200 160"
+        width="100%"
+        height="100%"
+        style={{
+          display: "block",
+          color: "inherit",
+          overflow: "visible",
+        }}
+      >
+        <defs>
+          <filter
+            id="battery-alert-glow"
+            x="-50%"
+            y="-50%"
+            width="200%"
+            height="200%"
+          >
+            <feGaussianBlur stdDeviation={isHovered ? 4 : 0} result="blur" />
+
+            <feMerge>
+              <feMergeNode in="blur" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+        </defs>
+
+        {/* BATTERY BODY */}
+
+        <rect
+          x={battery.x}
+          y={battery.y}
+          width={battery.width}
+          height={battery.height}
+          rx="10"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth={isHovered ? 7 : battery.borderWidth}
+          filter={isHovered ? "url(#battery-alert-glow)" : undefined}
+          style={{
+            transition: "stroke-width 200ms ease, filter 250ms ease",
+          }}
+        />
+
+        {/* NEGATIVE TERMINAL */}
+
+        <rect
+          x="50"
+          y="15"
+          width="20"
+          height="15"
+          rx="3"
+          fill="currentColor"
+          style={{
+            transformBox: "fill-box",
+            transformOrigin: "center",
+            transition: "transform 180ms ease",
+            transform: isHovered ? "translateY(-2px)" : "translateY(0)",
+          }}
+        />
+
+        {/* POSITIVE TERMINAL */}
+
+        <rect
+          x="130"
+          y="15"
+          width="20"
+          height="15"
+          rx="3"
+          fill="currentColor"
+          style={{
+            transformBox: "fill-box",
+            transformOrigin: "center",
+            transition: "transform 180ms ease",
+            transform: isHovered ? "translateY(-2px)" : "translateY(0)",
+          }}
+        />
+
+        {/* WARNING */}
+
+        <g
+          style={{
+            transformBox: "fill-box",
+            transformOrigin: "center",
+            transform: isHovered ? "scale(1.04)" : "scale(1)",
+            transition: "transform 180ms ease",
+          }}
+        >
+          <path
+            d="
+              M 100 48
+              L 136 108
+              Q 139 114 132 114
+              L 68 114
+              Q 61 114 64 108
+              Z
+            "
+            fill="currentColor"
+            opacity={isHovered ? 0.28 : 0.2}
+            style={{
+              transition: "opacity 180ms ease",
+            }}
+          />
+
+          <path
+            d="
+              M 100 48
+              L 136 108
+              Q 139 114 132 114
+              L 68 114
+              Q 61 114 64 108
+              Z
+            "
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="5"
+            strokeLinejoin="round"
+          />
+
+          {/* EXCLAMATION MARK */}
+
+          <line
+            x1="100"
+            y1="68"
+            x2="100"
+            y2="91"
+            stroke="currentColor"
+            strokeWidth="6"
+            strokeLinecap="round"
+          />
+
+          <circle cx="100" cy="102" r="3.5" fill="currentColor" />
+        </g>
       </svg>
     </Box>
   );

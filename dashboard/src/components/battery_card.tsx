@@ -1,22 +1,19 @@
 import { Info } from "@mui/icons-material";
 import { Box, Card, CardContent, IconButton, Typography } from "@mui/material";
 import { useState } from "react";
-import {
-  getPrecentage,
-  stateData,
-  type BatteryData,
-  type BatteryState,
-  type BatteryStateProps,
-} from "../battery";
+import { getPrecentage, stateData, type BatteryData } from "../battery";
 import { BatteryDialog } from "./battery_dialog";
 import { BatteryIcon } from "./battery_icon";
+import { CerealMessage, ChargingState, MessageType } from "../services/cereal";
+import { Bridge } from "../services/bridge";
+import { useBatteries } from "../context";
 
-function BatteryState({ state }: BatteryStateProps) {
-  const data = stateData[state] ?? stateData["disconnected"];
+function BatteryStateText({ state }: { state: ChargingState }) {
+  const data = stateData[state] ?? stateData[ChargingState.DISCONNECTED];
 
   return (
     <Typography
-      variant="h6"
+      variant="h4"
       sx={{
         fontWeight: 600,
         color: data.color,
@@ -29,6 +26,7 @@ function BatteryState({ state }: BatteryStateProps) {
 }
 
 export function BatteryCard({ battery }: { battery: BatteryData }) {
+  const context = useBatteries();
   const [open, setOpen] = useState(false);
   const percentage = getPrecentage(battery.voltage);
 
@@ -44,7 +42,7 @@ export function BatteryCard({ battery }: { battery: BatteryData }) {
     <>
       <Card
         sx={{
-          width: "23%",
+          width: "24.5%",
           borderRadius: 3,
         }}
       >
@@ -101,7 +99,7 @@ export function BatteryCard({ battery }: { battery: BatteryData }) {
               #{battery.id}
             </Typography>
 
-            <BatteryState state={battery.state} />
+            <BatteryStateText state={battery.state} />
 
             {/* Info button */}
             <IconButton
@@ -120,7 +118,43 @@ export function BatteryCard({ battery }: { battery: BatteryData }) {
           </Box>
         </CardContent>
 
-        <BatteryDialog battery={battery} open={open} onClose={handleClose} />
+        <BatteryDialog
+          battery={battery}
+          open={open}
+          onClose={handleClose}
+          onStatusChange={(newStatus) => {
+            const msg: CerealMessage = new CerealMessage({
+              msgType: MessageType.SET_STATUS,
+              batteryId: battery.id,
+              chargerId: battery.charger,
+              status: newStatus,
+              voltage: battery.voltage,
+              state: battery.state,
+            });
+
+            context.updateBattery(battery.id, {
+              status: newStatus,
+            });
+
+            Bridge.getInstance().send(msg.Serialize());
+          }}
+          onForceCharge={() => {
+            const msg: CerealMessage = new CerealMessage({
+              msgType: MessageType.SET_STATE,
+              batteryId: battery.id,
+              chargerId: battery.charger,
+              status: battery.status,
+              voltage: battery.voltage,
+              state: ChargingState.CHARGING,
+            });
+
+            context.updateBattery(battery.id, {
+              state: ChargingState.CHARGING,
+            });
+
+            Bridge.getInstance().send(msg.Serialize());
+          }}
+        />
       </Card>
     </>
   );
