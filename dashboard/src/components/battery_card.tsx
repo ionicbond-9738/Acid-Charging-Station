@@ -6,12 +6,12 @@ import { BatteryDialog } from "./battery_dialog";
 import { BatteryIcon } from "./battery_icon";
 import { ChargingState } from "../services/cereal";
 
-function BatteryState({ state }: { state: ChargingState }) {
+function BatteryStateText({ state }: { state: ChargingState }) {
   const data = stateData[state] ?? stateData[ChargingState.DISCONNECTED];
 
   return (
     <Typography
-      variant="h6"
+      variant="h4"
       sx={{
         fontWeight: 600,
         color: data.color,
@@ -96,7 +96,7 @@ export function BatteryCard({ battery }: { battery: BatteryData }) {
               #{battery.id}
             </Typography>
 
-            <BatteryState state={battery.state} />
+            <BatteryStateText state={battery.state} />
 
             {/* Info button */}
             <IconButton
@@ -115,7 +115,13 @@ export function BatteryCard({ battery }: { battery: BatteryData }) {
           </Box>
         </CardContent>
 
-        <BatteryDialog battery={battery} open={open} onClose={handleClose} />
+        <BatteryDialog
+          battery={battery}
+          open={open}
+          onClose={handleClose}
+          onStatusChange={() => {}}
+          onForceCharge={() => {}}
+        />
       </Card>
     </>
   );

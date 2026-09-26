@@ -445,3 +445,169 @@ export function BatteryIcon({ percentage, voltage, state }: BatteryIconProps) {
     </Box>
   );
 }
+
+export interface BatteryAlertIconProps {
+  size?: number;
+}
+
+export function BatteryAlertIcon({ size = 160 }: BatteryAlertIconProps) {
+  const [isHovered, setIsHovered] = useState(false);
+
+  const battery = {
+    x: 20,
+    y: 30,
+    width: 160,
+    height: 110,
+    borderWidth: 6,
+  };
+
+  return (
+    <Box
+      sx={{
+        width: size,
+        height: size * 0.8,
+        mx: "auto",
+        cursor: "pointer",
+        transform: isHovered ? "scale(1.03)" : "scale(1)",
+        transition: "transform 180ms ease",
+      }}
+      onMouseEnter={() => setIsHovered(true)}
+      onMouseLeave={() => setIsHovered(false)}
+    >
+      <svg
+        viewBox="0 0 200 160"
+        width="100%"
+        height="100%"
+        style={{
+          display: "block",
+          color: "inherit",
+          overflow: "visible",
+        }}
+      >
+        <defs>
+          <filter
+            id="battery-alert-glow"
+            x="-50%"
+            y="-50%"
+            width="200%"
+            height="200%"
+          >
+            <feGaussianBlur stdDeviation={isHovered ? 4 : 0} result="blur" />
+
+            <feMerge>
+              <feMergeNode in="blur" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+        </defs>
+
+        {/* BATTERY BODY */}
+
+        <rect
+          x={battery.x}
+          y={battery.y}
+          width={battery.width}
+          height={battery.height}
+          rx="10"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth={isHovered ? 7 : battery.borderWidth}
+          filter={isHovered ? "url(#battery-alert-glow)" : undefined}
+          style={{
+            transition: "stroke-width 200ms ease, filter 250ms ease",
+          }}
+        />
+
+        {/* NEGATIVE TERMINAL */}
+
+        <rect
+          x="50"
+          y="15"
+          width="20"
+          height="15"
+          rx="3"
+          fill="currentColor"
+          style={{
+            transformBox: "fill-box",
+            transformOrigin: "center",
+            transition: "transform 180ms ease",
+            transform: isHovered ? "translateY(-2px)" : "translateY(0)",
+          }}
+        />
+
+        {/* POSITIVE TERMINAL */}
+
+        <rect
+          x="130"
+          y="15"
+          width="20"
+          height="15"
+          rx="3"
+          fill="currentColor"
+          style={{
+            transformBox: "fill-box",
+            transformOrigin: "center",
+            transition: "transform 180ms ease",
+            transform: isHovered ? "translateY(-2px)" : "translateY(0)",
+          }}
+        />
+
+        {/* WARNING */}
+
+        <g
+          style={{
+            transformBox: "fill-box",
+            transformOrigin: "center",
+            transform: isHovered ? "scale(1.04)" : "scale(1)",
+            transition: "transform 180ms ease",
+          }}
+        >
+          <path
+            d="
+              M 100 48
+              L 136 108
+              Q 139 114 132 114
+              L 68 114
+              Q 61 114 64 108
+              Z
+            "
+            fill="currentColor"
+            opacity={isHovered ? 0.28 : 0.2}
+            style={{
+              transition: "opacity 180ms ease",
+            }}
+          />
+
+          <path
+            d="
+              M 100 48
+              L 136 108
+              Q 139 114 132 114
+              L 68 114
+              Q 61 114 64 108
+              Z
+            "
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="5"
+            strokeLinejoin="round"
+          />
+
+          {/* EXCLAMATION MARK */}
+
+          <line
+            x1="100"
+            y1="68"
+            x2="100"
+            y2="91"
+            stroke="currentColor"
+            strokeWidth="6"
+            strokeLinecap="round"
+          />
+
+          <circle cx="100" cy="102" r="3.5" fill="currentColor" />
+        </g>
+      </svg>
+    </Box>
+  );
+}

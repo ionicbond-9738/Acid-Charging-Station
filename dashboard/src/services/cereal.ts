@@ -2,6 +2,7 @@ export const MessageType = {
   SET_STATE: 0,
   SET_VOLTAGE: 1,
   SET_STATUS: 2,
+  UNKNOWN: 99,
 } as const;
 
 export type MessageType = (typeof MessageType)[keyof typeof MessageType];
@@ -25,12 +26,12 @@ export const ChargingState = {
 export type ChargingState = (typeof ChargingState)[keyof typeof ChargingState];
 
 export class CerealMessage {
-  public msgType: MessageType;
-  public chargerId: number;
-  public batteryId: number;
-  public voltage: number;
-  public status: BatteryStatus;
-  public state: ChargingState;
+  public msgType: MessageType = MessageType.UNKNOWN;
+  public chargerId: number = -1;
+  public batteryId: number = -1;
+  public voltage: number = 0.0;
+  public status: BatteryStatus = BatteryStatus.BAD;
+  public state: ChargingState = ChargingState.DISCONNECTED;
 
   public Serialize(): Uint8Array {
     return new Uint8Array([
