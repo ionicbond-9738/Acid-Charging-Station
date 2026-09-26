@@ -15,7 +15,18 @@ const BatteryContext = createContext<BatteryContextType | null>(null);
 export function BatteryProvider({ children }: { children: ReactNode }) {
   const [bridge] = useState<Bridge>(new Bridge());
   const [batteries, setBatteries] = useState<Map<number, BatteryData>>(
-    new Map(),
+    new Map([
+      // [
+      //   1,
+      //   {
+      //     id: 1,
+      //     charger: 1,
+      //     status: BatteryStatus.FAIR,
+      //     state: ChargingState.CHARGING,
+      //     voltage: 12.0,
+      //   },
+      // ],
+    ]),
   );
   const [histories, setHistories] = useState<Map<number, BatteryHistory>>(
     new Map(),
