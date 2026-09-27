@@ -12,6 +12,11 @@ acid::AcidRuntime::AcidRuntime(uint8_t chargerId)
 void acid::AcidRuntime::Setup() {
   m_updateTimer.Reset();
   cereal::Begin();
+  m_charger.UpdateCharged();
+
+  for (auto bat : m_charger.GetBatteries()) {
+    m_charger.SendData(bat);
+  }
 }
 
 void acid::AcidRuntime::AddBattery(hardware::Battery battery,

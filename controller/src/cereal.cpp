@@ -23,16 +23,17 @@ void Send(Message msg) {
 }
 
 etl::optional<Message> Read() {
-  byte incoming[MessageLength];
-  size_t bytesRead = 0;
+  static byte incoming[MessageLength];
+  static size_t bytesRead = 0;
 
   while (Serial.available() && bytesRead < MessageLength) {
-    incoming[bytesRead] = Serial.read();
-    bytesRead++;
+    incoming[bytesRead++] = Serial.read();
+  }
 
-    if (bytesRead == MessageLength) {
-      return Message::Deserialize(incoming);
-    }
+  if (bytesRead == MessageLength) {
+    auto message = Message::Deserialize(incoming);
+    bytesRead = 0;
+    return message;
   }
 
   return {};

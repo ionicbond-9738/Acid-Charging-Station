@@ -69,6 +69,6 @@ namespace acid::hardware
     BatteryID m_id;
     uint8_t m_measurePin;
     BatteryStatus m_status;
-    ChargingState m_chargingState{ChargingState::DISCONNECTED};
+    ChargingState m_chargingState{ChargingState::IDLE};
   };
 } // namespace acid::hardware
