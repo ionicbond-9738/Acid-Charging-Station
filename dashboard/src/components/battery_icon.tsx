@@ -51,6 +51,11 @@ export function BatteryIcon({ percentage, voltage, state }: BatteryIconProps) {
 
   const [isHovered, setIsHovered] = useState(false);
 
+  if (state == ChargingState.DISCONNECTED) {
+    voltage = 0;
+    percentage = 0;
+  }
+
   const battery = {
     x: 20,
     y: 30,

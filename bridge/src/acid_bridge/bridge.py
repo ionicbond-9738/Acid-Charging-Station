@@ -24,12 +24,11 @@ class ArduinoBridge:
             messageHandler=self.handleWebSocketMessage,
         )
 
-        self.deviceTasks: dict[
-            str,
-            asyncio.Task[None],
-        ] = {}
+        self.deviceTasks: dict[str, asyncio.Task[None]] = {}
 
     async def start(self) -> None:
+        logger.info("Starting Arduino bridge")
+
         await self.serialManager.discoverDevices()
 
         await asyncio.gather(
@@ -40,42 +39,69 @@ class ArduinoBridge:
 
     async def monitorDevices(self) -> None:
         while True:
-            devices = await self.serialManager.getDevices()
-
-            for device in devices:
-                if device.port not in self.deviceTasks:
-                    self.deviceTasks[device.port] = asyncio.create_task(
-                        self.readDevice(device)
-                    )
-
-            finishedPorts: list[str] = []
-
-            for port, task in self.deviceTasks.items():
-                if task.done():
-                    finishedPorts.append(port)
-
-            for port in finishedPorts:
-                task = self.deviceTasks.pop(port)
-
-                try:
-                    task.result()
-
-                except Exception as error:  # noqa: BLE001
-                    logger.debug(
-                        "Reader %s stopped: %s",
-                        port,
-                        error,
-                    )
-
+            try:
                 devices = await self.serialManager.getDevices()
 
-                device = next(
-                    (device for device in devices if device.port == port),
-                    None,
-                )
+                # Start a reader for every device that doesn't already
+                # have one.
+                for device in devices:
+                    if device.port not in self.deviceTasks:
+                        logger.info(
+                            "Creating reader for %s",
+                            device.port,
+                        )
 
-                if device is not None:
-                    await self.serialManager.removeDevice(device)
+                        self.deviceTasks[device.port] = asyncio.create_task(
+                            self.readDevice(device),
+                            name=f"reader-{device.port}",
+                        )
+
+                # Check for readers that have stopped.
+                finished_ports: list[str] = []
+
+                for port, task in list(self.deviceTasks.items()):
+                    if task.done():
+                        finished_ports.append(port)
+
+                for port in finished_ports:
+                    task = self.deviceTasks.pop(port)
+
+                    try:
+                        task.result()
+
+                    except asyncio.CancelledError:
+                        logger.info(
+                            "Reader %s was cancelled",
+                            port,
+                        )
+
+                    except Exception:
+                        logger.exception(
+                            "Reader %s stopped unexpectedly",
+                            port,
+                        )
+
+                    # Remove the device only if it still exists.
+                    devices = await self.serialManager.getDevices()
+
+                    device = next(
+                        (device for device in devices if device.port == port),
+                        None,
+                    )
+
+                    if device is not None:
+                        logger.info(
+                            "Removing device %s",
+                            port,
+                        )
+
+                        await self.serialManager.removeDevice(device)
+
+            except asyncio.CancelledError:
+                raise
+
+            except Exception:
+                logger.exception("Error in device monitor")
 
             await asyncio.sleep(0.1)
 
@@ -92,30 +118,76 @@ class ArduinoBridge:
             try:
                 message = await device.readMessage()
 
-                arduinoId = message[0]
+                # Prevent message[1] from throwing IndexError.
+                if not message:
+                    logger.warning(
+                        "Empty message received from %s",
+                        device.port,
+                    )
+                    continue
 
+                logger.debug(
+                    "Serial %s -> Bridge: %s",
+                    device.port,
+                    message.hex(" "),
+                )
+
+                # Validate message length.
+                if len(message) != self.config.messageSize:
+                    logger.warning(
+                        "Invalid message from %s: expected %d bytes, received %d: %s",
+                        device.port,
+                        self.config.messageSize,
+                        len(message),
+                        message.hex(" "),
+                    )
+                    continue
+
+                arduino_id = message[1]
+
+                # Register the Arduino the first time we receive a message.
                 if device.arduinoId is None:
+                    logger.info(
+                        "Registering Arduino %d on %s",
+                        arduino_id,
+                        device.port,
+                    )
+
                     registered = await self.serialManager.registerArduino(
                         device,
-                        arduinoId,
+                        arduino_id,
                     )
 
                     if not registered:
-                        return
+                        logger.warning(
+                            "Could not register Arduino %d on %s",
+                            arduino_id,
+                            device.port,
+                        )
 
-                elif device.arduinoId != arduinoId:
+                        # Do not treat this as a serial connection failure.
+                        # Wait for another message instead.
+                        continue
+
+                    logger.info(
+                        "Arduino %d registered on %s",
+                        arduino_id,
+                        device.port,
+                    )
+
+                elif device.arduinoId != arduino_id:
                     logger.warning(
                         "Unexpected Arduino ID on %s: expected %d, received %d",
                         device.port,
                         device.arduinoId,
-                        arduinoId,
+                        arduino_id,
                     )
 
                     continue
 
                 logger.debug(
                     "Arduino %d -> Web: %s",
-                    arduinoId,
+                    arduino_id,
                     message.hex(" "),
                 )
 
@@ -125,13 +197,20 @@ class ArduinoBridge:
                 ConnectionError,
                 OSError,
             ) as error:
-                logger.info(
+                logger.warning(
                     "Connection lost: %s: %s",
                     device.port,
                     error,
                 )
 
                 return
+
+            except asyncio.CancelledError:
+                logger.info(
+                    "Reader cancelled: %s",
+                    device.port,
+                )
+                raise
 
             except Exception:
                 logger.exception(
@@ -147,27 +226,28 @@ class ArduinoBridge:
     ) -> None:
         if len(message) != self.config.messageSize:
             logger.warning(
-                "Invalid WebSocket message size: %d",
+                "Invalid WebSocket message size: expected %d, received %d",
+                self.config.messageSize,
                 len(message),
             )
 
             return
 
-        arduinoId = message[0]
+        arduino_id = message[1]
 
-        device = await self.serialManager.getArduino(arduinoId)
+        device = await self.serialManager.getArduino(arduino_id)
 
         if device is None:
             logger.warning(
                 "Arduino %d is not connected",
-                arduinoId,
+                arduino_id,
             )
 
             return
 
         logger.debug(
             "Web -> Arduino %d: %s",
-            arduinoId,
+            arduino_id,
             message.hex(" "),
         )
 
@@ -180,8 +260,14 @@ class ArduinoBridge:
         ) as error:
             logger.warning(
                 "Failed to write to Arduino %d: %s",
-                arduinoId,
+                arduino_id,
                 error,
             )
 
             await self.serialManager.removeDevice(device)
+
+        except Exception:
+            logger.exception(
+                "Unexpected error writing to Arduino %d",
+                arduino_id,
+            )

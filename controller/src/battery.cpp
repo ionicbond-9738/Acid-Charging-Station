@@ -17,7 +17,7 @@ Battery::Battery(BatteryID id, uint8_t pin, BatteryStatus status)
 float Battery::GetLastVoltage() const { return m_lastVoltage; }
 
 float Battery::Measure() {
-  m_lastVoltage = analogRead(m_measurePin) * (R1 + R2) / R1;
+  m_lastVoltage = analogRead(m_measurePin) * 5.0 / 1023.0 * (10 + 33) / 10;
   return m_lastVoltage;
 }
 
@@ -71,5 +71,5 @@ ChargingState ChargingState::FromByte(byte data) {
   } else {
     return FAULT;
   }
-} // namespace acid::hardware
+}
 } // namespace acid::hardware

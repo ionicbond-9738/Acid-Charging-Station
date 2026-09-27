@@ -129,6 +129,9 @@ export class Bridge {
   }
 
   public static getInstance(): Bridge {
+    if (!Bridge.s_instance) {
+      return new Bridge();
+    }
     return Bridge.s_instance;
   }
 }

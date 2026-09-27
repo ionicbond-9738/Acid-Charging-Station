@@ -1,6 +1,7 @@
 import React, {
   createContext,
   useContext,
+  useEffect,
   useState,
   type ReactNode,
 } from "react";
@@ -19,7 +20,6 @@ interface BatteryContextType {
 const BatteryContext = createContext<BatteryContextType | null>(null);
 
 export function BatteryProvider({ children }: { children: ReactNode }) {
-  const [bridge] = useState<Bridge>(new Bridge());
   const [batteries, setBatteries] = useState<Map<number, BatteryData>>(
     new Map([
       // [
@@ -147,6 +147,13 @@ export function BatteryProvider({ children }: { children: ReactNode }) {
     const previousState = previousBattery?.state;
     const newState = deserialized.state;
 
+    if (msg[6] > 4) {
+      /*
+      probably due to noise in serial comm sometimes id 6 becomes absolute horrid darling
+      */
+      return; // super magic cool code
+    }
+
     if (
       newState === ChargingState.CHARGING &&
       previousState !== ChargingState.CHARGING
@@ -176,7 +183,13 @@ export function BatteryProvider({ children }: { children: ReactNode }) {
     });
   };
 
-  bridge.onMessage(handleMessage);
+  useEffect(() => {
+    const bridge = Bridge.getInstance();
+
+    const unsubscribe = bridge.onMessage(handleMessage);
+
+    return unsubscribe;
+  }, []);
 
   return (
     <BatteryContext.Provider

@@ -19,20 +19,21 @@ void Begin() {
 
 void Send(Message msg) {
   auto serialized = msg.Serialize();
-  Serial.write(serialized.data(), MessageLength);
+  Serial.write(serialized.data(), serialized.size());
 }
 
 etl::optional<Message> Read() {
-  byte incoming[MessageLength];
-  size_t bytesRead = 0;
+  static byte incoming[MessageLength];
+  static size_t bytesRead = 0;
 
   while (Serial.available() && bytesRead < MessageLength) {
-    incoming[bytesRead] = Serial.read();
-    bytesRead++;
+    incoming[bytesRead++] = Serial.read();
+  }
 
-    if (bytesRead == MessageLength) {
-      return Message::Deserialize(incoming);
-    }
+  if (bytesRead == MessageLength) {
+    auto message = Message::Deserialize(incoming);
+    bytesRead = 0;
+    return message;
   }
 
   return {};
@@ -41,13 +42,14 @@ etl::optional<Message> Read() {
 etl::array<byte, MessageLength> Message::Serialize() {
   etl::array<byte, MessageLength> data{};
 
-  data[0] = static_cast<byte>(type);
-  data[1] = chargerId;
-  data[2] = batteryId;
-  data[3] = static_cast<int>(voltage);
-  data[4] = static_cast<byte>(voltage * 100) % 100;
-  data[5] = hardware::BatteryStatus::ToByte(status);
-  data[6] = hardware::ChargingState::ToByte(state);
+  data[0] = 0xff;
+  data[1] = static_cast<byte>(type);
+  data[2] = chargerId;
+  data[3] = batteryId;
+  data[4] = static_cast<int>(voltage);
+  data[5] = static_cast<byte>(voltage * 100) % 100;
+  data[6] = hardware::BatteryStatus::ToByte(status);
+  data[7] = hardware::ChargingState::ToByte(state);
 
   return data;
 }
@@ -55,13 +57,13 @@ etl::array<byte, MessageLength> Message::Serialize() {
 Message Message::Deserialize(const byte *data) {
   Message message;
 
-  message.type = static_cast<MessageType>(data[0]);
-  message.chargerId = data[1];
-  message.batteryId = data[2];
+  message.type = static_cast<MessageType>(data[1]);
+  message.chargerId = data[2];
+  message.batteryId = data[3];
   message.voltage =
-      static_cast<float>(data[3]) + static_cast<float>(data[4]) / 100.0f;
-  message.status = hardware::BatteryStatus::FromByte(data[5]);
-  message.state = hardware::ChargingState::FromByte(data[6]);
+      static_cast<float>(data[4]) + static_cast<float>(data[5]) / 100.0f;
+  message.status = hardware::BatteryStatus::FromByte(data[6]);
+  message.state = hardware::ChargingState::FromByte(data[7]);
 
   return message;
 }

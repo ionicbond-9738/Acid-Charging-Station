@@ -64,7 +64,9 @@ Battery Charger::ChargeFarthest() // not currently in use
 
 void Charger::UpdateCharged() {
   DisableCharging();
-  delay(3000);
+
+  delay(1000);
+
   MeasureAll();
   Battery toCharge = m_batteries.at(0);
   bool allCharged = true;
@@ -91,7 +93,9 @@ void Charger::UpdateCharged() {
 
 void Charger::Update() {
   BatteryID lastId = m_activeId;
-  if (m_batteries.at(m_activeId).IsCharged()) {
+  if (m_batteries.at(m_activeId).IsCharged() ||
+      m_batteries.at(m_activeId).GetChargingState().id ==
+          ChargingState::DISCONNECTED.id) {
     UpdateCharged();
   }
   if (lastId == m_activeId) {
@@ -156,16 +160,27 @@ const etl::vector<Battery, MAX_VECTOR_SIZE> &Charger::GetBatteries() const {
 }
 
 void Charger::MeasureInactive() {
+  static unsigned long lastMeasurement = 0;
+
+  const unsigned long now = millis();
+
+  if (now - lastMeasurement < 3000) {
+    return;
+  }
+
+  lastMeasurement = now;
+
   for (Battery &battery : m_batteries) {
     if (battery.GetID() != m_activeId) {
       battery.Measure();
+      SendData(battery);
     }
   }
 }
 
 void Charger::SetAllChargingStates() {
   for (Battery &battery : m_batteries) {
-    if (battery.GetWeight() <= 0) {
+    if (battery.GetLastVoltage() <= 6) {
       battery.SetChargingState(ChargingState::DISCONNECTED);
     } else if (battery.IsCharged()) {
       battery.SetChargingState(ChargingState::CHARGED);
