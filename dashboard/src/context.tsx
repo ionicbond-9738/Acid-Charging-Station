@@ -1,6 +1,7 @@
 import React, {
   createContext,
   useContext,
+  useEffect,
   useState,
   type ReactNode,
 } from "react";
@@ -19,7 +20,6 @@ interface BatteryContextType {
 const BatteryContext = createContext<BatteryContextType | null>(null);
 
 export function BatteryProvider({ children }: { children: ReactNode }) {
-  const [bridge] = useState<Bridge>(new Bridge());
   const [batteries, setBatteries] = useState<Map<number, BatteryData>>(
     new Map([
       // [
@@ -114,11 +114,11 @@ export function BatteryProvider({ children }: { children: ReactNode }) {
       const startedAt = new Date(session.startedAt).getTime();
       const elapsedSeconds = (now - startedAt) / 1000;
       /* * Record the final voltage before * closing the session. */ const completedSession: ChargeSession =
-        {
-          ...session,
-          endedAt: new Date().toISOString(),
-          measurements: [...session.measurements, { elapsedSeconds, voltage }],
-        };
+      {
+        ...session,
+        endedAt: new Date().toISOString(),
+        measurements: [...session.measurements, { elapsedSeconds, voltage }],
+      };
       setHistories((currentHistories) => {
         const existingHistory = currentHistories.get(batteryId);
         const updatedHistories = new Map(currentHistories);
@@ -146,6 +146,12 @@ export function BatteryProvider({ children }: { children: ReactNode }) {
     const previousBattery = batteries.get(deserialized.batteryId);
     const previousState = previousBattery?.state;
     const newState = deserialized.state;
+
+    if (msg[6] > 4) { /*
+      probably due to noise in serial comm sometimes id 6 becomes absolute horrid darling 
+      */
+      return; // super magic cool code
+    }
 
     if (
       newState === ChargingState.CHARGING &&
@@ -176,7 +182,15 @@ export function BatteryProvider({ children }: { children: ReactNode }) {
     });
   };
 
-  bridge.onMessage(handleMessage);
+  useEffect(() => {
+    const bridge = Bridge.getInstance();
+
+    const unsubscribe = bridge.onMessage(handleMessage);
+
+    return unsubscribe;
+  }, []);
+
+
 
   return (
     <BatteryContext.Provider

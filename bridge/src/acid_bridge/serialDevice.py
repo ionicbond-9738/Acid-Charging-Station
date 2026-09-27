@@ -1,11 +1,16 @@
 import asyncio
+import logging
 
 import serial
 
 from .config import BridgeConfig
 
+logger = logging.getLogger(__name__)
+
 
 class SerialDevice:
+    HEADER = 0xFF
+
     def __init__(
         self,
         port: str,
@@ -27,6 +32,24 @@ class SerialDevice:
         return self.connection.is_open
 
     async def readMessage(self) -> bytes:
+        # Read until packet header.
+        while True:
+            header = await asyncio.to_thread(
+                self.connection.read,
+                1,
+            )
+
+            if not header:
+                if not self.connection.is_open:
+                    raise ConnectionError(
+                        f"Serial connection closed: {self.port}"
+                    )
+                continue
+
+            if header[0] == self.HEADER:
+                break
+
+        # Read the 7-byte payload.
         data = bytearray()
 
         while len(data) < self.config.messageSize:
@@ -37,12 +60,18 @@ class SerialDevice:
                 remaining,
             )
 
-            if not chunk:
-                raise ConnectionError(f"Serial connection lost: {self.port}")
+            if chunk:
+                data.extend(chunk)
+                continue
 
-            data.extend(chunk)
+            if not self.connection.is_open:
+                raise ConnectionError(
+                    f"Serial connection closed: {self.port}"
+                )
 
         return bytes(data)
+
+
 
     async def writeMessage(
         self,
@@ -53,9 +82,11 @@ class SerialDevice:
                 f"Expected {self.config.messageSize} bytes, got {len(message)}"
             )
 
+        packet = bytes([self.HEADER]) + message
+
         await asyncio.to_thread(
             self.connection.write,
-            message,
+            packet,
         )
 
     def close(self) -> None:

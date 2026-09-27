@@ -7,7 +7,7 @@
 namespace acid::cereal
 {
     using byte = uint8_t;
-    constexpr size_t MessageLength = 7;
+    constexpr size_t MessageLength = 8;
 
     enum class MessageType : byte
     {
