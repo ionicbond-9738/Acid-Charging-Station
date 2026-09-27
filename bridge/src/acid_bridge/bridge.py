@@ -51,11 +51,9 @@ class ArduinoBridge:
                             device.port,
                         )
 
-                        self.deviceTasks[device.port] = (
-                            asyncio.create_task(
-                                self.readDevice(device),
-                                name=f"reader-{device.port}",
-                            )
+                        self.deviceTasks[device.port] = asyncio.create_task(
+                            self.readDevice(device),
+                            name=f"reader-{device.port}",
                         )
 
                 # Check for readers that have stopped.
@@ -87,11 +85,7 @@ class ArduinoBridge:
                     devices = await self.serialManager.getDevices()
 
                     device = next(
-                        (
-                            device
-                            for device in devices
-                            if device.port == port
-                        ),
+                        (device for device in devices if device.port == port),
                         None,
                     )
 
@@ -141,8 +135,7 @@ class ArduinoBridge:
                 # Validate message length.
                 if len(message) != self.config.messageSize:
                     logger.warning(
-                        "Invalid message from %s: "
-                        "expected %d bytes, received %d: %s",
+                        "Invalid message from %s: expected %d bytes, received %d: %s",
                         device.port,
                         self.config.messageSize,
                         len(message),
@@ -184,8 +177,7 @@ class ArduinoBridge:
 
                 elif device.arduinoId != arduino_id:
                     logger.warning(
-                        "Unexpected Arduino ID on %s: "
-                        "expected %d, received %d",
+                        "Unexpected Arduino ID on %s: expected %d, received %d",
                         device.port,
                         device.arduinoId,
                         arduino_id,
@@ -234,8 +226,7 @@ class ArduinoBridge:
     ) -> None:
         if len(message) != self.config.messageSize:
             logger.warning(
-                "Invalid WebSocket message size: "
-                "expected %d, received %d",
+                "Invalid WebSocket message size: expected %d, received %d",
                 self.config.messageSize,
                 len(message),
             )

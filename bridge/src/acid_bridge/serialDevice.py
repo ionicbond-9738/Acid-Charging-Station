@@ -41,9 +41,7 @@ class SerialDevice:
 
             if not header:
                 if not self.connection.is_open:
-                    raise ConnectionError(
-                        f"Serial connection closed: {self.port}"
-                    )
+                    raise ConnectionError(f"Serial connection closed: {self.port}")
                 continue
 
             if header[0] == self.HEADER:
@@ -65,13 +63,9 @@ class SerialDevice:
                 continue
 
             if not self.connection.is_open:
-                raise ConnectionError(
-                    f"Serial connection closed: {self.port}"
-                )
+                raise ConnectionError(f"Serial connection closed: {self.port}")
 
         return bytes(data)
-
-
 
     async def writeMessage(
         self,

@@ -9,70 +9,62 @@
 
 constexpr unsigned long baud = 115200;
 
-namespace acid::cereal
-{
+namespace acid::cereal {
 
-  void Begin()
-  {
-    Serial.begin(baud);
-    while (!Serial)
-      ; // Optional: Wait for native USB serial ports to connect
-  }
+void Begin() {
+  Serial.begin(baud);
+  while (!Serial)
+    ; // Optional: Wait for native USB serial ports to connect
+}
 
-  void Send(Message msg)
-  {
-    auto serialized = msg.Serialize();
-    Serial.write(serialized.data(), serialized.size());
-  }
+void Send(Message msg) {
+  auto serialized = msg.Serialize();
+  Serial.write(serialized.data(), serialized.size());
+}
 
-  etl::optional<Message> Read()
-  {
-    byte incoming[MessageLength];
-    size_t bytesRead = 0;
+etl::optional<Message> Read() {
+  byte incoming[MessageLength];
+  size_t bytesRead = 0;
 
-    while (Serial.available() && bytesRead < MessageLength)
-    {
-      incoming[bytesRead] = Serial.read();
-      bytesRead++;
+  while (Serial.available() && bytesRead < MessageLength) {
+    incoming[bytesRead] = Serial.read();
+    bytesRead++;
 
-      if (bytesRead == MessageLength)
-      {
-        return Message::Deserialize(incoming);
-      }
+    if (bytesRead == MessageLength) {
+      return Message::Deserialize(incoming);
     }
-
-    return {};
   }
 
-  etl::array<byte, MessageLength> Message::Serialize()
-  {
-    etl::array<byte, MessageLength> data{};
+  return {};
+}
 
-    data[0] = 0xff;
-    data[1] = static_cast<byte>(type);
-    data[2] = chargerId;
-    data[3] = batteryId;
-    data[4] = static_cast<int>(voltage);
-    data[5] = static_cast<byte>(voltage * 100) % 100;
-    data[6] = hardware::BatteryStatus::ToByte(status);
-    data[7] = hardware::ChargingState::ToByte(state);
+etl::array<byte, MessageLength> Message::Serialize() {
+  etl::array<byte, MessageLength> data{};
 
-    return data;
-  }
+  data[0] = 0xff;
+  data[1] = static_cast<byte>(type);
+  data[2] = chargerId;
+  data[3] = batteryId;
+  data[4] = static_cast<int>(voltage);
+  data[5] = static_cast<byte>(voltage * 100) % 100;
+  data[6] = hardware::BatteryStatus::ToByte(status);
+  data[7] = hardware::ChargingState::ToByte(state);
 
-  Message Message::Deserialize(const byte *data)
-  {
-    Message message;
+  return data;
+}
 
-    message.type = static_cast<MessageType>(data[1]);
-    message.chargerId = data[2];
-    message.batteryId = data[3];
-    message.voltage =
-        static_cast<float>(data[4]) + static_cast<float>(data[5]) / 100.0f;
-    message.status = hardware::BatteryStatus::FromByte(data[6]);
-    message.state = hardware::ChargingState::FromByte(data[7]);
+Message Message::Deserialize(const byte *data) {
+  Message message;
 
-    return message;
-  }
+  message.type = static_cast<MessageType>(data[1]);
+  message.chargerId = data[2];
+  message.batteryId = data[3];
+  message.voltage =
+      static_cast<float>(data[4]) + static_cast<float>(data[5]) / 100.0f;
+  message.status = hardware::BatteryStatus::FromByte(data[6]);
+  message.state = hardware::ChargingState::FromByte(data[7]);
+
+  return message;
+}
 
 } // namespace acid::cereal
