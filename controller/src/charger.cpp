@@ -4,6 +4,7 @@
 
 #include "charger.h"
 #include "cereal.h"
+#include "elapsed.h"
 
 namespace acid::hardware {
 Charger::Charger(LedStrip ledStrip, uint8_t chargerId)
@@ -93,6 +94,8 @@ void Charger::UpdateCharged() {
 
 void Charger::Update() {
   BatteryID lastId = m_activeId;
+
+  if (m_activeId == INVALID_BATTERY_ID) return;
   if (m_batteries.at(m_activeId).IsCharged() ||
       m_batteries.at(m_activeId).GetChargingState().id ==
           ChargingState::DISCONNECTED.id) {
@@ -102,10 +105,12 @@ void Charger::Update() {
     Charge(m_activeId);
   }
   SetLeds();
-  SendData(m_batteries.at(lastId));
-  SendData(m_batteries.at(
-      m_activeId)); // send data for the currently charging battery as well as
-                    // for the previous battery incase of switch.
+  SendData(m_batteries.at(lastId), cereal::MessageType::SET_STATE);
+  SendData(
+      m_batteries.at(m_activeId),
+      cereal::MessageType::SET_STATE); // send data for the currently charging
+                                       // battery as well as for the previous
+                                       // battery incase of switch.
 }
 
 void Charger::HandleMessage(const cereal::Message &data) {
@@ -129,8 +134,8 @@ void Charger::HandleMessage(const cereal::Message &data) {
   }
 }
 
-void Charger::SendData(Battery battery) {
-  cereal::Message msg{.type = cereal::MessageType::SET_STATE,
+void Charger::SendData(Battery battery, cereal::MessageType msgType) {
+  cereal::Message msg{.type = msgType,
                       .chargerId = m_chargerId,
                       .batteryId = battery.GetID(),
                       .voltage = battery.GetLastVoltage(),
@@ -160,20 +165,14 @@ const etl::vector<Battery, MAX_VECTOR_SIZE> &Charger::GetBatteries() const {
 }
 
 void Charger::MeasureInactive() {
-  static unsigned long lastMeasurement = 0;
+  static time::ElapsedTime timer{};
 
-  const unsigned long now = millis();
-
-  if (now - lastMeasurement < 3000) {
-    return;
-  }
-
-  lastMeasurement = now;
-
-  for (Battery &battery : m_batteries) {
-    if (battery.GetID() != m_activeId) {
-      battery.Measure();
-      SendData(battery);
+  if (timer.ResetIfElapsed(3000)) {
+    for (Battery &battery : m_batteries) {
+      if (battery.GetID() != m_activeId) {
+        battery.Measure();
+        SendData(battery, cereal::MessageType::SET_VOLTAGE);
+      }
     }
   }
 }

@@ -25,7 +25,7 @@ namespace acid::hardware
         void MeasureInactive();
         void SetAllChargingStates();
         void HandleMessage(const cereal::Message &message);
-        void SendData(Battery battery);
+        void SendData(Battery battery, cereal::MessageType msgType);
         bool DoesBatteryExist(BatteryID id);
 
         const uint8_t GetChargerId() const;
