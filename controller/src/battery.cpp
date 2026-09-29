@@ -18,9 +18,6 @@ Battery::Battery(BatteryID id, uint8_t pin, BatteryStatus status)
 float Battery::GetLastVoltage() const { return m_lastVoltage; }
 
 float Battery::Measure() {
-  m_lastVoltage = 12.0;
-  return 12.0;
-
   m_lastVoltage = analogRead(m_measurePin) * 5.0 / 1023.0 * (10 + 33) / 10;
 
   if (m_lastVoltage < CUTOFF_VOLTAGE) {
