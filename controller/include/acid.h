@@ -17,9 +17,11 @@ namespace acid
 
     public:
         void Setup();
-        void HandleMessage(void *data);
         void AddBattery(hardware::Battery battery, uint8_t relayPin);
         void Loop();
+
+    private:
+        void RelaySaftey();
 
     private:
         hardware::Charger m_charger;

@@ -13,10 +13,25 @@ Charger::Charger(LedStrip ledStrip, uint8_t chargerId)
 BatteryID Charger::GetActiveId() { return m_activeId; }
 
 void Charger::Charge(BatteryID id) {
-  DisableCharging();
   if (id != INVALID_BATTERY_ID) {
+    if (m_activeId != INVALID_BATTERY_ID) {
+      auto old = GetBattery(m_activeId);
+      if (!old.has_value())
+        return;
+
+      old.value()->SetChargingState(ChargingState::IDLE);
+    }
+
+    auto battery = GetBattery(id);
+    if (!battery.has_value())
+      return;
+
+    DisableCharging();
+
     m_activeId = id;
-    m_relays.at(id).Set(true);
+    m_relays[id].Set(true);
+
+    battery.value()->SetChargingState(ChargingState::CHARGING);
   }
 }
 
@@ -26,7 +41,10 @@ void Charger::AddBattery(Battery battery, uint8_t relayPin) {
 }
 
 void Charger::SetBatteryStatus(BatteryID batteryId, BatteryStatus status) {
-  m_batteries.at(batteryId).SetStatus(status);
+  auto bat = GetBattery(batteryId);
+  if (bat.has_value()) {
+    bat.value()->SetStatus(status);
+  }
 }
 
 void Charger::DisableCharging() {
@@ -88,29 +106,36 @@ void Charger::UpdateCharged() {
     // don't charge if all are charged all none are connected
   }
 
-  toCharge.SetChargingState(ChargingState::CHARGING);
   Charge(toCharge.GetID());
+
+  for (auto &battery : m_batteries) {
+    SendData(battery, cereal::MessageType::SET_STATE);
+  }
 }
 
 void Charger::Update() {
-  BatteryID lastId = m_activeId;
+  auto prev = GetBattery(m_activeId);
 
-  if (m_activeId == INVALID_BATTERY_ID) return;
-  if (m_batteries.at(m_activeId).IsCharged() ||
-      m_batteries.at(m_activeId).GetChargingState().id ==
-          ChargingState::DISCONNECTED.id) {
+  if (!prev.has_value())
+    UpdateCharged();
+  else if (prev.value()->IsCharged() || prev.value()->GetChargingState().id ==
+                                            ChargingState::DISCONNECTED.id) {
     UpdateCharged();
   }
-  if (lastId == m_activeId) {
-    Charge(m_activeId);
-  }
+
   SetLeds();
-  SendData(m_batteries.at(lastId), cereal::MessageType::SET_STATE);
-  SendData(
-      m_batteries.at(m_activeId),
-      cereal::MessageType::SET_STATE); // send data for the currently charging
-                                       // battery as well as for the previous
-                                       // battery incase of switch.
+  if (prev.has_value()) {
+    SendData(*prev.value(), cereal::MessageType::SET_STATE);
+  }
+  auto newBattery = GetBattery(m_activeId);
+
+  if (newBattery.has_value()) {
+    SendData(
+        *newBattery.value(),
+        cereal::MessageType::SET_STATE); // send data for the currently charging
+                                         // battery as well as for the previous
+                                         // battery incase of switch.
+  }
 }
 
 void Charger::HandleMessage(const cereal::Message &data) {
@@ -120,16 +145,20 @@ void Charger::HandleMessage(const cereal::Message &data) {
   if (DoesBatteryExist(data.batteryId)) {
     switch (data.type) {
     case cereal::MessageType::SET_VOLTAGE:
-      return;
+      break;
     case cereal::MessageType::SET_STATE:
-      if (m_activeId != data.batteryId &&
-          data.state.id == ChargingState::CHARGING.id) {
+      if (data.state.id == ChargingState::CHARGING.id) {
+
         Charge(data.batteryId);
       }
       break;
     case cereal::MessageType::SET_STATUS:
       SetBatteryStatus(data.batteryId, data.status);
       break;
+    }
+
+    for (auto &battery : m_batteries) {
+      SendData(battery, cereal::MessageType::SET_STATE);
     }
   }
 }
@@ -154,6 +183,16 @@ bool Charger::DoesBatteryExist(BatteryID id) {
   return false;
 }
 
+etl::optional<Battery *> Charger::GetBattery(BatteryID id) {
+  for (auto &bat : m_batteries) {
+    if (bat.GetID() == id) {
+      return &bat;
+    }
+  }
+
+  return {};
+}
+
 const uint8_t Charger::GetChargerId() const { return m_chargerId; }
 
 const etl::vector<Relay, MAX_VECTOR_SIZE> &Charger::GetRelays() const {
@@ -167,12 +206,14 @@ const etl::vector<Battery, MAX_VECTOR_SIZE> &Charger::GetBatteries() const {
 void Charger::MeasureInactive() {
   static time::ElapsedTime timer{};
 
-  if (timer.ResetIfElapsed(3000)) {
+  if (timer.ResetIfElapsed(4000L)) // 4 seconds
+  {
     for (Battery &battery : m_batteries) {
       if (battery.GetID() != m_activeId) {
         battery.Measure();
-        SendData(battery, cereal::MessageType::SET_VOLTAGE);
       }
+
+      SendData(battery, cereal::MessageType::SET_VOLTAGE);
     }
   }
 }

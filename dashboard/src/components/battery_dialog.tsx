@@ -347,7 +347,7 @@ export function BatteryDialog({
                   fontWeight: 700,
                   textTransform: "none",
                 }}
-                disabled={battery.state == ChargingState.DISCONNECTED}
+                disabled={battery.state != ChargingState.IDLE}
               >
                 Force Charge
               </Button>

@@ -57,12 +57,15 @@ export class CerealMessage {
   }
 
   public Serialize(): Uint8Array {
+    const voltageWhole = Math.floor(this.voltage);
+    const voltageFraction = Math.round((this.voltage - voltageWhole) * 100);
+
     return new Uint8Array([
       this.msgType,
       this.chargerId,
       this.batteryId,
-      Math.trunc(this.voltage),
-      Math.trunc((this.voltage * 100) % 100),
+      voltageWhole,
+      voltageFraction,
       this.status,
       this.state,
     ]);

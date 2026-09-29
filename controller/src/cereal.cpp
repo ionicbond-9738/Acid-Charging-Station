@@ -47,7 +47,7 @@ etl::array<byte, MessageLength> Message::Serialize() {
   data[2] = chargerId;
   data[3] = batteryId;
   data[4] = static_cast<int>(voltage);
-  data[5] = static_cast<byte>(voltage * 100) % 100;
+  data[5] = static_cast<int>(voltage * 100) % 100;
   data[6] = hardware::BatteryStatus::ToByte(status);
   data[7] = hardware::ChargingState::ToByte(state);
 

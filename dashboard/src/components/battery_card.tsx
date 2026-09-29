@@ -136,6 +136,7 @@ export function BatteryCard({ battery }: { battery: BatteryData }) {
               status: newStatus,
             });
 
+            console.log(msg.Serialize());
             Bridge.getInstance().send(msg.Serialize());
           }}
           onForceCharge={() => {

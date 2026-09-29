@@ -77,7 +77,6 @@ class SerialDevice:
             )
 
         packet = bytes([self.HEADER]) + message
-        print(packet)
 
         await asyncio.to_thread(
             self.connection.write,
