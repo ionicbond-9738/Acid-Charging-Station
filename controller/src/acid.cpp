@@ -15,7 +15,7 @@ void acid::AcidRuntime::Setup() {
   m_charger.UpdateCharged();
 
   for (auto bat : m_charger.GetBatteries()) {
-    m_charger.SendData(bat);
+    m_charger.SendData(bat, cereal::MessageType::SET_STATE);
   }
 }
 
