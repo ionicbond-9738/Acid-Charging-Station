@@ -1,20 +1,20 @@
-name: Acid Dashboard
+name: Acid Dashboard Frontend
 
 on:
   push:
     branches: [main]
     paths:
-      - "dashboard/**"
+      - "dashboard/frontend/**"
   pull_request:
     paths:
-      - "dashboard/**"
+      - "dashboard/frontend/**"
 
 jobs:
   build:
     runs-on: ubuntu-latest
     defaults:
       run:
-        working-directory: dashboard
+        working-directory: dashboard/frontend
     steps:
       - uses: actions/checkout@v3
 
@@ -27,8 +27,8 @@ jobs:
         with:
           path: |
             ~/.npm
-            dashboard/node_modules
-            dashboard/.next/cache
+            dashboard/frontend/node_modules
+            dashboard/frontend/.next/cache
           key: ubuntu-node-20-${{ hashFiles('dashboard/package-lock.json') }}
           restore-keys: |
             ubuntu-node-20-
@@ -45,7 +45,7 @@ jobs:
     runs-on: ubuntu-latest
     defaults:
       run:
-        working-directory: dashboard
+        working-directory: dashboard/frontend
     steps:
       - uses: actions/checkout@v3
 
@@ -58,8 +58,8 @@ jobs:
         with:
           path: |
             ~/.npm
-            dashboard/node_modules
-            dashboard/.next/cache
+            dashboard/frontend/node_modules
+            dashboard/frontend/.next/cache
           key: ubuntu-node-20-${{ hashFiles('dashboard/package-lock.json') }}
 
       - name: Install dependencies
