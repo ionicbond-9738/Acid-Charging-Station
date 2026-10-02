@@ -7,6 +7,7 @@
 
 #define R1 10
 #define R2 33
+#define CUTOFF_VOLTAGE 6
 
 namespace acid::hardware {
 Battery::Battery(BatteryID id, uint8_t pin, BatteryStatus status)
@@ -18,6 +19,11 @@ float Battery::GetLastVoltage() const { return m_lastVoltage; }
 
 float Battery::Measure() {
   m_lastVoltage = analogRead(m_measurePin) * 5.0 / 1023.0 * (10 + 33) / 10;
+
+  if (m_lastVoltage < CUTOFF_VOLTAGE) {
+    m_chargingState = ChargingState::DISCONNECTED;
+  }
+
   return m_lastVoltage;
 }
 

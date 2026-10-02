@@ -4,7 +4,7 @@
 
 #include "acid.h"
 
-const unsigned long waitTime = 30000L; // millis
+const unsigned long waitTime = 30000000000000L; // millis
 
 acid::AcidRuntime::AcidRuntime(uint8_t chargerId)
     : m_charger{m_leds, chargerId} {}
@@ -24,7 +24,7 @@ void acid::AcidRuntime::AddBattery(hardware::Battery battery,
   m_charger.AddBattery(battery, relayPin);
 }
 
-void acid::AcidRuntime::Loop() {
+void acid::AcidRuntime::RelaySaftey() {
   uint8_t activeRelayCount = 0;
   for (const hardware::Relay &r : m_charger.GetRelays()) {
     activeRelayCount += r.getState() ? 1 : 0;
@@ -36,6 +36,10 @@ void acid::AcidRuntime::Loop() {
     m_charger.DisableCharging();
     return;
   }
+}
+
+void acid::AcidRuntime::Loop() {
+  RelaySaftey();
 
   if (m_updateTimer.GetElapsedTime() >= waitTime) {
     m_updateChargingFlag = true;

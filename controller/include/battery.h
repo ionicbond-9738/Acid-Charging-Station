@@ -65,7 +65,7 @@ namespace acid::hardware
     ChargingState GetChargingState() const;
 
   private:
-    float m_lastVoltage;
+    float m_lastVoltage{0.0};
     BatteryID m_id;
     uint8_t m_measurePin;
     BatteryStatus m_status;

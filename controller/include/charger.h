@@ -27,6 +27,7 @@ namespace acid::hardware
         void HandleMessage(const cereal::Message &message);
         void SendData(Battery battery, cereal::MessageType msgType);
         bool DoesBatteryExist(BatteryID id);
+        etl::optional<Battery *> GetBattery(BatteryID id);
 
         const uint8_t GetChargerId() const;
         const etl::vector<Relay, MAX_VECTOR_SIZE> &GetRelays() const;
