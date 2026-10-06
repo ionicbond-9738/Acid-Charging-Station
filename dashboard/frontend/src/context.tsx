@@ -8,7 +8,12 @@ import React, {
 import type { BatteryData } from "./battery";
 import { BatteryStatus, CerealMessage, ChargingState } from "./services/cereal";
 import { Bridge } from "./services/bridge";
-import type { BatteryHistory, ChargeSession } from "./services/charge_history";
+import {
+  loadHistories,
+  saveHistory,
+  type BatteryHistory,
+  type ChargeSession,
+} from "./services/charge_history";
 
 interface BatteryContextType {
   batteries: Map<number, BatteryData>;
@@ -107,36 +112,46 @@ export function BatteryProvider({ children }: { children: ReactNode }) {
   const finishChargeSession = (batteryId: number, voltage: number): void => {
     setActiveSessions((currentSessions) => {
       const session = currentSessions.get(batteryId);
+
       if (session === undefined) {
         return currentSessions;
       }
+
       const now = Date.now();
       const startedAt = new Date(session.startedAt).getTime();
       const elapsedSeconds = (now - startedAt) / 1000;
-      /* * Record the final voltage before * closing the session. */ const completedSession: ChargeSession =
-        {
-          ...session,
-          endedAt: new Date().toISOString(),
-          measurements: [...session.measurements, { elapsedSeconds, voltage }],
-        };
+
+      const completedSession: ChargeSession = {
+        ...session,
+        endedAt: new Date().toISOString(),
+        measurements: [...session.measurements, { elapsedSeconds, voltage }],
+      };
+
       setHistories((currentHistories) => {
         const existingHistory = currentHistories.get(batteryId);
+
+        const updatedHistory: BatteryHistory =
+          existingHistory === undefined
+            ? {
+                batteryId,
+                sessions: [completedSession],
+              }
+            : {
+                ...existingHistory,
+                sessions: [...existingHistory.sessions, completedSession],
+              };
+
         const updatedHistories = new Map(currentHistories);
-        if (existingHistory === undefined) {
-          updatedHistories.set(batteryId, {
-            batteryId,
-            sessions: [completedSession],
-          });
-        } else {
-          updatedHistories.set(batteryId, {
-            ...existingHistory,
-            sessions: [...existingHistory.sessions, completedSession],
-          });
-        }
+        updatedHistories.set(batteryId, updatedHistory);
+
+        void saveHistory(updatedHistory);
+
         return updatedHistories;
       });
+
       const updatedSessions = new Map(currentSessions);
       updatedSessions.delete(batteryId);
+
       return updatedSessions;
     });
   };
@@ -189,6 +204,10 @@ export function BatteryProvider({ children }: { children: ReactNode }) {
     const unsubscribe = bridge.onMessage(handleMessage);
 
     return unsubscribe;
+  }, []);
+
+  useEffect(() => {
+    void loadHistories().then(setHistories);
   }, []);
 
   return (
