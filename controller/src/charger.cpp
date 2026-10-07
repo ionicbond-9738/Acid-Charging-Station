@@ -5,6 +5,7 @@
 #include "charger.h"
 #include "cereal.h"
 #include "elapsed.h"
+#include "persistant.h"
 
 namespace acid::hardware {
 Charger::Charger(LedStrip ledStrip, uint8_t chargerId)
@@ -148,12 +149,13 @@ void Charger::HandleMessage(const cereal::Message &data) {
       break;
     case cereal::MessageType::SET_STATE:
       if (data.state.id == ChargingState::CHARGING.id) {
-
         Charge(data.batteryId);
       }
       break;
     case cereal::MessageType::SET_STATUS:
       SetBatteryStatus(data.batteryId, data.status);
+      acid::data::SaveData(data.batteryId, BatteryStatus::ToByte(data.status));
+
       break;
     }
 

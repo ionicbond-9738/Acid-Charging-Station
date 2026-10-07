@@ -3,6 +3,7 @@
 // the GNU General Public License v3.0 or later.
 
 #include "acid.h"
+#include "persistant.h"
 
 const unsigned long waitTime = 30000000000000L; // millis
 
@@ -10,6 +11,14 @@ acid::AcidRuntime::AcidRuntime(uint8_t chargerId)
     : m_charger{m_leds, chargerId} {}
 
 void acid::AcidRuntime::Setup() {
+  for (auto bat :
+       m_charger.GetBatteries()) { // Load battery statusi from eeprom
+    byte statusByte = data::LoadData(bat.GetID());
+    hardware::BatteryStatus status =
+        hardware::BatteryStatus::FromByte(statusByte);
+    m_charger.SetBatteryStatus(bat.GetID(), status);
+  }
+
   m_updateTimer.Reset();
   cereal::Begin();
   m_charger.UpdateCharged();
