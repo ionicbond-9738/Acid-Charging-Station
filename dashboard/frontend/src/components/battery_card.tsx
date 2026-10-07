@@ -122,6 +122,12 @@ export function BatteryCard({ battery }: { battery: BatteryData }) {
           battery={battery}
           open={open}
           onClose={handleClose}
+          history={
+            context.histories.get(battery.id) ?? {
+              batteryId: battery.id,
+              sessions: [],
+            }
+          }
           onStatusChange={(newStatus) => {
             const msg: CerealMessage = new CerealMessage({
               msgType: MessageType.SET_STATUS,
