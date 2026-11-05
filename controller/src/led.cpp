@@ -8,18 +8,33 @@ namespace acid::hardware {
 
 LedStrip::LedStrip(uint8_t ledPin, uint8_t pixelsPerBattery,
                    uint8_t batteryCount)
-    : m_ledPin(ledPin), m_pixelsPerBattery(pixelsPerBattery) {
-  m_strip = Adafruit_NeoPixel(batteryCount * pixelsPerBattery, m_ledPin,
-                              NEO_RGB + NEO_KHZ800);
+    : m_ledPin(ledPin), m_pixelsPerBattery(pixelsPerBattery),
+      m_batteryCount(batteryCount),
+      m_strip(batteryCount * pixelsPerBattery, ledPin,
+              NEO_RGB + NEO_KHZ800) {
+  // Construct m_strip in place. Assigning a temporary Adafruit_NeoPixel here
+  // would copy its pixel buffer pointer and then free that buffer when the
+  // temporary is destroyed, leaving m_strip with a dangling pointer.
   m_strip.begin();
 }
 
-void LedStrip::SetLedStatus(uint8_t id, uint32_t color) {
-  for (uint8_t i = id * m_pixelsPerBattery; i < m_pixelsPerBattery * (id + 1);
-       i++) {
-    m_strip.setPixelColor(i, color);
+void LedStrip::SetLedStatus(uint8_t slot, uint32_t color) {
+  if (slot >= m_batteryCount) {
+    return;
   }
 
-  m_strip.show();
+  const uint16_t start = static_cast<uint16_t>(slot) * m_pixelsPerBattery;
+  const uint16_t end = start + m_pixelsPerBattery;
+
+  for (uint16_t i = start; i < end; i++) {
+    m_strip.setPixelColor(i, color);
+  }
 }
+
+void LedStrip::Show() { m_strip.show(); }
+
+uint8_t LedStrip::GetPin() const { return m_ledPin; }
+
+uint8_t LedStrip::GetSlotCount() const { return m_batteryCount; }
+
 } // namespace acid::hardware

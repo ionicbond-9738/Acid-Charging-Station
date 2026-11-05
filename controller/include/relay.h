@@ -11,6 +11,7 @@ namespace acid::hardware
     public:
         void Set(bool active);
         bool getState() const;
+        uint8_t GetPin() const;
 
     private:
         uint8_t m_dataPin;

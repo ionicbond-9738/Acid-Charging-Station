@@ -8,34 +8,49 @@
 namespace acid::hardware {
 
 namespace {
-constexpr float R1 = 10.0f;
-constexpr float R2 = 33.0f;
+// Battery module divider: 33k from the battery to the ADC node and 10k from
+// the ADC node to ground. Vbattery = Vadc * (R_TOP + R_BOTTOM) / R_BOTTOM.
+constexpr float R_TOP = 33.0f;
+constexpr float R_BOTTOM = 10.0f;
 constexpr float CUTOFF_VOLTAGE = 6.0f;
-constexpr float CHARGED_VOLTAGE = 13.0f;
+// Resting voltage of a fully charged 12 V lead-acid battery. Charging is
+// stopped here and is not restarted until the battery falls below
+// RECHARGE_VOLTAGE, which prevents surface charge from causing rapid
+// charge/discharge cycling.
+constexpr float CHARGED_VOLTAGE = 12.8f;
+constexpr float RECHARGE_VOLTAGE = 12.4f;
 constexpr float ADC_REFERENCE = 5.0f;
 constexpr float ADC_MAX = 1023.0f;
 } // namespace
 
 Battery::Battery(BatteryID id, uint8_t pin, BatteryStatus status)
     : m_id(id), m_measurePin(pin), m_status(status) {
-  pinMode(m_measurePin, INPUT);
+  // No pinMode() here: m_measurePin is an analog channel number (A0, A1,
+  // ...), not a digital pin. analogRead() configures the input itself, and
+  // calling pinMode(0/1, INPUT) would touch the hardware serial pins.
 }
 
 float Battery::GetLastVoltage() const { return m_lastVoltage; }
 
 float Battery::Measure() {
   m_lastVoltage = analogRead(m_measurePin) * ADC_REFERENCE / ADC_MAX *
-                  (R1 + R2) / R1;
+                  (R_TOP + R_BOTTOM) / R_BOTTOM;
 
   return m_lastVoltage;
 }
 
 uint8_t Battery::GetID() const { return m_id; }
 
+uint8_t Battery::GetMeasurePin() const { return m_measurePin; }
+
 float Battery::GetWeight() const { return m_status.weight * m_lastVoltage; }
 
 bool Battery::IsCharged() const {
   return m_lastVoltage >= CHARGED_VOLTAGE;
+}
+
+bool Battery::NeedsRecharge() const {
+  return m_lastVoltage <= RECHARGE_VOLTAGE;
 }
 
 bool Battery::IsDisconnected() const {

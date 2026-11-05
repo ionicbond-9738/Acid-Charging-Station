@@ -26,14 +26,40 @@ etl::optional<Message> Read() {
   static byte incoming[MessageLength];
   static size_t bytesRead = 0;
 
-  while (Serial.available() && bytesRead < MessageLength) {
-    incoming[bytesRead++] = Serial.read();
-  }
+  while (Serial.available()) {
+    const byte value = Serial.read();
 
-  if (bytesRead == MessageLength) {
-    auto message = Message::Deserialize(incoming);
-    bytesRead = 0;
-    return message;
+    // Every frame starts with 0xff, and no payload field can contain it.
+    // Restarting on every header keeps the parser aligned after a corrupted
+    // or partial frame instead of deserializing shifted bytes forever.
+    if (value == Header) {
+      incoming[0] = Header;
+      bytesRead = 1;
+      continue;
+    }
+
+    if (bytesRead == 0) {
+      continue;
+    }
+
+    incoming[bytesRead++] = value;
+
+    if (bytesRead == MessageLength) {
+      bytesRead = 0;
+
+      // Reject frames with impossible field values instead of acting on a
+      // corrupted message (for example, a random charging state).
+      const bool valid =
+          incoming[1] <= static_cast<byte>(MessageType::SET_STATUS) &&
+          incoming[6] <=
+              hardware::BatteryStatus::ToByte(hardware::BatteryStatus::BAD) &&
+          incoming[7] <=
+              hardware::ChargingState::ToByte(hardware::ChargingState::FAULT);
+
+      if (valid) {
+        return Message::Deserialize(incoming);
+      }
+    }
   }
 
   return {};
@@ -42,7 +68,7 @@ etl::optional<Message> Read() {
 etl::array<byte, MessageLength> Message::Serialize() {
   etl::array<byte, MessageLength> data{};
 
-  data[0] = 0xff;
+  data[0] = Header;
   data[1] = static_cast<byte>(type);
   data[2] = chargerId;
   data[3] = batteryId;

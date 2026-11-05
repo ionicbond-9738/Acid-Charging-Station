@@ -5,6 +5,7 @@
 
 #include "battery.h"
 #include "cereal.h"
+#include "elapsed.h"
 #include "led.h"
 #include "relay.h"
 #include "util.h"
@@ -14,11 +15,17 @@ namespace acid::hardware
     class Charger
     {
     public:
+        // Time the batteries need to recover after their relay is opened.
+        // Measuring earlier reads the charger output instead of the battery.
+        static constexpr uint32_t SETTLE_TIME_MS = 3000;
+
         Charger(LedStrip &ledStrip, uint8_t chargerId);
 
         BatteryID GetActiveId() const;
 
-        void AddBattery(Battery battery, uint8_t relayPin);
+        // Returns false when the battery or its relay pin conflicts with an
+        // existing battery, relay, or the LED data pin.
+        bool AddBattery(Battery battery, uint8_t relayPin);
         void SetBatteryStatus(BatteryID batteryId, BatteryStatus status);
 
         // Starts charging one battery. Any battery that was charging before
@@ -27,10 +34,14 @@ namespace acid::hardware
         void ForceCharge(BatteryID id);
         void DisableCharging();
 
-        // Re-measures every battery and chooses the next one to charge.
-        // This is intentionally blocking because the batteries must be
-        // disconnected and allowed to settle before they can be measured.
+        // Blocking measurement cycle. Kept for setup and tests.
         void Update();
+
+        // Non-blocking measurement cycle used by AcidRuntime::Loop(). Call
+        // BeginMeasurement() to open every relay, wait SETTLE_TIME_MS, then
+        // call CompleteMeasurement() to measure and choose the next battery.
+        void BeginMeasurement();
+        void CompleteMeasurement();
 
         // Refreshes batteries that are not currently charging.
         void MeasureInactive();
@@ -51,8 +62,12 @@ namespace acid::hardware
         Relay *FindRelay(BatteryID id);
         Battery *FindBatteryToCharge();
 
+        bool HasPinConflict(const Battery &battery, uint8_t relayPin) const;
+        ChargingState DetermineChargingState(const Battery &battery) const;
+        void ApplyChargingState(Battery &battery);
         void MeasureAll();
         void RefreshChargingStates();
+        void SelectBattery();
         void SetLeds();
         void BroadcastStates();
 
@@ -65,6 +80,15 @@ namespace acid::hardware
         // automatic selection is skipped until that battery is charged or
         // disconnected.
         BatteryID m_forcedId{INVALID_BATTERY_ID};
+        // A force request that arrived while the relays were settling is
+        // applied after the measurements complete, never during them.
+        BatteryID m_pendingForceId{INVALID_BATTERY_ID};
+        bool m_measurementPending{false};
+        // Rotates the automatic selection so one battery cannot monopolize
+        // the charger while another one waits forever.
+        size_t m_nextSelection{0};
+        time::ElapsedTime m_settleTimer{};
+        time::ElapsedTime m_measureTimer{};
         LedStrip &m_ledStrip;
         uint8_t m_chargerId;
     };

@@ -1,8 +1,9 @@
-import React, {
+import {
   createContext,
+  useCallback,
   useContext,
   useEffect,
-  useState,
+  useReducer,
   type ReactNode,
 } from "react";
 import type { BatteryData } from "./battery";
@@ -13,190 +14,210 @@ import type { BatteryHistory, ChargeSession } from "./services/charge_history";
 interface BatteryContextType {
   batteries: Map<number, BatteryData>;
   histories: Map<number, BatteryHistory>;
-  setBatteries: React.Dispatch<React.SetStateAction<Map<number, BatteryData>>>;
   updateBattery: (batteryId: number, update: Partial<BatteryData>) => void;
 }
 
+interface BatteryState {
+  batteries: Map<number, BatteryData>;
+  activeSessions: Map<number, ChargeSession>;
+  histories: Map<number, BatteryHistory>;
+}
+
+interface BatteryUpdateAction {
+  type: "update";
+  batteryId: number;
+  update: Partial<BatteryData>;
+  now: number;
+  sessionId: string;
+}
+
+type BatteryAction = BatteryUpdateAction;
+
 const BatteryContext = createContext<BatteryContextType | null>(null);
 
-export function BatteryProvider({ children }: { children: ReactNode }) {
-  const [batteries, setBatteries] = useState<Map<number, BatteryData>>(
-    new Map([
-      // [
-      //   1,
-      //   {
-      //     id: 1,
-      //     charger: 1,
-      //     status: BatteryStatus.FAIR,
-      //     state: ChargingState.IDLE,
-      //     voltage: 12.0,
-      //   },
-      // ],
-    ]),
-  );
+const initialState: BatteryState = {
+  batteries: new Map(),
+  activeSessions: new Map(),
+  histories: new Map(),
+};
 
-  const [histories, setHistories] = useState<Map<number, BatteryHistory>>(
-    new Map(),
-  );
+function getElapsedSeconds(session: ChargeSession, now: number): number {
+  const startedAt = new Date(session.startedAt).getTime();
+  return Math.max(0, (now - startedAt) / 1000);
+}
 
-  /*
-   *  Active sessions are intentionally kept separate from completed history.
-   * A battery can only have one active charging * session at a time. */
-  const [, /*activeSessions */ setActiveSessions] = useState<
-    Map<number, ChargeSession>
-  >(new Map());
+function startSession(
+  batteryId: number,
+  voltage: number,
+  now: number,
+  sessionId: string,
+): ChargeSession {
+  return {
+    id: sessionId,
+    batteryId,
+    startedAt: new Date(now).toISOString(),
+    endedAt: null,
+    startVoltage: voltage,
+    measurements: [{ elapsedSeconds: 0, voltage }],
+  };
+}
 
-  const updateBattery = (
-    batteryId: number,
-    update: Partial<BatteryData>,
-  ): void => {
-    setBatteries((currentBatteries) => {
-      const currentBattery = currentBatteries.get(batteryId);
-      const updatedBatteries = new Map(currentBatteries);
-      updatedBatteries.set(batteryId, {
-        id: batteryId,
-        charger: 0,
-        voltage: 0,
-        status: BatteryStatus.BAD,
-        state: ChargingState.DISCONNECTED,
-        ...currentBattery,
-        ...update,
-      });
-      return updatedBatteries;
-    });
+function withMeasurement(
+  session: ChargeSession,
+  voltage: number,
+  now: number,
+): ChargeSession {
+  return {
+    ...session,
+    measurements: [
+      ...session.measurements,
+      { elapsedSeconds: getElapsedSeconds(session, now), voltage },
+    ],
+  };
+}
+
+function finishSession(
+  session: ChargeSession,
+  voltage: number,
+  now: number,
+): ChargeSession {
+  return {
+    ...withMeasurement(session, voltage, now),
+    endedAt: new Date(now).toISOString(),
+  };
+}
+
+function batteryReducer(
+  state: BatteryState,
+  action: BatteryAction,
+): BatteryState {
+  const previousBattery = state.batteries.get(action.batteryId);
+  const updatedBattery: BatteryData = {
+    id: action.batteryId,
+    charger: 0,
+    voltage: 0,
+    status: BatteryStatus.BAD,
+    state: ChargingState.DISCONNECTED,
+    ...previousBattery,
+    ...action.update,
   };
 
-  const startChargeSession = (batteryId: number, voltage: number): void => {
-    const session: ChargeSession = {
-      id: crypto.randomUUID(),
-      batteryId,
-      startedAt: new Date().toISOString(),
-      endedAt: null,
-      startVoltage: voltage,
-      measurements: [{ elapsedSeconds: 0, voltage }],
-    };
-    setActiveSessions((currentSessions) => {
-      const updatedSessions = new Map(currentSessions);
-      updatedSessions.set(batteryId, session);
-      return updatedSessions;
-    });
-  };
+  const batteries = new Map(state.batteries);
+  batteries.set(action.batteryId, updatedBattery);
 
-  const recordChargeMeasurement = (
-    batteryId: number,
-    voltage: number,
-  ): void => {
-    setActiveSessions((currentSessions) => {
-      const session = currentSessions.get(batteryId);
-      if (session === undefined) {
-        return currentSessions;
-      }
-      const now = Date.now();
-      const startedAt = new Date(session.startedAt).getTime();
-      const elapsedSeconds = (now - startedAt) / 1000;
-      const updatedSession: ChargeSession = {
-        ...session,
-        measurements: [...session.measurements, { elapsedSeconds, voltage }],
-      };
-      const updatedSessions = new Map(currentSessions);
-      updatedSessions.set(batteryId, updatedSession);
-      return updatedSessions;
-    });
-  };
+  let activeSessions = state.activeSessions;
+  let histories = state.histories;
 
-  const finishChargeSession = (batteryId: number, voltage: number): void => {
-    setActiveSessions((currentSessions) => {
-      const session = currentSessions.get(batteryId);
-      if (session === undefined) {
-        return currentSessions;
-      }
-      const now = Date.now();
-      const startedAt = new Date(session.startedAt).getTime();
-      const elapsedSeconds = (now - startedAt) / 1000;
-      /* * Record the final voltage before * closing the session. */ const completedSession: ChargeSession =
-        {
-          ...session,
-          endedAt: new Date().toISOString(),
-          measurements: [...session.measurements, { elapsedSeconds, voltage }],
-        };
-      setHistories((currentHistories) => {
-        const existingHistory = currentHistories.get(batteryId);
-        const updatedHistories = new Map(currentHistories);
-        if (existingHistory === undefined) {
-          updatedHistories.set(batteryId, {
-            batteryId,
+  const previousState = previousBattery?.state;
+  const newState = updatedBattery.state;
+  const existingSession = activeSessions.get(action.batteryId);
+
+  if (newState === ChargingState.CHARGING) {
+    activeSessions = new Map(activeSessions);
+    const session =
+      existingSession === undefined ||
+      previousState !== ChargingState.CHARGING
+        ? startSession(
+            action.batteryId,
+            updatedBattery.voltage,
+            action.now,
+            action.sessionId,
+          )
+        : withMeasurement(existingSession, updatedBattery.voltage, action.now);
+    activeSessions.set(action.batteryId, session);
+  } else if (existingSession !== undefined) {
+    // Charging stopped for any reason (fully charged, manual stop, or the
+    // battery was unplugged), so close the active session once.
+    const completedSession = finishSession(
+      existingSession,
+      updatedBattery.voltage,
+      action.now,
+    );
+
+    activeSessions = new Map(activeSessions);
+    activeSessions.delete(action.batteryId);
+
+    const existingHistory = histories.get(action.batteryId);
+    histories = new Map(histories);
+    histories.set(
+      action.batteryId,
+      existingHistory === undefined
+        ? {
+            batteryId: action.batteryId,
             sessions: [completedSession],
-          });
-        } else {
-          updatedHistories.set(batteryId, {
+          }
+        : {
             ...existingHistory,
             sessions: [...existingHistory.sessions, completedSession],
-          });
-        }
-        return updatedHistories;
-      });
-      const updatedSessions = new Map(currentSessions);
-      updatedSessions.delete(batteryId);
-      return updatedSessions;
-    });
+          },
+    );
+  }
+
+  return { batteries, activeSessions, histories };
+}
+
+function createUpdateAction(
+  batteryId: number,
+  update: Partial<BatteryData>,
+): BatteryUpdateAction {
+  return {
+    type: "update",
+    batteryId,
+    update,
+    now: Date.now(),
+    sessionId: crypto.randomUUID(),
   };
+}
 
-  const handleMessage = (msg: Uint8Array): void => {
-    const deserialized = CerealMessage.Deserialize(msg);
-    const previousBattery = batteries.get(deserialized.batteryId);
-    const previousState = previousBattery?.state;
-    const newState = deserialized.state;
+export function BatteryProvider({ children }: { children: ReactNode }) {
+  const [state, dispatch] = useReducer(batteryReducer, initialState);
 
-    if (msg[6] > 4) {
-      /*
-      probably due to noise in serial comm sometimes id 6 becomes absolute horrid darling
-      */
-      return; // super magic cool code
+  const updateBattery = useCallback(
+    (batteryId: number, update: Partial<BatteryData>): void => {
+      dispatch(createUpdateAction(batteryId, update));
+    },
+    [],
+  );
+
+  const handleMessage = useCallback((msg: Uint8Array): void => {
+    if (msg.length !== 7) {
+      return;
     }
 
-    if (
-      newState === ChargingState.CHARGING &&
-      previousState !== ChargingState.CHARGING
-    ) {
-      // A new charging cycle started.
-      startChargeSession(deserialized.batteryId, deserialized.voltage);
-    } else if (
-      newState === ChargingState.CHARGING &&
-      previousState === ChargingState.CHARGING
-    ) {
-      // A voltage measurement during an * already-active charging session.
-      recordChargeMeasurement(deserialized.batteryId, deserialized.voltage);
-    } else if (
-      newState === ChargingState.CHARGED &&
-      previousState === ChargingState.CHARGING
-    ) {
-      //  Charging finished.  The final measurement is recorded * before the session is closed.
-      finishChargeSession(deserialized.batteryId, deserialized.voltage);
+    // Ignore corrupted frames before they can reach the state.
+    if (msg[5] > BatteryStatus.BAD || msg[6] > ChargingState.FAULT) {
+      return;
     }
 
-    updateBattery(deserialized.batteryId, {
-      id: deserialized.batteryId,
-      charger: deserialized.chargerId,
-      status: deserialized.status,
-      state: deserialized.state,
-      voltage: deserialized.voltage,
-    });
-  };
+    const message = CerealMessage.Deserialize(msg);
+
+    dispatch(
+      createUpdateAction(message.batteryId, {
+        id: message.batteryId,
+        charger: message.chargerId,
+        status: message.status,
+        state: message.state,
+        voltage: message.voltage,
+      }),
+    );
+  }, []);
 
   useEffect(() => {
     const bridge = Bridge.getInstance();
-
     const unsubscribe = bridge.onMessage(handleMessage);
 
     return unsubscribe;
-  }, []);
+  }, [handleMessage]);
 
   return (
     <BatteryContext.Provider
-      value={{ batteries, histories, setBatteries, updateBattery }}
+      value={{
+        batteries: state.batteries,
+        histories: state.histories,
+        updateBattery,
+      }}
     >
-      {" "}
-      {children}{" "}
+      {children}
     </BatteryContext.Provider>
   );
 }

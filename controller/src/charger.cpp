@@ -13,9 +13,6 @@
 namespace acid::hardware {
 
 namespace {
-// Time to let battery voltages recover after the relays are opened.
-constexpr uint32_t SETTLE_TIME_MS = 3000;
-
 // How often non-charging batteries are refreshed for the dashboard.
 constexpr uint32_t MEASURE_INTERVAL_MS = 4000;
 } // namespace
@@ -25,16 +22,17 @@ Charger::Charger(LedStrip &ledStrip, uint8_t chargerId)
 
 BatteryID Charger::GetActiveId() const { return m_activeId; }
 
-void Charger::AddBattery(Battery battery, uint8_t relayPin) {
+bool Charger::AddBattery(Battery battery, uint8_t relayPin) {
   if (m_batteries.full() || m_relays.full() ||
-      DoesBatteryExist(battery.GetID())) {
-    return;
+      DoesBatteryExist(battery.GetID()) || HasPinConflict(battery, relayPin)) {
+    return false;
   }
 
   // Keep the relay vector in sync with the battery vector. Relay IDs are not
   // used as vector indexes because battery IDs do not have to start at zero.
   m_batteries.push_back(battery);
   m_relays.push_back(Relay{relayPin});
+  return true;
 }
 
 void Charger::SetBatteryStatus(BatteryID batteryId, BatteryStatus status) {
@@ -80,12 +78,21 @@ void Charger::Charge(BatteryID id) {
   m_activeId = id;
   relay->Set(true);
   battery->SetChargingState(ChargingState::CHARGING);
+  m_settleTimer.Reset();
 }
 
 void Charger::ForceCharge(BatteryID id) {
   Battery *battery = FindBattery(id);
 
   if (battery == nullptr || battery->IsDisconnected()) {
+    return;
+  }
+
+  // A battery that is already full must not be charged again. This also
+  // protects against a stale low-voltage reading from before the last
+  // measurement cycle.
+  if (battery->IsCharged() ||
+      battery->GetChargingState().id == ChargingState::CHARGED.id) {
     return;
   }
 
@@ -109,55 +116,81 @@ void Charger::DisableCharging() {
   }
 
   m_activeId = INVALID_BATTERY_ID;
+  m_settleTimer.Reset();
 }
 
 void Charger::Update() {
+  BeginMeasurement();
+  delay(SETTLE_TIME_MS);
+  CompleteMeasurement();
+}
+
+void Charger::BeginMeasurement() {
+  m_measurementPending = true;
+  DisableCharging();
+}
+
+void Charger::CompleteMeasurement() {
+  m_measurementPending = false;
+
   if (m_batteries.empty()) {
+    m_forcedId = INVALID_BATTERY_ID;
+    m_pendingForceId = INVALID_BATTERY_ID;
     return;
   }
-
-  const BatteryID forcedId = m_forcedId;
-
-  // Open every relay and wait for the battery voltages to settle. Measuring
-  // while a battery is connected to the charger gives the charger voltage,
-  // not the battery voltage.
-  DisableCharging();
-  delay(SETTLE_TIME_MS);
 
   MeasureAll();
   RefreshChargingStates();
 
+  bool forcedSelected = false;
+
+  // A force request that arrived during the settle time is applied first,
+  // now that the measurements are valid and the relays are under control.
+  if (m_pendingForceId != INVALID_BATTERY_ID) {
+    const BatteryID pendingId = m_pendingForceId;
+    m_pendingForceId = INVALID_BATTERY_ID;
+    ForceCharge(pendingId);
+    forcedSelected = (m_activeId == pendingId);
+  }
+
   // A manually selected battery keeps priority until it is charged or
   // disconnected. Do not pick a different battery in the meantime.
-  if (forcedId != INVALID_BATTERY_ID) {
-    Battery *forced = FindBattery(forcedId);
+  if (!forcedSelected && m_forcedId != INVALID_BATTERY_ID) {
+    Battery *forced = FindBattery(m_forcedId);
 
     if (forced != nullptr &&
         forced->GetChargingState().id == ChargingState::IDLE.id) {
-      Charge(forcedId);
-      SetLeds();
-      BroadcastStates();
-      return;
+      Charge(m_forcedId);
+      forcedSelected = true;
     }
 
-    // The forced battery is done (or gone), so resume automatic selection.
-    m_forcedId = INVALID_BATTERY_ID;
+    // If the forced battery is charged or gone, resume automatic selection.
+    if (!forcedSelected) {
+      m_forcedId = INVALID_BATTERY_ID;
+    }
   }
 
-  Battery *next = FindBatteryToCharge();
-
-  if (next != nullptr) {
-    Charge(next->GetID());
+  if (!forcedSelected) {
+    SelectBattery();
   }
 
+  m_measureTimer.Reset();
   SetLeds();
   BroadcastStates();
 }
 
 void Charger::MeasureInactive() {
-  static time::ElapsedTime timer{};
+  if (m_batteries.empty()) {
+    return;
+  }
 
-  if (!timer.ResetIfElapsed(MEASURE_INTERVAL_MS)) {
+  // Do not measure a battery that was just disconnected. Its voltage is
+  // still recovering and would read too high.
+  if (m_settleTimer.GetElapsedTime() < SETTLE_TIME_MS) {
+    return;
+  }
+
+  if (!m_measureTimer.ResetIfElapsed(MEASURE_INTERVAL_MS)) {
     return;
   }
 
@@ -169,15 +202,7 @@ void Charger::MeasureInactive() {
     }
 
     battery.Measure();
-
-    if (battery.IsDisconnected()) {
-      battery.SetChargingState(ChargingState::DISCONNECTED);
-    } else if (battery.IsCharged()) {
-      battery.SetChargingState(ChargingState::CHARGED);
-    } else {
-      battery.SetChargingState(ChargingState::IDLE);
-    }
-
+    ApplyChargingState(battery);
     SendData(battery, cereal::MessageType::SET_VOLTAGE);
   }
 
@@ -195,6 +220,15 @@ void Charger::HandleMessage(const cereal::Message &data) {
       break;
 
     case cereal::MessageType::SET_STATE:
+      if (m_measurementPending) {
+        // Anything that closes a relay has to wait until the measurement is
+        // finished. Remember force requests so they are not lost.
+        if (data.state.id == ChargingState::CHARGING.id) {
+          m_pendingForceId = data.batteryId;
+        }
+        return;
+      }
+
       if (data.state.id == ChargingState::CHARGING.id) {
         ForceCharge(data.batteryId);
       } else {
@@ -217,8 +251,13 @@ void Charger::HandleMessage(const cereal::Message &data) {
       break;
   }
 
-  SetLeds();
-  BroadcastStates();
+  // Do not broadcast the temporary IDLE states that exist while the relays
+  // are open for a measurement. CompleteMeasurement() reports the final
+  // states, so the dashboard never sees a charge session stop and restart.
+  if (!m_measurementPending) {
+    SetLeds();
+    BroadcastStates();
+  }
 }
 
 void Charger::SendData(
@@ -290,20 +329,79 @@ Relay *Charger::FindRelay(BatteryID id) {
 }
 
 Battery *Charger::FindBatteryToCharge() {
-  Battery *best = nullptr;
+  const size_t count = m_batteries.size();
 
-  for (Battery &battery : m_batteries) {
+  if (count == 0) {
+    return nullptr;
+  }
+
+  // Round-robin through the eligible batteries. Selecting the highest
+  // voltage every time can keep the charger busy with an almost-full battery
+  // and starve the others indefinitely.
+  for (size_t offset = 0; offset < count; ++offset) {
+    const size_t index = (m_nextSelection + offset) % count;
+    Battery &battery = m_batteries[index];
+
     // Only fully connected, not-yet-charged batteries are candidates.
-    if (battery.GetChargingState().id != ChargingState::IDLE.id) {
-      continue;
-    }
-
-    if (best == nullptr || battery.GetWeight() > best->GetWeight()) {
-      best = &battery;
+    if (battery.GetChargingState().id == ChargingState::IDLE.id) {
+      m_nextSelection = (index + 1) % count;
+      return &battery;
     }
   }
 
-  return best;
+  return nullptr;
+}
+
+bool Charger::HasPinConflict(
+    const Battery &battery,
+    uint8_t relayPin) const {
+  const uint8_t ledPin = m_ledStrip.GetPin();
+  const uint8_t measurePin = battery.GetMeasurePin();
+
+  if (relayPin == ledPin || measurePin == ledPin ||
+      relayPin == measurePin) {
+    return true;
+  }
+
+  for (const Battery &existing : m_batteries) {
+    if (existing.GetMeasurePin() == measurePin ||
+        existing.GetMeasurePin() == relayPin) {
+      return true;
+    }
+  }
+
+  for (const Relay &relay : m_relays) {
+    if (relay.GetPin() == relayPin || relay.GetPin() == measurePin) {
+      return true;
+    }
+  }
+
+  return false;
+}
+
+ChargingState Charger::DetermineChargingState(
+    const Battery &battery) const {
+  if (battery.IsDisconnected()) {
+    return ChargingState::DISCONNECTED;
+  }
+
+  if (battery.IsCharged()) {
+    return ChargingState::CHARGED;
+  }
+
+  // Once charged, keep the CHARGED state until the battery has discharged
+  // below the recharge threshold. Without this hysteresis the surface charge
+  // dropping after a full charge would immediately restart charging.
+  if (battery.GetChargingState().id == ChargingState::CHARGED.id &&
+      !battery.NeedsRecharge()) {
+    return ChargingState::CHARGED;
+  }
+
+  return ChargingState::IDLE;
+}
+
+void Charger::ApplyChargingState(Battery &battery) {
+  battery.SetChargingState(DetermineChargingState(battery));
 }
 
 void Charger::MeasureAll() {
@@ -314,22 +412,34 @@ void Charger::MeasureAll() {
 
 void Charger::RefreshChargingStates() {
   for (Battery &battery : m_batteries) {
-    if (battery.IsDisconnected()) {
-      battery.SetChargingState(ChargingState::DISCONNECTED);
-    } else if (battery.IsCharged()) {
-      battery.SetChargingState(ChargingState::CHARGED);
-    } else {
-      battery.SetChargingState(ChargingState::IDLE);
-    }
+    ApplyChargingState(battery);
+  }
+}
+
+void Charger::SelectBattery() {
+  Battery *next = FindBatteryToCharge();
+
+  if (next != nullptr) {
+    Charge(next->GetID());
   }
 }
 
 void Charger::SetLeds() {
   for (Battery &battery : m_batteries) {
-    m_ledStrip.SetLedStatus(
-        battery.GetID(),
-        battery.GetChargingState().color);
+    // Battery IDs are 1-based slot numbers, so ID 7 lights the seventh group
+    // of pixels. The strip itself still guards against IDs that are larger
+    // than the number of installed slots.
+    const BatteryID id = battery.GetID();
+
+    if (id > 0) {
+      m_ledStrip.SetLedStatus(
+          static_cast<uint8_t>(id - 1),
+          battery.GetChargingState().color);
+    }
   }
+
+  // Push the whole strip once, after every slot has been updated.
+  m_ledStrip.Show();
 }
 
 void Charger::BroadcastStates() {

@@ -17,3 +17,5 @@ void acid::hardware::Relay::Set(bool active) {
 }
 
 bool acid::hardware::Relay::getState() const { return m_active; }
+
+uint8_t acid::hardware::Relay::GetPin() const { return m_dataPin; }

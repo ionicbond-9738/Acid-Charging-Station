@@ -37,8 +37,15 @@ export const stateData: Record<
   },
 };
 
+// Resting voltage range of a 12 V lead-acid battery. 10.5 V is empty and
+// 12.8 V is full, so percentages do not start at 0 V.
+const EMPTY_VOLTAGE = 10.5;
+const FULL_VOLTAGE = 12.8;
+
 export function getPrecentage(voltage: number) {
-  return Math.min((voltage / 13) * 100, 100);
+  const percentage =
+    ((voltage - EMPTY_VOLTAGE) / (FULL_VOLTAGE - EMPTY_VOLTAGE)) * 100;
+  return Math.min(Math.max(percentage, 0), 100);
 }
 
 export interface ChargingStateProps {

@@ -54,6 +54,7 @@ namespace acid::hardware
   public:
     float Measure();
     bool IsCharged() const;
+    bool NeedsRecharge() const;
     bool IsDisconnected() const;
 
     void SetStatus(BatteryStatus status);
@@ -61,6 +62,7 @@ namespace acid::hardware
 
     float GetLastVoltage() const;
     BatteryID GetID() const;
+    uint8_t GetMeasurePin() const;
     float GetWeight() const;
     BatteryStatus GetStatus() const;
     ChargingState GetChargingState() const;
