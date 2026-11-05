@@ -5,11 +5,17 @@
 #include "battery.h"
 #include <Arduino.h>
 
-#define R1 10
-#define R2 33
-#define CUTOFF_VOLTAGE 6
-
 namespace acid::hardware {
+
+namespace {
+constexpr float R1 = 10.0f;
+constexpr float R2 = 33.0f;
+constexpr float CUTOFF_VOLTAGE = 6.0f;
+constexpr float CHARGED_VOLTAGE = 13.0f;
+constexpr float ADC_REFERENCE = 5.0f;
+constexpr float ADC_MAX = 1023.0f;
+} // namespace
+
 Battery::Battery(BatteryID id, uint8_t pin, BatteryStatus status)
     : m_id(id), m_measurePin(pin), m_status(status) {
   pinMode(m_measurePin, INPUT);
@@ -18,11 +24,8 @@ Battery::Battery(BatteryID id, uint8_t pin, BatteryStatus status)
 float Battery::GetLastVoltage() const { return m_lastVoltage; }
 
 float Battery::Measure() {
-  m_lastVoltage = analogRead(m_measurePin) * 5.0 / 1023.0 * (10 + 33) / 10;
-
-  if (m_lastVoltage < CUTOFF_VOLTAGE) {
-    m_chargingState = ChargingState::DISCONNECTED;
-  }
+  m_lastVoltage = analogRead(m_measurePin) * ADC_REFERENCE / ADC_MAX *
+                  (R1 + R2) / R1;
 
   return m_lastVoltage;
 }
@@ -31,9 +34,12 @@ uint8_t Battery::GetID() const { return m_id; }
 
 float Battery::GetWeight() const { return m_status.weight * m_lastVoltage; }
 
-bool Battery::IsCharged() {
-  const float chargedVoltage = 12.6;
-  return Measure() >= chargedVoltage;
+bool Battery::IsCharged() const {
+  return m_lastVoltage >= CHARGED_VOLTAGE;
+}
+
+bool Battery::IsDisconnected() const {
+  return m_lastVoltage <= CUTOFF_VOLTAGE;
 }
 
 void Battery::SetStatus(BatteryStatus status) { m_status = status; }

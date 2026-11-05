@@ -5,8 +5,10 @@
 #include "relay.h"
 #include <Arduino.h>
 
-acid::hardware::Relay::Relay(uint8_t dataPin) : m_dataPin(dataPin) {
+acid::hardware::Relay::Relay(uint8_t dataPin)
+    : m_dataPin(dataPin), m_active(false) {
   pinMode(m_dataPin, OUTPUT);
+  digitalWrite(m_dataPin, LOW);
 }
 
 void acid::hardware::Relay::Set(bool active) {

@@ -14,6 +14,6 @@ namespace acid::hardware
 
     private:
         uint8_t m_dataPin;
-        bool m_active;
+        bool m_active{false};
     };
 }

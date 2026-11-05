@@ -6,7 +6,7 @@
 
 #define PIXELSPERBATTERY 5
 #define BATTERYCOUNT 10
-#define LEDPIN 13
+#define LEDPIN 9
 
 namespace acid
 {
@@ -21,13 +21,13 @@ namespace acid
         void Loop();
 
     private:
-        void RelaySaftey();
+        void RelaySafety();
 
     private:
-        hardware::Charger m_charger;
+        // The LED strip must be constructed before the charger because the
+        // charger keeps a reference to it.
         hardware::LedStrip m_leds{LEDPIN, PIXELSPERBATTERY, BATTERYCOUNT};
+        hardware::Charger m_charger;
         time::ElapsedTime m_updateTimer{};
-
-        bool m_updateChargingFlag = false; // Allows forcing of updating charging battery
     };
 }

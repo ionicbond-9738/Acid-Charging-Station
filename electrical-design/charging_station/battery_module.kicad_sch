@@ -312,7 +312,7 @@
 	)
 	(text "Battery Measurement\nStep down 12v to 3v\nfor processor"
 		(exclude_from_sim no)
-		(at 137.16 93.218 0)
+		(at 137.16 92.964 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -321,10 +321,26 @@
 		(uuid "2103cefd-3668-44f9-9796-fa98457c3340")
 	)
 	(junction
+		(at 149.86 82.55)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "2d24a6c8-7344-4f55-9cba-8128a2d3aceb")
+	)
+	(junction
 		(at 149.86 101.6)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "dfcc7f45-b4ae-4b6f-bcfc-5823a3885bbe")
+	)
+	(wire
+		(pts
+			(xy 153.67 78.74) (xy 148.59 78.74)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1656ef0d-9058-4ef6-a40f-e9786516e309")
 	)
 	(wire
 		(pts
@@ -338,6 +354,16 @@
 	)
 	(wire
 		(pts
+			(xy 149.86 82.55) (xy 148.59 82.55)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "39d1fac0-6bfd-4c3d-94ec-5e2de3a1d96b")
+	)
+	(wire
+		(pts
 			(xy 149.86 101.6) (xy 152.4 101.6)
 		)
 		(stroke
@@ -345,6 +371,16 @@
 			(type default)
 		)
 		(uuid "59cb800b-b84e-401a-907f-b3cf36e2f4a9")
+	)
+	(wire
+		(pts
+			(xy 143.51 101.6) (xy 149.86 101.6)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "632f02a7-a9b0-4663-9cc5-c138a4792635")
 	)
 	(wire
 		(pts
@@ -358,23 +394,13 @@
 	)
 	(wire
 		(pts
-			(xy 149.86 82.55) (xy 148.59 82.55)
+			(xy 149.86 82.55) (xy 153.67 82.55)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
 		(uuid "678816be-9aaf-49c9-afab-a49881156b35")
-	)
-	(wire
-		(pts
-			(xy 149.86 101.6) (xy 142.24 101.6)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "d60b1785-fb68-41bd-9bfe-1988b16439d2")
 	)
 	(hierarchical_label "vcc"
 		(shape input)
@@ -411,7 +437,7 @@
 	)
 	(hierarchical_label "BAT_MEASURE"
 		(shape input)
-		(at 142.24 101.6 180)
+		(at 143.51 101.6 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -422,7 +448,7 @@
 	)
 	(hierarchical_label "charger_p"
 		(shape input)
-		(at 148.59 78.74 0)
+		(at 153.67 78.74 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -433,7 +459,7 @@
 	)
 	(hierarchical_label "battery_p"
 		(shape input)
-		(at 148.59 82.55 0)
+		(at 153.67 82.55 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -585,7 +611,7 @@
 		(dnp no)
 		(uuid "b4878217-0560-4059-b88b-7ace51564790")
 		(property "Reference" "R8"
-			(at 157.226 97.79 90)
+			(at 157.734 97.79 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -596,7 +622,7 @@
 			)
 		)
 		(property "Value" "10k"
-			(at 157.734 99.568 90)
+			(at 158.242 99.568 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -678,7 +704,7 @@
 		(dnp no)
 		(uuid "ddcd5e99-211e-4fce-b4ef-ede245c6be86")
 		(property "Reference" "R4"
-			(at 151.13 93.98 0)
+			(at 151.384 92.964 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -689,7 +715,7 @@
 			)
 		)
 		(property "Value" "30k"
-			(at 151.13 96.012 0)
+			(at 151.384 94.996 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects

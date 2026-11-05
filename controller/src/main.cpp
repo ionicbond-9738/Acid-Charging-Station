@@ -12,9 +12,10 @@ void setup() {
   acid::cereal::Begin();
 
 #if 1
-  runtime.AddBattery(Battery{3, 3, BatteryStatus::GOOD}, 2);
-  runtime.AddBattery(Battery{4, 4, BatteryStatus::FAIR}, 3);
-  runtime.AddBattery(Battery{5, 5, BatteryStatus::FAIR}, 5);
+  runtime.AddBattery(Battery{10, 3, BatteryStatus::FAIR}, 10);
+  runtime.AddBattery(Battery{9, 1, BatteryStatus::FAIR}, 12);
+  runtime.AddBattery(Battery{8, 2, BatteryStatus::FAIR}, 11);
+  runtime.AddBattery(Battery{7,0, BatteryStatus::GOOD}, 13);
 #endif
 
   runtime.Setup();

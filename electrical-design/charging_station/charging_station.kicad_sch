@@ -1068,7 +1068,7 @@
 	)
 	(text "Charger outputs 12v ⎓ 5A"
 		(exclude_from_sim no)
-		(at 117.094 26.924 0)
+		(at 117.602 26.67 0)
 		(effects
 			(font
 				(face "KiCad Font")
@@ -1130,16 +1130,16 @@
 		(uuid "6adc7bc0-35e7-46ad-9682-e87ec3314d04")
 	)
 	(junction
-		(at 175.26 120.65)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "c865937b-dccb-4e93-b220-69e02a41a16c")
-	)
-	(junction
 		(at 123.19 33.02)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "cad3d335-b307-4c03-909e-9734e91f24e7")
+	)
+	(junction
+		(at 175.26 120.65)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "cb28f3fc-44a3-4336-9f7a-6ed81d4d9b7c")
 	)
 	(no_connect
 		(at 35.56 41.91)
@@ -1333,7 +1333,7 @@
 	)
 	(wire
 		(pts
-			(xy 161.29 120.65) (xy 175.26 120.65)
+			(xy 161.29 120.65) (xy 176.53 120.65)
 		)
 		(stroke
 			(width 0)
@@ -1370,16 +1370,6 @@
 			(type default)
 		)
 		(uuid "e657b879-785a-45ec-80e2-9d2dbedeaeea")
-	)
-	(wire
-		(pts
-			(xy 175.26 120.65) (xy 176.53 120.65)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "e8218bef-729d-4846-918e-d5658e3bd92e")
 	)
 	(wire
 		(pts
@@ -3003,7 +2993,6 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(stroke
 			(width 0.1524)
 			(type solid)
@@ -3235,7 +3224,6 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(stroke
 			(width 0.1524)
 			(type solid)
