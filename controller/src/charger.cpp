@@ -15,6 +15,10 @@ namespace acid::hardware {
 namespace {
 // How often non-charging batteries are refreshed for the dashboard.
 constexpr uint32_t MEASURE_INTERVAL_MS = 4000;
+
+// A state change has to be seen this many measurement cycles in a row before
+// it is applied. One noisy reading must never stop or restart a charge.
+constexpr uint8_t STATE_CONFIRMATIONS = 2;
 } // namespace
 
 Charger::Charger(LedStrip &ledStrip, uint8_t chargerId)
@@ -126,6 +130,9 @@ void Charger::Update() {
 }
 
 void Charger::BeginMeasurement() {
+  // Remember what was charging before the relays are opened. After the
+  // measurement we continue with the same battery if it is still healthy.
+  m_resumeId = m_activeId;
   m_measurementPending = true;
   DisableCharging();
 }
@@ -136,6 +143,7 @@ void Charger::CompleteMeasurement() {
   if (m_batteries.empty()) {
     m_forcedId = INVALID_BATTERY_ID;
     m_pendingForceId = INVALID_BATTERY_ID;
+    m_resumeId = INVALID_BATTERY_ID;
     return;
   }
 
@@ -170,6 +178,21 @@ void Charger::CompleteMeasurement() {
     }
   }
 
+  // Continue with the battery that was already charging instead of rotating
+  // to the next slot. This keeps one battery on the charger until it is full
+  // or removed, even if a noisy reading briefly made another slot look better.
+  if (!forcedSelected && m_resumeId != INVALID_BATTERY_ID) {
+    Battery *resume = FindBattery(m_resumeId);
+
+    if (resume != nullptr &&
+        resume->GetChargingState().id == ChargingState::IDLE.id) {
+      Charge(m_resumeId);
+      forcedSelected = true;
+    }
+  }
+
+  m_resumeId = INVALID_BATTERY_ID;
+
   if (!forcedSelected) {
     SelectBattery();
   }
@@ -184,6 +207,13 @@ void Charger::MeasureInactive() {
     return;
   }
 
+  // Measuring while another relay is closed couples charger current into the
+  // ADC and makes the readings jump. The 30 s update measures every battery
+  // with all relays open; between updates, only refresh when idle.
+  if (m_activeId != INVALID_BATTERY_ID) {
+    return;
+  }
+
   // Do not measure a battery that was just disconnected. Its voltage is
   // still recovering and would read too high.
   if (m_settleTimer.GetElapsedTime() < SETTLE_TIME_MS) {
@@ -194,7 +224,9 @@ void Charger::MeasureInactive() {
     return;
   }
 
-  for (Battery &battery : m_batteries) {
+  for (size_t i = 0; i < m_batteries.size(); ++i) {
+    Battery &battery = m_batteries[i];
+
     // Never measure the active battery: its relay is closed, so the ADC
     // would read the charger output instead of the battery.
     if (battery.GetID() == m_activeId) {
@@ -202,7 +234,7 @@ void Charger::MeasureInactive() {
     }
 
     battery.Measure();
-    ApplyChargingState(battery);
+    ApplyChargingState(battery, i);
     SendData(battery, cereal::MessageType::SET_VOLTAGE);
   }
 
@@ -380,28 +412,55 @@ bool Charger::HasPinConflict(
 }
 
 ChargingState Charger::DetermineChargingState(
-    const Battery &battery) const {
+    const Battery &battery, size_t index) {
   if (battery.IsDisconnected()) {
+    // A removed battery must be reported at once so charging stops, and its
+    // pending state-change confirmations are no longer meaningful.
+    m_chargedCount[index] = 0;
+    m_rechargeCount[index] = 0;
     return ChargingState::DISCONNECTED;
   }
 
-  if (battery.IsCharged()) {
-    return ChargingState::CHARGED;
+  const bool chargedNow = battery.IsCharged();
+  const bool rechargeNow = battery.NeedsRecharge();
+
+  if (chargedNow) {
+    if (m_chargedCount[index] < UINT8_MAX) {
+      ++m_chargedCount[index];
+    }
+  } else {
+    m_chargedCount[index] = 0;
+  }
+
+  if (rechargeNow) {
+    if (m_rechargeCount[index] < UINT8_MAX) {
+      ++m_rechargeCount[index];
+    }
+  } else {
+    m_rechargeCount[index] = 0;
   }
 
   // Once charged, keep the CHARGED state until the battery has discharged
-  // below the recharge threshold. Without this hysteresis the surface charge
-  // dropping after a full charge would immediately restart charging.
-  if (battery.GetChargingState().id == ChargingState::CHARGED.id &&
-      !battery.NeedsRecharge()) {
+  // below the recharge threshold for several cycles. Without this hysteresis
+  // the surface charge dropping after a full charge would immediately
+  // restart charging.
+  if (battery.GetChargingState().id == ChargingState::CHARGED.id) {
+    if (m_rechargeCount[index] >= STATE_CONFIRMATIONS) {
+      return ChargingState::IDLE;
+    }
+
+    return ChargingState::CHARGED;
+  }
+
+  if (m_chargedCount[index] >= STATE_CONFIRMATIONS) {
     return ChargingState::CHARGED;
   }
 
   return ChargingState::IDLE;
 }
 
-void Charger::ApplyChargingState(Battery &battery) {
-  battery.SetChargingState(DetermineChargingState(battery));
+void Charger::ApplyChargingState(Battery &battery, size_t index) {
+  battery.SetChargingState(DetermineChargingState(battery, index));
 }
 
 void Charger::MeasureAll() {
@@ -411,8 +470,8 @@ void Charger::MeasureAll() {
 }
 
 void Charger::RefreshChargingStates() {
-  for (Battery &battery : m_batteries) {
-    ApplyChargingState(battery);
+  for (size_t i = 0; i < m_batteries.size(); ++i) {
+    ApplyChargingState(m_batteries[i], i);
   }
 }
 

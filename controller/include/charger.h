@@ -1,5 +1,6 @@
 #pragma once
 
+#include <etl/array.h>
 #include <etl/optional.h>
 #include <etl/vector.h>
 
@@ -63,8 +64,9 @@ namespace acid::hardware
         Battery *FindBatteryToCharge();
 
         bool HasPinConflict(const Battery &battery, uint8_t relayPin) const;
-        ChargingState DetermineChargingState(const Battery &battery) const;
-        void ApplyChargingState(Battery &battery);
+        ChargingState DetermineChargingState(
+            const Battery &battery, size_t index);
+        void ApplyChargingState(Battery &battery, size_t index);
         void MeasureAll();
         void RefreshChargingStates();
         void SelectBattery();
@@ -80,6 +82,10 @@ namespace acid::hardware
         // automatic selection is skipped until that battery is charged or
         // disconnected.
         BatteryID m_forcedId{INVALID_BATTERY_ID};
+        // The battery that was charging before the current measurement. It is
+        // resumed unless it is now charged or disconnected, so noise does not
+        // make the charger hop between batteries.
+        BatteryID m_resumeId{INVALID_BATTERY_ID};
         // A force request that arrived while the relays were settling is
         // applied after the measurements complete, never during them.
         BatteryID m_pendingForceId{INVALID_BATTERY_ID};
@@ -87,6 +93,10 @@ namespace acid::hardware
         // Rotates the automatic selection so one battery cannot monopolize
         // the charger while another one waits forever.
         size_t m_nextSelection{0};
+        // Number of consecutive measurements that agreed on a state change.
+        // A single noisy reading must not stop or restart charging.
+        etl::array<uint8_t, MAX_VECTOR_SIZE> m_chargedCount{};
+        etl::array<uint8_t, MAX_VECTOR_SIZE> m_rechargeCount{};
         time::ElapsedTime m_settleTimer{};
         time::ElapsedTime m_measureTimer{};
         LedStrip &m_ledStrip;

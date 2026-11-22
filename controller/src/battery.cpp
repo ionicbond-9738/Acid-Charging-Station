@@ -17,10 +17,27 @@ constexpr float CUTOFF_VOLTAGE = 6.0f;
 // stopped here and is not restarted until the battery falls below
 // RECHARGE_VOLTAGE, which prevents surface charge from causing rapid
 // charge/discharge cycling.
-constexpr float CHARGED_VOLTAGE = 12.8f;
-constexpr float RECHARGE_VOLTAGE = 12.4f;
+constexpr float CHARGED_VOLTAGE = 13.0f;
+constexpr float RECHARGE_VOLTAGE = 12.7f;
 constexpr float ADC_REFERENCE = 5.0f;
 constexpr float ADC_MAX = 1023.0f;
+
+// A 12 V lead-acid battery cannot be charged above roughly 15 V, and it is
+// measured with its relay open, so anything above this is not a battery. A
+// floating or miswired ADC input otherwise drifts up to the 5 V ADC ceiling
+// and looks like a battery that keeps charging forever.
+constexpr float MAX_VALID_VOLTAGE = 15.5f;
+// A saturated conversion means the input is at or above the ADC reference.
+// That is never a valid battery divider reading.
+constexpr uint16_t ADC_SATURATED = 1022;
+
+// Median-style filtering. A single noisy conversion must not look like a
+// full battery or a removed one.
+constexpr uint8_t VOLTAGE_SAMPLE_COUNT = 9;
+constexpr float VOLTAGE_SMOOTHING = 0.35f;
+// A large downward step is followed immediately so an unplugged battery is
+// still detected on the same measurement cycle.
+constexpr float VOLTAGE_SNAP_DROP = 1.5f;
 } // namespace
 
 Battery::Battery(BatteryID id, uint8_t pin, BatteryStatus status)
@@ -33,8 +50,63 @@ Battery::Battery(BatteryID id, uint8_t pin, BatteryStatus status)
 float Battery::GetLastVoltage() const { return m_lastVoltage; }
 
 float Battery::Measure() {
-  m_lastVoltage = analogRead(m_measurePin) * ADC_REFERENCE / ADC_MAX *
-                  (R_TOP + R_BOTTOM) / R_BOTTOM;
+  // Discard the first conversion after the ADC switches to this channel.
+  analogRead(m_measurePin);
+
+  uint16_t minimum = 1023;
+  uint16_t maximum = 0;
+  uint32_t total = 0;
+
+  for (uint8_t i = 0; i < VOLTAGE_SAMPLE_COUNT; ++i) {
+    const uint16_t sample = analogRead(m_measurePin);
+    total += sample;
+
+    if (sample < minimum) {
+      minimum = sample;
+    }
+
+    if (sample > maximum) {
+      maximum = sample;
+    }
+  }
+
+  // Drop the highest and lowest conversion and average the rest. This
+  // rejects spikes without hiding a real voltage change.
+  const float average =
+      static_cast<float>(total - minimum - maximum) /
+      static_cast<float>(VOLTAGE_SAMPLE_COUNT - 2);
+
+  const float measuredVoltage = average * ADC_REFERENCE / ADC_MAX *
+                                (R_TOP + R_BOTTOM) / R_BOTTOM;
+
+  // Reject readings that no battery divider can produce instead of smoothing
+  // them into the reported voltage. A saturated conversion, or a voltage
+  // above what a 12 V battery can reach, means the input is floating or the
+  // divider is miswired. Reporting 0 makes the battery look disconnected, so
+  // the charger refuses to start a charge on a measurement it cannot trust.
+  if (average >= static_cast<float>(ADC_SATURATED) ||
+      measuredVoltage > MAX_VALID_VOLTAGE) {
+    m_lastVoltage = 0.0f;
+    m_hasVoltage = true;
+    return m_lastVoltage;
+  }
+
+  // An empty slot reads 0 V, so connecting a battery would otherwise make the
+  // EMA crawl from 0 to ~12 V over several measurements and display a bogus
+  // mid-range voltage on the way. Snap to the first real reading instead. The
+  // same applies after an invalid reading was rejected above.
+  const bool wasDisconnected = m_lastVoltage <= CUTOFF_VOLTAGE;
+
+  if (!m_hasVoltage || wasDisconnected ||
+      measuredVoltage < m_lastVoltage - VOLTAGE_SNAP_DROP) {
+    m_lastVoltage = measuredVoltage;
+    m_hasVoltage = true;
+  } else {
+    // Smooth the remaining sample-to-sample noise so the dashboard does not
+    // jump between readings.
+    m_lastVoltage +=
+        (measuredVoltage - m_lastVoltage) * VOLTAGE_SMOOTHING;
+  }
 
   return m_lastVoltage;
 }

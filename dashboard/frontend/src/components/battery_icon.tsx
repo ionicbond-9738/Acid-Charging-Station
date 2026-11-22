@@ -17,7 +17,10 @@ function useAnimatedNumber(target: number, duration = 500): number {
     const startValue = value;
     const difference = target - startValue;
 
-    if (Math.abs(difference) < 0.001) {
+    // Connecting or removing a battery changes the reading by volts, not by
+    // noise. Snap to the real value instead of animating through a fake
+    // mid-range voltage that looks like a partially charged battery.
+    if (Math.abs(difference) < 0.001 || Math.abs(difference) >= 3) {
       setValue(target);
       return;
     }
