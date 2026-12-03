@@ -484,17 +484,21 @@ void Charger::SelectBattery() {
 }
 
 void Charger::SetLeds() {
-  for (Battery &battery : m_batteries) {
-    // Battery IDs are 1-based slot numbers, so ID 7 lights the seventh group
-    // of pixels. The strip itself still guards against IDs that are larger
-    // than the number of installed slots.
-    const BatteryID id = battery.GetID();
+  // A battery's ID is not its position on the strip. The bench build uses
+  // IDs 7-10, but there is still only one group of pixels per installed
+  // battery. Addressing by the vector index keeps every build's LEDs inside
+  // the strip instead of sending the bench IDs to pixels 30-49, which are
+  // past the end of a four-slot strip and are silently dropped.
+  for (size_t i = 0; i < m_batteries.size(); ++i) {
+    m_ledStrip.SetLedStatus(
+        static_cast<uint8_t>(i),
+        m_batteries[i].GetChargingState().color);
+  }
 
-    if (id > 0) {
-      m_ledStrip.SetLedStatus(
-          static_cast<uint8_t>(id - 1),
-          battery.GetChargingState().color);
-    }
+  // Clear groups that have no battery in this build so a colour from a
+  // previous configuration cannot linger there.
+  for (size_t i = m_batteries.size(); i < m_ledStrip.GetSlotCount(); ++i) {
+    m_ledStrip.SetLedStatus(static_cast<uint8_t>(i), 0);
   }
 
   // Push the whole strip once, after every slot has been updated.
