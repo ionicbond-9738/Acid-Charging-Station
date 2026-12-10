@@ -49,64 +49,22 @@ Battery::Battery(BatteryID id, uint8_t pin, BatteryStatus status)
 
 float Battery::GetLastVoltage() const { return m_lastVoltage; }
 
+
 float Battery::Measure() {
-  // Discard the first conversion after the ADC switches to this channel.
-  analogRead(m_measurePin);
+  const uint16_t sample = analogRead(m_measurePin);
 
-  uint16_t minimum = 1023;
-  uint16_t maximum = 0;
-  uint32_t total = 0;
+  const float measuredVoltage =
+      static_cast<float>(sample) * ADC_REFERENCE / ADC_MAX *
+      (R_TOP + R_BOTTOM) / R_BOTTOM;
 
-  for (uint8_t i = 0; i < VOLTAGE_SAMPLE_COUNT; ++i) {
-    const uint16_t sample = analogRead(m_measurePin);
-    total += sample;
-
-    if (sample < minimum) {
-      minimum = sample;
-    }
-
-    if (sample > maximum) {
-      maximum = sample;
-    }
-  }
-
-  // Drop the highest and lowest conversion and average the rest. This
-  // rejects spikes without hiding a real voltage change.
-  const float average =
-      static_cast<float>(total - minimum - maximum) /
-      static_cast<float>(VOLTAGE_SAMPLE_COUNT - 2);
-
-  const float measuredVoltage = average * ADC_REFERENCE / ADC_MAX *
-                                (R_TOP + R_BOTTOM) / R_BOTTOM;
-
-  // Reject readings that no battery divider can produce instead of smoothing
-  // them into the reported voltage. A saturated conversion, or a voltage
-  // above what a 12 V battery can reach, means the input is floating or the
-  // divider is miswired. Reporting 0 makes the battery look disconnected, so
-  // the charger refuses to start a charge on a measurement it cannot trust.
-  if (average >= static_cast<float>(ADC_SATURATED) ||
+  if (sample >= ADC_SATURATED ||
       measuredVoltage > MAX_VALID_VOLTAGE) {
     m_lastVoltage = 0.0f;
-    m_hasVoltage = true;
-    return m_lastVoltage;
-  }
-
-  // An empty slot reads 0 V, so connecting a battery would otherwise make the
-  // EMA crawl from 0 to ~12 V over several measurements and display a bogus
-  // mid-range voltage on the way. Snap to the first real reading instead. The
-  // same applies after an invalid reading was rejected above.
-  const bool wasDisconnected = m_lastVoltage <= CUTOFF_VOLTAGE;
-
-  if (!m_hasVoltage || wasDisconnected ||
-      measuredVoltage < m_lastVoltage - VOLTAGE_SNAP_DROP) {
-    m_lastVoltage = measuredVoltage;
-    m_hasVoltage = true;
   } else {
-    // Smooth the remaining sample-to-sample noise so the dashboard does not
-    // jump between readings.
-    m_lastVoltage +=
-        (measuredVoltage - m_lastVoltage) * VOLTAGE_SMOOTHING;
+    m_lastVoltage = measuredVoltage;
   }
+
+  m_hasVoltage = true;
 
   return m_lastVoltage;
 }
