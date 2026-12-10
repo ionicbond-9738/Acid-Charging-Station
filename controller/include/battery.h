@@ -40,11 +40,11 @@ namespace acid::hardware
     static ChargingState FromByte(byte data);
   };
 
-  inline constexpr ChargingState ChargingState::CHARGED{0x00FF00, 0};
+  inline constexpr ChargingState ChargingState::CHARGED{0xff0000, 0};
   inline constexpr ChargingState ChargingState::CHARGING{0xFFFF00, 1};
   inline constexpr ChargingState ChargingState::IDLE{0x0000FF, 2};
   inline constexpr ChargingState ChargingState::DISCONNECTED{0x000000, 3};
-  inline constexpr ChargingState ChargingState::FAULT{0xFF0000, 4};
+  inline constexpr ChargingState ChargingState::FAULT{0xff66c4, 4};
 
   class Battery
   {

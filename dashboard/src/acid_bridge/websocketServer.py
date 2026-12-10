@@ -1,6 +1,7 @@
 import asyncio
 import logging
 from collections.abc import Awaitable, Callable
+from typing import Protocol, runtime_checkable
 
 from websockets.asyncio.server import (
     ServerConnection,
@@ -15,6 +16,13 @@ MessageHandler = Callable[
     [bytes],
     Awaitable[None],
 ]
+
+
+@runtime_checkable
+class WebSocketBroadcaster(Protocol):
+    async def start(self) -> None: ...
+
+    async def broadcast(self, message: bytes) -> None: ...
 
 
 class WebSocketServer:

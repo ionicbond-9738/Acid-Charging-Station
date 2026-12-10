@@ -4,7 +4,7 @@ import logging
 from .config import BridgeConfig
 from .serialDevice import SerialDevice
 from .serialManager import SerialManager
-from .websocketServer import WebSocketServer
+from .websocketServer import WebSocketBroadcaster, WebSocketServer
 
 logger = logging.getLogger(__name__)
 
@@ -13,15 +13,19 @@ class ArduinoBridge:
     def __init__(
         self,
         config: BridgeConfig,
+        webSocketServer: WebSocketBroadcaster | None = None,
     ) -> None:
         self.config = config
 
         self.serialManager = SerialManager(config)
 
-        self.websocketServer = WebSocketServer(
-            host=config.websocketHost,
-            port=config.websocketPort,
-            messageHandler=self.handleWebSocketMessage,
+        self.websocketServer: WebSocketBroadcaster = (
+            webSocketServer
+            or WebSocketServer(
+                host=config.websocketHost,
+                port=config.websocketPort,
+                messageHandler=self.handleWebSocketMessage,
+            )
         )
 
         self.deviceTasks: dict[str, asyncio.Task[None]] = {}
@@ -31,11 +35,26 @@ class ArduinoBridge:
 
         await self.serialManager.discoverDevices()
 
-        await asyncio.gather(
-            self.serialManager.discoveryLoop(),
-            self.websocketServer.start(),
-            self.monitorDevices(),
-        )
+        try:
+            await asyncio.gather(
+                self.serialManager.discoveryLoop(),
+                self.websocketServer.start(),
+                self.monitorDevices(),
+            )
+        finally:
+            await self.close()
+
+    async def close(self) -> None:
+        tasks = list(self.deviceTasks.values())
+        self.deviceTasks.clear()
+
+        for task in tasks:
+            task.cancel()
+
+        if tasks:
+            await asyncio.gather(*tasks, return_exceptions=True)
+
+        await self.serialManager.closeAll()
 
     async def monitorDevices(self) -> None:
         while True:

@@ -1,5 +1,14 @@
 export type MessageHandler = (message: Uint8Array) => void;
 
+function defaultWebSocketUrl(): string {
+  if (typeof window === "undefined") {
+    return "ws://localhost:8000/ws";
+  }
+
+  const protocol = window.location.protocol === "https:" ? "wss:" : "ws:";
+  return `${protocol}//${window.location.host}/ws`;
+}
+
 export class Bridge {
   private _socket: WebSocket | null = null;
   private readonly _messageHandlers: Set<MessageHandler> = new Set();
@@ -10,7 +19,7 @@ export class Bridge {
   private _reconnectTimeout: number | null = null;
   private _closed = false;
 
-  public constructor(url: string = "ws://localhost:8765") {
+  public constructor(url: string = defaultWebSocketUrl()) {
     Bridge.s_instance = this;
     this._url = url;
 

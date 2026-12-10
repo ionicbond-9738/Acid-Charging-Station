@@ -135,6 +135,10 @@ class SerialManager:
             device.port,
         )
 
+    async def closeAll(self) -> None:
+        for device in await self.getDevices():
+            await self.removeDevice(device)
+
     async def discoveryLoop(self) -> None:
         while True:
             try:

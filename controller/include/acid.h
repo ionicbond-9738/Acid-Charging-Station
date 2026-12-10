@@ -4,11 +4,10 @@
 #include "charger.h"
 #include "elapsed.h"
 
-#define PIXELSPERBATTERY 5
+#define PIXELSPERBATTERY 6
 #define BATTERYCOUNT 10
 #define LEDPIN 9
-
-namespace acid
+ namespace acid
 {
     class AcidRuntime
     {

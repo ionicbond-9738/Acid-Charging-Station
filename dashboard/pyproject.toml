@@ -5,15 +5,24 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "acid"
 version = "0.1.0"
-description = "ACID charging station"
+description = "ACID charging station dashboard and Arduino bridge"
+readme = "README.md"
 requires-python = ">=3.11"
+dependencies = [
+    "aiohttp>=3.9",
+    "pyserial>=3.5",
+    "websockets>=14",
+]
 
 [project.scripts]
-acid = "acid.acid:main"
+acid = "acid.server:main"
+
+[tool.setuptools]
+include-package-data = true
 
 [tool.setuptools.packages.find]
 where = ["src"]
 include = ["acid", "acid.*", "acid_bridge", "acid_bridge.*"]
 
 [tool.setuptools.package-data]
-acid = ["frontend/**"]
+acid = ["frontend/*", "frontend/**/*"]

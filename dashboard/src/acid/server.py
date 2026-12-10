@@ -1,15 +1,31 @@
+"""Single-process dashboard server.
+
+The built Vite site and the Arduino bridge WebSocket share one aiohttp
+instance, so installing the Python package gives you one command that serves
+the entire application.
+"""
+
+from __future__ import annotations
+
 import argparse
 import asyncio
 import logging
-import threading
-from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from contextlib import suppress
 from pathlib import Path
+
+from aiohttp import web
 
 from acid_bridge.bridge import ArduinoBridge
 from acid_bridge.config import BridgeConfig
 
 HOST = "0.0.0.0"
 PORT = 8000
+WS_PATH = "/ws"
+
+APP_BRIDGE = "acid.bridge"
+APP_BRIDGE_TASK = "acid.bridge_task"
+APP_FRONTEND = "acid.frontend"
+APP_HUB = "acid.websocket_hub"
 
 logger = logging.getLogger(__name__)
 
@@ -21,91 +37,208 @@ def configureLogging() -> None:
     )
 
 
-def runBridge() -> None:
-    config = BridgeConfig()
-    bridge = ArduinoBridge(config)
+class WebClientHub:
+    """Fan-out adapter that lets the bridge use aiohttp's WebSocket route."""
 
-    asyncio.run(bridge.start())
+    def __init__(self) -> None:
+        self.clients: set[web.WebSocketResponse] = set()
 
+    async def start(self) -> None:
+        """The aiohttp app owns the socket, so there is nothing to start."""
 
-def startBridge() -> threading.Thread:
-    thread = threading.Thread(
-        target=runBridge,
-        name="acid-bridge",
-        daemon=False,
-    )
-    thread.start()
+    async def broadcast(self, message: bytes) -> None:
+        if not self.clients:
+            return
 
-    return thread
-
-
-def createServer(frontend: Path) -> ThreadingHTTPServer:
-    if not frontend.is_dir():
-        raise RuntimeError(f"Frontend directory not found: {frontend}")
-
-    def createHandler(*args, **kwargs) -> SimpleHTTPRequestHandler:
-        return SimpleHTTPRequestHandler(
-            *args,
-            directory=str(frontend),
-            **kwargs,
+        results = await asyncio.gather(
+            *(client.send_bytes(message) for client in tuple(self.clients)),
+            return_exceptions=True,
         )
 
-    return ThreadingHTTPServer(
-        (HOST, PORT),
-        createHandler,
-    )
+        for result in results:
+            if isinstance(result, Exception):
+                logger.debug("WebSocket send failed: %s", result)
+
+    def add(self, client: web.WebSocketResponse) -> None:
+        self.clients.add(client)
+        logger.info("Web client connected. Clients: %d", len(self.clients))
+
+    def remove(self, client: web.WebSocketResponse) -> None:
+        self.clients.discard(client)
+        logger.info("Web client disconnected. Clients: %d", len(self.clients))
 
 
-def runServer(server: ThreadingHTTPServer) -> None:
-    print(f"ACID dashboard running at http://localhost:{PORT}")
+def packagedFrontend() -> Path:
+    frontend = Path(__file__).with_name("frontend")
+
+    if not (frontend / "index.html").is_file():
+        raise RuntimeError(
+            "Bundled frontend is missing. Run `python package.py` in the "
+            "dashboard directory before installing the package."
+        )
+
+    return frontend
+
+
+async def serveFrontend(request: web.Request) -> web.StreamResponse:
+    frontend: Path = request.app[APP_FRONTEND]
+    root = frontend.resolve()
+    candidate = (root / request.match_info.get("tail", "")).resolve()
 
     try:
-        server.serve_forever()
-    except KeyboardInterrupt:
-        logger.info("Stopping dashboard...")
+        candidate.relative_to(root)
+    except ValueError as error:
+        raise web.HTTPForbidden() from error
+
+    # Unknown paths fall back to index.html so client-side routing works.
+    if not candidate.is_file():
+        candidate = root / "index.html"
+
+    if not candidate.is_file():
+        raise web.HTTPNotFound(text="Bundled frontend is missing")
+
+    return web.FileResponse(candidate)
+
+
+async def handleWebSocket(request: web.Request) -> web.WebSocketResponse:
+    client = web.WebSocketResponse()
+    await client.prepare(request)
+
+    hub: WebClientHub = request.app[APP_HUB]
+    bridge: ArduinoBridge = request.app[APP_BRIDGE]
+
+    hub.add(client)
+
+    try:
+        async for message in client:
+            if message.type == web.WSMsgType.BINARY:
+                await bridge.handleWebSocketMessage(message.data)
+
+            elif message.type == web.WSMsgType.TEXT:
+                logger.warning("Ignoring non-binary WebSocket message")
+
+            elif message.type == web.WSMsgType.ERROR:
+                logger.warning(
+                    "WebSocket client error: %s",
+                    client.exception(),
+                )
+
     finally:
-        server.server_close()
+        hub.remove(client)
+
+    return client
 
 
-def parseArguments() -> argparse.Namespace:
-    parser = argparse.ArgumentParser(
-        description="ACID charging station",
+async def startBridge(app: web.Application) -> None:
+    bridge: ArduinoBridge = app[APP_BRIDGE]
+    app[APP_BRIDGE_TASK] = asyncio.create_task(
+        bridge.start(),
+        name="acid-bridge",
     )
 
+
+async def stopBridge(app: web.Application) -> None:
+    task = app.pop(APP_BRIDGE_TASK, None)
+
+    if task is None:
+        return
+
+    task.cancel()
+
+    with suppress(asyncio.CancelledError):
+        await task
+
+
+def createApplication(
+    frontend: Path | None = None,
+    config: BridgeConfig | None = None,
+) -> web.Application:
+    hub = WebClientHub()
+    bridge = ArduinoBridge(
+        config or BridgeConfig(),
+        webSocketServer=hub,
+    )
+
+    app = web.Application()
+    app[APP_FRONTEND] = (frontend or packagedFrontend()).resolve()
+    app[APP_HUB] = hub
+    app[APP_BRIDGE] = bridge
+
+    app.router.add_get(WS_PATH, handleWebSocket)
+    app.router.add_get("/{tail:.*}", serveFrontend)
+
+    app.on_startup.append(startBridge)
+    app.on_cleanup.append(stopBridge)
+
+    return app
+
+
+def parseArguments(argv: list[str] | None = None) -> argparse.Namespace:
+    parser = argparse.ArgumentParser(description="ACID charging station")
+
+    parser.add_argument(
+        "--host",
+        default=HOST,
+        help="interface to bind (default: %(default)s)",
+    )
+    parser.add_argument(
+        "--port",
+        type=int,
+        default=PORT,
+        help="HTTP and WebSocket port (default: %(default)s)",
+    )
+    parser.add_argument(
+        "--frontend",
+        type=Path,
+        help="serve a frontend directory instead of the bundled one",
+    )
+    parser.add_argument(
+        "--baud",
+        type=int,
+        default=BridgeConfig().baudRate,
+        help="serial baud rate (default: %(default)s)",
+    )
     parser.add_argument(
         "--headless",
         action="store_true",
-        help="Run only the bridge without the web dashboard",
+        help="run only the legacy standalone bridge without the dashboard",
     )
-    parser.add_argument("--port")
 
-    return parser.parse_args()
+    return parser.parse_args(argv)
 
 
-def main() -> None:
+def main(argv: list[str] | None = None) -> None:
     configureLogging()
 
-    arguments = parseArguments()
+    arguments = parseArguments(argv)
+    config = BridgeConfig(baudRate=arguments.baud)
 
     if arguments.headless:
-        print("ACID bridge running in headless mode")
-
-        try:
-            runBridge()
-        except KeyboardInterrupt:
-            logger.info("Stopping bridge...")
-
+        logger.info(
+            "ACID bridge running at ws://%s:%d",
+            config.websocketHost,
+            config.websocketPort,
+        )
+        asyncio.run(ArduinoBridge(config).start())
         return
 
-    bridgeThread = startBridge()
+    frontend = (
+        arguments.frontend.resolve()
+        if arguments.frontend is not None
+        else packagedFrontend()
+    )
 
-    frontend = Path(__file__).parent / "frontend"
-    server = createServer(frontend)
+    logger.info(
+        "ACID dashboard running at http://%s:%d",
+        arguments.host,
+        arguments.port,
+    )
 
-    try:
-        runServer(server)
-    finally:
-        bridgeThread.join()
+    web.run_app(
+        createApplication(frontend, config),
+        host=arguments.host,
+        port=arguments.port,
+    )
 
 
 if __name__ == "__main__":
