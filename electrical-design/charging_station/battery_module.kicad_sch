@@ -145,170 +145,6 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "custom_symbols:Relay_Module_5V_SPDT"
-			(exclude_from_sim no)
-			(in_bom yes)
-			(on_board yes)
-			(in_pos_files yes)
-			(duplicate_pin_numbers_are_jumpers no)
-			(property "Reference" "U"
-				(at 0 4.572 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Value" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Footprint" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Datasheet" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Description" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(symbol "Relay_Module_5V_SPDT_1_1"
-				(rectangle
-					(start -3.81 2.54)
-					(end 10.16 -5.08)
-					(stroke
-						(width 0)
-						(type solid)
-					)
-					(fill
-						(type background)
-					)
-				)
-				(pin power_in line
-					(at -6.35 1.27 0)
-					(length 2.54)
-					(name "VCC"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number ""
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin power_in line
-					(at -6.35 -1.27 0)
-					(length 2.54)
-					(name "GND"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number ""
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin input line
-					(at -6.35 -3.81 0)
-					(length 2.54)
-					(name "IN"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number ""
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 12.7 1.27 180)
-					(length 2.54)
-					(name "COM"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number ""
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 12.7 -2.54 180)
-					(length 2.54)
-					(name "NO"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number ""
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-			)
-			(embedded_fonts no)
-		)
 	)
 	(text "Battery Measurement\nStep down 12v to 3v\nfor processor"
 		(exclude_from_sim no)
@@ -334,16 +170,6 @@
 	)
 	(wire
 		(pts
-			(xy 153.67 78.74) (xy 148.59 78.74)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "1656ef0d-9058-4ef6-a40f-e9786516e309")
-	)
-	(wire
-		(pts
 			(xy 149.86 97.79) (xy 149.86 101.6)
 		)
 		(stroke
@@ -351,16 +177,6 @@
 			(type default)
 		)
 		(uuid "34527f63-72f7-47a2-bf8b-b8a0d1b009b1")
-	)
-	(wire
-		(pts
-			(xy 149.86 82.55) (xy 148.59 82.55)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "39d1fac0-6bfd-4c3d-94ec-5e2de3a1d96b")
 	)
 	(wire
 		(pts
@@ -402,7 +218,57 @@
 		)
 		(uuid "678816be-9aaf-49c9-afab-a49881156b35")
 	)
-	(hierarchical_label "vcc"
+	(wire
+		(pts
+			(xy 129.54 81.28) (xy 133.35 81.28)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "bb4e359a-ff35-457d-81b8-8816351bb171")
+	)
+	(wire
+		(pts
+			(xy 129.54 83.82) (xy 133.35 83.82)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c62213c2-536a-4e48-8e0e-8bba16ff7a71")
+	)
+	(wire
+		(pts
+			(xy 146.05 82.55) (xy 149.86 82.55)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c8e077ec-eb44-4365-ae9a-37f2cacbbe34")
+	)
+	(wire
+		(pts
+			(xy 129.54 78.74) (xy 133.35 78.74)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "df2c1126-63f9-4b69-be2a-c28658cffe02")
+	)
+	(wire
+		(pts
+			(xy 146.05 78.74) (xy 153.67 78.74)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "fcadf522-d076-429c-a3c7-33b350253155")
+	)
+	(hierarchical_label "VCC"
 		(shape input)
 		(at 129.54 78.74 180)
 		(effects
@@ -413,7 +279,7 @@
 		)
 		(uuid "162b950b-466e-49dd-b156-e5199639da3a")
 	)
-	(hierarchical_label "gnd"
+	(hierarchical_label "GND"
 		(shape input)
 		(at 129.54 81.28 180)
 		(effects
@@ -468,7 +334,7 @@
 		)
 		(uuid "ebbc2583-f20a-4687-8fe6-d9c2bde6620b")
 	)
-	(hierarchical_label "data"
+	(hierarchical_label "INPUT"
 		(shape input)
 		(at 129.54 83.82 180)
 		(effects
@@ -496,107 +362,6 @@
 				(type none)
 			)
 			(uuid "7e947abe-8076-421d-94f4-930273e11367")
-		)
-	)
-	(symbol
-		(lib_id "custom_symbols:Relay_Module_5V_SPDT")
-		(at 135.89 80.01 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "6167a367-629a-4b47-b648-86deee76c086")
-		(property "Reference" "U1"
-			(at 139.065 72.39 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "RELAY MODULE 1"
-			(at 139.065 74.93 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 135.89 80.01 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 135.89 80.01 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 135.89 80.01 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin ""
-			(uuid "9452ec01-9ded-45f0-a3c1-46070f59f747")
-		)
-		(pin ""
-			(uuid "f27d15ac-2e05-43e9-a447-f377e2dbd79a")
-		)
-		(pin ""
-			(uuid "283fc5c6-d0df-47c0-8715-8798b0cd4739")
-		)
-		(pin ""
-			(uuid "133a3077-b95b-426f-869a-b62b700d6679")
-		)
-		(pin ""
-			(uuid "bebb86d5-6998-4236-99ad-9203aaded36e")
-		)
-		(instances
-			(project "charging_station"
-				(path "/2c875ca5-6dcc-4c43-960a-59f1c0fcf49d/484f3aed-bb6a-4577-9dd2-0fa6edb3155b"
-					(reference "U4")
-					(unit 1)
-				)
-				(path "/2c875ca5-6dcc-4c43-960a-59f1c0fcf49d/704d9cb5-aa7c-47aa-990d-70b8671de071"
-					(reference "U3")
-					(unit 1)
-				)
-				(path "/2c875ca5-6dcc-4c43-960a-59f1c0fcf49d/7f48d43f-57f0-4760-9610-fedf59b31c32"
-					(reference "U1")
-					(unit 1)
-				)
-				(path "/2c875ca5-6dcc-4c43-960a-59f1c0fcf49d/c6f73afe-2706-4a71-b834-cd92293f7054"
-					(reference "U2")
-					(unit 1)
-				)
-			)
 		)
 	)
 	(symbol
@@ -632,7 +397,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
 			(at 156.21 103.378 90)
 			(hide yes)
 			(show_name no)
@@ -674,11 +439,11 @@
 		(instances
 			(project "charging_station"
 				(path "/2c875ca5-6dcc-4c43-960a-59f1c0fcf49d/484f3aed-bb6a-4577-9dd2-0fa6edb3155b"
-					(reference "R8")
+					(reference "R41")
 					(unit 1)
 				)
 				(path "/2c875ca5-6dcc-4c43-960a-59f1c0fcf49d/704d9cb5-aa7c-47aa-990d-70b8671de071"
-					(reference "R8")
+					(reference "R31")
 					(unit 1)
 				)
 				(path "/2c875ca5-6dcc-4c43-960a-59f1c0fcf49d/7f48d43f-57f0-4760-9610-fedf59b31c32"
@@ -686,7 +451,7 @@
 					(unit 1)
 				)
 				(path "/2c875ca5-6dcc-4c43-960a-59f1c0fcf49d/c6f73afe-2706-4a71-b834-cd92293f7054"
-					(reference "R8")
+					(reference "R21")
 					(unit 1)
 				)
 			)
@@ -725,7 +490,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
 			(at 148.082 93.98 90)
 			(hide yes)
 			(show_name no)
@@ -767,11 +532,11 @@
 		(instances
 			(project "charging_station"
 				(path "/2c875ca5-6dcc-4c43-960a-59f1c0fcf49d/484f3aed-bb6a-4577-9dd2-0fa6edb3155b"
-					(reference "R4")
+					(reference "R40")
 					(unit 1)
 				)
 				(path "/2c875ca5-6dcc-4c43-960a-59f1c0fcf49d/704d9cb5-aa7c-47aa-990d-70b8671de071"
-					(reference "R4")
+					(reference "R30")
 					(unit 1)
 				)
 				(path "/2c875ca5-6dcc-4c43-960a-59f1c0fcf49d/7f48d43f-57f0-4760-9610-fedf59b31c32"
@@ -779,8 +544,113 @@
 					(unit 1)
 				)
 				(path "/2c875ca5-6dcc-4c43-960a-59f1c0fcf49d/c6f73afe-2706-4a71-b834-cd92293f7054"
-					(reference "R4")
+					(reference "R20")
 					(unit 1)
+				)
+			)
+		)
+	)
+	(sheet
+		(at 133.35 76.2)
+		(size 12.7 10.16)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "1ff71924-673d-444b-8251-d544c9d2e6e7")
+		(property "Sheetname" "Relay"
+			(at 133.35 75.4884 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "RelayModule.kicad_sch"
+			(at 133.35 86.9446 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(pin "COM" input
+			(at 146.05 78.74 0)
+			(uuid "78c55edf-175f-49bd-a6c5-c1c41a85b813")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "GND" input
+			(at 133.35 81.28 180)
+			(uuid "7339f4d9-3a06-4678-ae1d-6e4c088ea240")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "INPUT" input
+			(at 133.35 83.82 180)
+			(uuid "f10322c5-8a7d-4126-a81e-21b0a6f5126a")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "NO" input
+			(at 146.05 82.55 0)
+			(uuid "7348b03d-19ae-491b-b305-31477a853701")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "VCC" input
+			(at 133.35 78.74 180)
+			(uuid "4d0d33c8-b474-4794-8692-91ca6f20d371")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(instances
+			(project "charging_station"
+				(path "/2c875ca5-6dcc-4c43-960a-59f1c0fcf49d/c6f73afe-2706-4a71-b834-cd92293f7054"
+					(page "6")
+				)
+				(path "/2c875ca5-6dcc-4c43-960a-59f1c0fcf49d/7f48d43f-57f0-4760-9610-fedf59b31c32"
+					(page "7")
+				)
+				(path "/2c875ca5-6dcc-4c43-960a-59f1c0fcf49d/704d9cb5-aa7c-47aa-990d-70b8671de071"
+					(page "8")
+				)
+				(path "/2c875ca5-6dcc-4c43-960a-59f1c0fcf49d/484f3aed-bb6a-4577-9dd2-0fa6edb3155b"
+					(page "9")
 				)
 			)
 		)

@@ -1135,12 +1135,6 @@
 		(color 0 0 0 0)
 		(uuid "cad3d335-b307-4c03-909e-9734e91f24e7")
 	)
-	(junction
-		(at 175.26 120.65)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "cb28f3fc-44a3-4336-9f7a-6ed81d4d9b7c")
-	)
 	(no_connect
 		(at 35.56 41.91)
 		(uuid "04565903-f543-4c4d-ac0f-7fc4070e0f13")
@@ -1152,6 +1146,18 @@
 	(no_connect
 		(at 35.56 44.45)
 		(uuid "0a5eb808-d0ec-4891-ac29-a9c90d323b39")
+	)
+	(no_connect
+		(at 60.96 74.93)
+		(uuid "0b77ee7a-c33e-40bf-b1da-bb07ab93776d")
+	)
+	(no_connect
+		(at 35.56 67.31)
+		(uuid "171cd015-9bf5-4dff-b45b-965d35d83286")
+	)
+	(no_connect
+		(at 35.56 62.23)
+		(uuid "237412ac-353e-4859-bc25-d8a9d6de8f2c")
 	)
 	(no_connect
 		(at 60.96 49.53)
@@ -1166,8 +1172,16 @@
 		(uuid "59aad557-acd5-4cfa-a646-8a60b24b65be")
 	)
 	(no_connect
+		(at 60.96 72.39)
+		(uuid "61f7ecee-3398-49f1-bd76-59257bf41d5b")
+	)
+	(no_connect
 		(at 35.56 74.93)
 		(uuid "6ad1390e-8841-44d9-8ddd-9fdcc6e4a129")
+	)
+	(no_connect
+		(at 35.56 64.77)
+		(uuid "7ec362a1-5aeb-4b49-8e65-8f9872ab8ad0")
 	)
 	(no_connect
 		(at 50.8 36.83)
@@ -1176,6 +1190,18 @@
 	(no_connect
 		(at 60.96 46.99)
 		(uuid "a8880866-072a-488a-9285-9595d0bebc2a")
+	)
+	(no_connect
+		(at 60.96 77.47)
+		(uuid "beefa9b8-2675-42a6-97fe-cd19b30b42e7")
+	)
+	(no_connect
+		(at 35.56 59.69)
+		(uuid "ccb11f14-3bf2-4747-a3dd-d8935445c299")
+	)
+	(no_connect
+		(at 60.96 80.01)
+		(uuid "e38fbbf5-2f66-4cd4-b4b3-98c09165d286")
 	)
 	(no_connect
 		(at 60.96 57.15)
@@ -1333,7 +1359,7 @@
 	)
 	(wire
 		(pts
-			(xy 161.29 120.65) (xy 176.53 120.65)
+			(xy 161.29 120.65) (xy 175.26 120.65)
 		)
 		(stroke
 			(width 0)
@@ -2233,8 +2259,8 @@
 				(justify left)
 			)
 		)
-		(property "Value" "JST XH 3 Pin"
-			(at 64.008 126.492 90)
+		(property "Value" "LEDs"
+			(at 67.31 126.238 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2244,7 +2270,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MPT-0,5-3-2.54_1x03_P2.54mm_Horizontal"
 			(at 69.85 120.65 0)
 			(hide yes)
 			(show_name no)
@@ -2494,7 +2520,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MPT-0,5-2-2.54_1x02_P2.54mm_Horizontal"
 			(at 101.6 35.56 0)
 			(hide yes)
 			(show_name no)
@@ -2576,7 +2602,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MPT-0,5-2-2.54_1x02_P2.54mm_Horizontal"
 			(at 180.34 120.65 0)
 			(hide yes)
 			(show_name no)
@@ -2658,7 +2684,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MPT-0,5-2-2.54_1x02_P2.54mm_Horizontal"
 			(at 180.34 62.23 0)
 			(hide yes)
 			(show_name no)
@@ -2740,7 +2766,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MPT-0,5-2-2.54_1x02_P2.54mm_Horizontal"
 			(at 180.34 33.02 0)
 			(hide yes)
 			(show_name no)
@@ -2822,7 +2848,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MPT-0,5-2-2.54_1x02_P2.54mm_Horizontal"
 			(at 180.34 91.44 0)
 			(hide yes)
 			(show_name no)
@@ -2928,7 +2954,7 @@
 				(justify left)
 			)
 		)
-		(pin "data" input
+		(pin "INPUT" input
 			(at 133.35 124.46 180)
 			(uuid "a10a29f6-a144-4c2a-8e46-a20395934d84")
 			(effects
@@ -2938,7 +2964,7 @@
 				(justify left)
 			)
 		)
-		(pin "gnd" input
+		(pin "GND" input
 			(at 147.32 133.35 270)
 			(uuid "4f1093e6-ac0c-4333-82c1-6cbb1141e3e7")
 			(effects
@@ -2948,7 +2974,7 @@
 				(justify left)
 			)
 		)
-		(pin "vcc" input
+		(pin "VCC" input
 			(at 147.32 115.57 90)
 			(uuid "c8f3c1b6-dc9d-4043-bd58-d17c40420001")
 			(effects
@@ -3043,7 +3069,7 @@
 				(justify left)
 			)
 		)
-		(pin "data" input
+		(pin "INPUT" input
 			(at 133.35 95.25 180)
 			(uuid "ade26ccf-95a8-4d5f-955d-7cdd3b9339c3")
 			(effects
@@ -3053,7 +3079,7 @@
 				(justify left)
 			)
 		)
-		(pin "gnd" input
+		(pin "GND" input
 			(at 147.32 104.14 270)
 			(uuid "7054ad52-2693-4850-b5d9-4711487dddab")
 			(effects
@@ -3063,7 +3089,7 @@
 				(justify left)
 			)
 		)
-		(pin "vcc" input
+		(pin "VCC" input
 			(at 147.32 86.36 90)
 			(uuid "7ceac359-65d7-4ac1-8d38-f3c266bed513")
 			(effects
@@ -3159,7 +3185,7 @@
 				(justify left)
 			)
 		)
-		(pin "data" input
+		(pin "INPUT" input
 			(at 133.35 36.83 180)
 			(uuid "9c9ec4b6-9c99-4f04-b0f3-933e804620f5")
 			(effects
@@ -3169,7 +3195,7 @@
 				(justify left)
 			)
 		)
-		(pin "gnd" input
+		(pin "GND" input
 			(at 147.32 45.72 270)
 			(uuid "abd7c348-a081-4ead-8ef0-55f7ccabbfe9")
 			(effects
@@ -3179,7 +3205,7 @@
 				(justify left)
 			)
 		)
-		(pin "vcc" input
+		(pin "VCC" input
 			(at 147.32 27.94 90)
 			(uuid "f3bbbc89-f932-45f5-939a-b509b97d936f")
 			(effects
@@ -3274,7 +3300,7 @@
 				(justify left)
 			)
 		)
-		(pin "data" input
+		(pin "INPUT" input
 			(at 133.35 66.04 180)
 			(uuid "30530f34-bced-4b1a-b137-ddb4a6a2e445")
 			(effects
@@ -3284,7 +3310,7 @@
 				(justify left)
 			)
 		)
-		(pin "gnd" input
+		(pin "GND" input
 			(at 147.32 74.93 270)
 			(uuid "42f5e2b7-4dc8-49c2-9308-b888e8ba0010")
 			(effects
@@ -3294,7 +3320,7 @@
 				(justify left)
 			)
 		)
-		(pin "vcc" input
+		(pin "VCC" input
 			(at 147.32 57.15 90)
 			(uuid "1ecd0845-eba7-4909-a653-11b3b28d5948")
 			(effects
